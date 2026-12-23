@@ -1,0 +1,6 @@
+shell: {name: louse shell, nouns: [shell], description: "Curved, grey and light. You have hit it with a hammer to see, and now you need a new hammer.", bulk: 2, worth: 24, tags: [material, metal]}
+gear: {name: bronze gear, nouns: [gear, wheel], description: "As big as a plate, and still trying to turn.", bulk: 3, worth: 110, tags: [trinket, material]}
+hammer: {name: "Digger's hammer", nouns: [hammer, weapon], description: "Bronze, and it ought to be too heavy to lift. It wants to come down three times.", bulk: 7, worth: 320, tags: [weapon], wear: main hand, lends: {power: 20, followup: 20, craft: 3}}
+gauge_glass: {name: gauge glass, nouns: [gauge, glass], description: "A glass tube with a red line on it, and a word. The word is ENOUGH.", bulk: 1, worth: 95, tags: [trinket, material]}
+stokers_apron: {name: stoker's apron, nouns: [apron, leather], description: "Leather, down to the shins, and it has been through worse than you have. Somebody mended the pocket with small, careful stitches.", bulk: 8, worth: 270, tags: [armour], wear: body, lends: {armour: 20, warmth: 30}}
+poker: {name: long poker, nouns: [iron, weapon], description: "Four feet of iron, and the end has never quite gone out.", bulk: 5, worth: 290, tags: [weapon], wear: main hand, lends: {power: 17, fire: 5}}

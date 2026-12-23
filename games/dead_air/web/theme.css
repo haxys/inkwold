@@ -1,0 +1,38 @@
+/* Dead Air: a studio at three in the morning, lit by its own meters. By day it is the
+   programme log: cream paper and typewriter red. The meter under the title is the signal. */
+@font-face {
+  font-family: "Righteous"; font-weight: 400; font-display: swap;
+  src: url("/game/righteous-latin-400-normal.woff2") format("woff2");
+}
+:root {
+  --ground: light-dark(#efe7d6, #1a1210);
+  --sheet: light-dark(#f8f3e7, #261a16);
+  --ink: light-dark(#2a1b14, #f0dfc8);
+  --dim: light-dark(#6b5444, #b39a83);
+  --rule: light-dark(#cdbd9f, #4a342b);
+  --accent: light-dark(#a8201a, #ffab40);
+  --person: light-dark(#7a2c52, #f3a6bd);
+  --thing: light-dark(#5a4a06, #dcc66a);
+  --speech: light-dark(#1b100b, #fff6e6);
+  --warn: light-dark(#a8201a, #ff8d78);
+  --lamp: #e0301e;
+  --display: "Righteous", "Atkinson", sans-serif;
+  --display-weight: 400;
+  --radius: 10px;
+}
+#world { grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr) 23rem; grid-template-areas: "bar bar" "meter meter" "story side"; }
+#world::before {
+  content: ""; grid-area: meter; height: 1.1rem; border-bottom: 1px solid var(--rule);
+  background:
+    linear-gradient(to right, transparent calc(var(--level) * 100% - 2px), var(--lamp) 0 calc(var(--level) * 100% + 2px), transparent 0),
+    repeating-linear-gradient(to right, var(--dim) 0 1px, transparent 1px 2.5%) bottom / 100% 40% no-repeat,
+    repeating-linear-gradient(to right, var(--ink) 0 2px, transparent 2px 12.5%) bottom / 100% 80% no-repeat,
+    linear-gradient(to right, var(--sheet) 60%, color-mix(in oklab, var(--lamp) 32%, var(--sheet)) 60%);
+}
+#game-title { background: var(--lamp); color: #fff6e6; padding: .1rem .7rem .15rem; border-radius: 5px; font-size: 1.25rem; }
+.l-aired { border-left: 4px solid var(--lamp); padding-left: .8rem; }
+.t-story { font-style: normal; }
+#door-title { color: var(--accent); }
+@media (max-width: 860px) {
+  #world { grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr); grid-template-areas: "bar" "meter" "story"; }
+}

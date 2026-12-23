@@ -1,0 +1,14 @@
+pigs:
+  name: the Pig Fanciers' Union
+  summary: They want bigger pens.
+  lead: Look for the hurdles.
+  ranks:
+    - {name: Hand, at: 0, says: You may lean on the rail.}
+    - {name: Swineherd, at: 50, says: You can carry more., lends: {capacity: 10}}
+    - {name: Judge, at: 100, lends: {capacity: 25}}
+  rivals: {fair.goats: 50}
+  order: 1
+goats:
+  name: the Goat Society
+  summary: They want no pens at all.
+  ranks: [{name: Friend, at: 0}, {name: Fellow, at: 40}]

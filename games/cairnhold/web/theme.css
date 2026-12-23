@@ -1,0 +1,27 @@
+/* Cairnhold: slate and snow by day, a banked fire by night. The line under the title is your Ember. */
+:root {
+  --ground: light-dark(#e6e9ec, #12161b);
+  --sheet: light-dark(#f7f8f9, #1b2129);
+  --ink: light-dark(#1a222b, #dfe5ea);
+  --dim: light-dark(#4d5b68, #98a6b3);
+  --rule: light-dark(#bcc6ce, #35414d);
+  --accent: light-dark(#9a3d10, #ff9d57);
+  --person: light-dark(#2c5270, #8fc4ea);
+  --thing: light-dark(#5b4a12, #dfc577);
+  --speech: light-dark(#10171e, #f4f7fa);
+  --warn: light-dark(#a01c1c, #ff9088);
+  --display: Constantia, "Iowan Old Style", Palatino, Georgia, serif;
+  --display-weight: 700;
+  --radius: 3px;
+}
+#world { grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr) 23rem; grid-template-areas: "bar bar" "ember ember" "story side"; }
+#world::before {
+  content: ""; grid-area: ember; height: 4px;
+  background: linear-gradient(to right, light-dark(#c2571d, #ff7a2b), light-dark(#e39a3b, #ffc46b)) left / calc(var(--level) * 100%) 100% no-repeat, var(--rule);
+  transition: background-size .8s;
+}
+.l-gathered, .l-raised[role="alert"], .l-seized[role="alert"] { border-left: 4px solid var(--warn); padding-left: .8rem; font-weight: 600; }
+@media (max-width: 860px) {
+  #world { grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr); grid-template-areas: "bar" "ember" "story"; }
+}
+@media (prefers-reduced-motion: reduce) { #world::before { transition: none; } }

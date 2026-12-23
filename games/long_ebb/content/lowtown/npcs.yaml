@@ -1,0 +1,222 @@
+grete:
+  name: Grete Moll
+  nouns: [baker]
+  role: baker
+  description:
+    - Forearms like bollards and flour in her eyebrows. She looks at your hands before your face.
+    - when: {believes: {act: common.thinned, about: works.cal, npc: lowtown.grete}}
+      text: She looks like somebody who has been able to put something heavy down.
+  pronouns: she
+  home: lowtown.bakery
+  traits: [voice, trader, poor, exact]
+  bonds: {lowtown.pip: 45, lowtown.hob: -10, landing.oda: 30, works.cal: 15, lowtown.nessa: -25}
+  dialogue: lowtown.grete
+  parting:
+    - "That'll be the ovens. I can smell it from here."
+    - "I've bread that wants me more than you do."
+  idle:
+    - {does: turns the scales in the window an inch further round, at: lowtown.bakery}
+    - {does: slides a peel into the oven and says a number under her breath, at: lowtown.bakery}
+  routine:
+    - {from: "03:30", at: lowtown.bakery, doing: shovelling loaves out of a boiler}
+    - {from: "18:30", at: lowtown.kettle, doing: sitting with her shoes off}
+    - {from: "20:30", at: lowtown.bakery, asleep: true, doing: asleep upright by the oven}
+hob:
+  name: Hob Tarrant
+  nouns: [landlord, publican]
+  role: keeps the Kettle
+  description: A wide man who leans in. He has never told a story the same way twice, and is proud of it.
+  pronouns: he
+  home: lowtown.kettle
+  traits: [voice, trader, gossip, embroiders]
+  bonds: {lowtown.nessa: 40, lowtown.grete: -15, wreck.kit: 20, lowtown.sunniva: -20, lowtown.perrin: 25}
+  dialogue: lowtown.hob
+  parting:
+    - "I'll stop you there, it's a better story if you wait for the end."
+    - "Duty calls, and so does the broth. Remember where we were."
+  idle:
+    - {does: "tastes the pot, considers, and adds something from a jar without a label", at: lowtown.kettle}
+    - {does: wipes the same bench he wiped before, at: lowtown.kettle}
+  routine: [{from: "05:00", at: lowtown.kettle, doing: stirring the pot}]
+nessa:
+  name: Nessa Quill
+  nouns: [washerwoman, laundress]
+  role: washes for half the town
+  description: Small, scalded and quick. She folds while she talks, and the folds are perfect.
+  pronouns: she
+  home: lowtown.washhouse
+  traits: [voice, poor, gossip, embroiders, parent]
+  bonds: {lowtown.hob: 35, lowtown.grete: -30, lowtown.jory: 25, hill.crane: -10, lowtown.sunniva: -15}
+  dialogue: lowtown.nessa
+  parting:
+    - "That'll be boiling over. Mind the wet as you go."
+    - "I've sheets out. Come and find me."
+  idle: [{does: snaps a sheet straight with a crack like a sail, at: lowtown.washhouse}, {does: reads a laundry mark and raises one eyebrow, at: lowtown.washhouse}]
+  needs:
+    hunger: {per_hour: 10, go: lowtown.bakery, when: {stocks: {shop: lowtown.bakery, item: common.bread}}, doing: counting out tallies for bread, do: [{consume: {shop: lowtown.bakery, item: common.bread}}]}
+    company: {per_hour: 14, go: lowtown.pump_court, doing: leaning on the pump to talk}
+  routine:
+    - {from: "05:30", at: lowtown.washhouse, doing: up to her elbows in steam}
+    - {from: "18:00", at: lowtown.kettle, doing: telling Hob something}
+    - {from: "22:00", at: lowtown.washhouse, asleep: true, doing: asleep on the clean sheets}
+perrin:
+  name: Old Perrin
+  short: Perrin
+  nouns: [net-mender, mender]
+  role: net-mender
+  description:
+    - >-
+      Eighty if he's a day, tying knots without looking at them. His palms have a scar straight
+      across each, the kind a wheel leaves when it runs away from you.
+    - when: {sense: eye}
+      text: The scars are forty years old. So are his boots, and the badge someone has cut off his cap.
+  pronouns: he
+  home: lowtown.net_lane
+  traits: [voice, poor, seawise, discreet]
+  bonds: {wreck.maar: 10, lowtown.lune: 30, lowtown.pip: 35, hill.crane: -10}
+  carries: [lowtown.perrin_letter]
+  dialogue: lowtown.perrin
+  parting:
+    - "Well. My hands have stopped, so the rest of me had better go."
+    - "Best be off. You can let go of that end now."
+  idle:
+    - ties a knot, looks at it, and unties it
+    - stops with the needle in the air, listening to the ground
+  needs:
+    hunger: {per_hour: 7, go: lowtown.kettle, when: {stocks: {shop: lowtown.kettle, item: common.broth}}, doing: blowing on a bowl of broth, do: [{consume: {shop: lowtown.kettle, item: common.broth}}]}
+  routine:
+    - {from: "07:00", at: lowtown.net_lane, doing: mending a net that has nothing wrong with it}
+    - {from: "17:30", at: lowtown.low_gate, doing: looking at the lock gates}
+    - {from: "19:30", at: lowtown.chapel, doing: sitting under the model ship}
+    - {from: "22:00", at: lowtown.net_lane, asleep: true, doing: asleep in one of his own hammocks}
+dov:
+  name: Dov Kessler
+  nouns: [chandler, shopkeeper]
+  role: chandler
+  description: Neat, dry and never quite closed. His waistcoat has eleven pockets and he knows what is in each.
+  pronouns: he
+  home: lowtown.chandlery
+  traits: [voice, trader, exact]
+  bonds: {wreck.kit: -50, works.marn: 25, lowtown.jory: 20, landing.oda: 10}
+  dialogue: lowtown.dov
+  parting:
+    - "You'll excuse me. Time is the one thing I can't sell back."
+    - "I must be going. We'll call it a down payment."
+  idle: [{does: straightens a sextant with another sextant, at: lowtown.chandlery}, {does: moves a hat from one of the figurehead's hats to another, at: lowtown.chandlery}]
+  needs:
+    hunger: {per_hour: 8, go: lowtown.kettle, when: {stocks: {shop: lowtown.kettle, item: common.broth}}, doing: eating broth with his own spoon, do: [{consume: {shop: lowtown.kettle, item: common.broth}}]}
+  routine:
+    - {from: "07:30", at: lowtown.chandlery, doing: taking stock}
+    - {from: "20:00", at: lowtown.kettle, doing: not quite playing cards}
+    - {from: "22:00", at: lowtown.chandlery, asleep: true, doing: asleep behind the signal flags}
+jory:
+  name: Jory Flint
+  nouns: [ropemaker]
+  role: ropemaker
+  description: Lean, sunburnt on one side only. Jory finishes your sentences while walking away from you.
+  pronouns: they
+  home: lowtown.ropewalk
+  traits: [voice, poor, parent]
+  bonds: {lowtown.nessa: 30, lowtown.dov: 10, lowtown.sunniva: 25, works.cal: 20}
+  dialogue: lowtown.jory
+  parting:
+    - "Can't stop. Never could. Bye!"
+    - "Walking. You can tell me the rest when I come past again."
+  idle: [{does: walks backwards out of earshot and then back into it, at: lowtown.ropewalk}, {does: "tests a splice by hanging from it", at: lowtown.ropewalk}]
+  needs:
+    hunger: {per_hour: 10, go: lowtown.bakery, when: {stocks: {shop: lowtown.bakery, item: common.bread}}, doing: buying bread for five, do: [{consume: {shop: lowtown.bakery, item: common.bread, count: 2}}]}
+  routine:
+    - {from: "06:00", at: lowtown.ropewalk, doing: walking backwards}
+    - {from: "18:30", at: lowtown.back_lane, doing: calling several children in}
+    - {from: "20:00", at: lowtown.ropewalk, doing: coiling down for the night}
+lune:
+  name: Mistress Lune
+  short: Mistress Lune
+  nouns: [teacher, schoolteacher]
+  role: schoolteacher
+  description: Chalk on both cuffs and a voice that has never needed raising. She waits for you to finish, even when you have.
+  pronouns: she
+  home: lowtown.school
+  traits: [voice, exact, discreet, parent]
+  bonds: {hill.venn: 25, hill.crane: -20, lowtown.pip: 30, lowtown.perrin: 30, hill.tobit: 20}
+  dialogue: lowtown.lune
+  parting:
+    - "We shall have to stop there. Remember your question."
+    - "I am wanted elsewhere. Think about it, and tell me what you decide."
+  idle: [{does: writes a number on the chart in very light pencil, at: lowtown.school}, corrects somebody's posture by looking at it]
+  needs:
+    hunger: {per_hour: 8, go: lowtown.bakery, when: {stocks: {shop: lowtown.bakery, item: common.bread}}, doing: waiting her turn for bread, do: [{consume: {shop: lowtown.bakery, item: common.bread}}]}
+  routine:
+    - {from: "07:30", at: lowtown.school, doing: teaching long division}
+    - {from: "14:30", at: hill.archive, doing: reading with her finger on the line}
+    - {from: "18:00", at: lowtown.back_lane, doing: checking the children's tide line}
+    - {from: "19:00", at: lowtown.school, doing: marking}
+amery:
+  name: Brother Amery
+  short: Brother Amery
+  nouns: [brother, chaplain]
+  role: keeps the chapel
+  description: A young man in an old man's coat, who took the job because it was indoors and stayed because people came.
+  pronouns: he
+  home: lowtown.chapel
+  traits: [voice, discreet, poor]
+  bonds: {hill.reck: 40, lowtown.sunniva: 20, hill.crane: 10, lowtown.perrin: 25}
+  dialogue: lowtown.amery
+  parting:
+    - "I'm sorry, I'm needed. Stay as long as you like."
+    - "I ought to go. You don't have to have finished."
+  idle: [{does: trims the lamp that doesn't need it, at: lowtown.chapel}, {does: looks up at the keel as if it might have moved, at: lowtown.chapel}]
+  needs:
+    hunger: {per_hour: 7, go: lowtown.kettle, when: {stocks: {shop: lowtown.kettle, item: common.broth}}, doing: eating broth and being told things, do: [{consume: {shop: lowtown.kettle, item: common.broth}}]}
+  routine:
+    - {from: "06:00", at: lowtown.chapel, doing: sweeping sand out}
+    - {from: "15:00", at: hill.surgery, doing: sitting with whoever is ill}
+    - {from: "18:00", at: lowtown.chapel, doing: painting over a name in the same colour}
+sunniva:
+  name: Sunniva Arden
+  nouns: [guide]
+  role: was a guide
+  description:
+    - >-
+      A long, still woman with wind-scoured cheeks and nothing to do with her hands. She looks past
+      you at the ground, which she still can't help reading.
+    - when: {quest: {quest: lowtown.good_name, ending: cleared}}
+      text: Her boots are muddy. She has seen that you've noticed, and is nearly smiling.
+  pronouns: she
+  home: lowtown.arden_house
+  traits: [voice, poor, seawise, discreet, parent]
+  bonds: {lowtown.pip: 95, hill.reck: 30, hill.crane: -30, flats.edda: 45, lowtown.jory: 25}
+  dialogue: lowtown.sunniva
+  parting:
+    - "I'm going to walk for a while."
+    - "That's enough, I think. For today."
+  idle: [counts something out on her fingers and stops at seven, turns her head a second before the wind changes]
+  needs:
+    hunger: {per_hour: 6, go: lowtown.pump_court, doing: drawing water when nobody else is there}
+  routine:
+    - {from: "06:00", at: lowtown.arden_house, doing: watching the flats from the window}
+    - {from: "21:00", at: lowtown.low_gate, doing: standing where the road starts}
+    - {from: "23:00", at: lowtown.arden_house, doing: not asleep}
+pip:
+  name: Pip Arden
+  nouns: [runner, messenger]
+  role: runs messages
+  description: Seventeen, all elbows, with one trouser leg rolled for speed. Pip carries half the town's messages and has read most of them.
+  pronouns: they
+  home: lowtown.arden_house
+  traits: [poor, seawise, gossip, exact]
+  bonds: {lowtown.sunniva: 95, lowtown.grete: 45, wreck.kit: 35, hill.crane: -45, wreck.lisbet: 50}
+  dialogue: lowtown.pip
+  parting:
+    - "Got to run! No, really, that's the job."
+    - "I'm late already. I'm always late already."
+  idle: [stands on one leg to tie the other boot, times something against their own pulse]
+  needs:
+    hunger: {per_hour: 14, go: lowtown.bakery, when: {stocks: {shop: lowtown.bakery, item: common.bread}}, doing: eating the end of a loaf, do: [{consume: {shop: lowtown.bakery, item: common.bread}}]}
+  routine:
+    - {from: "06:00", at: lowtown.market, doing: waiting for someone to need a message run}
+    - {from: "10:00", at: hill.stairhead, doing: catching their breath}
+    - {from: "12:00", at: works.panside, doing: delivering something}
+    - {from: "15:00", at: wreck.slant_deck, doing: talking to Lisbet and calling it a delivery}
+    - {from: "18:00", at: lowtown.market, doing: juggling sea glass}
+    - {from: "21:00", at: lowtown.arden_house, doing: pretending to be asleep}

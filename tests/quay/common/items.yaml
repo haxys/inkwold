@@ -1,0 +1,7 @@
+bread: {name: loaf, plural: loaves, nouns: [bread], description: Round and brown., tags: [staple]}
+flour: {name: sack of flour, description: Heavy., bulk: 4}
+glass_blank: {name: glass blank, description: Clear.}
+cast: {name: cast glass, description: Clouded.}
+cork: {name: cork float, description: It bobs., tags: [flotsam]}
+chest: {name: sea chest, description: Big., bulk: 8}
+locket: {name: locket, description: Small., bulk: 9, tags: [keepsake]}

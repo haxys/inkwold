@@ -1,0 +1,105 @@
+sef:
+  start: hello
+  nodes:
+    hello:
+      say: Don't slam your feet. She's just settled.
+      options:
+        - text: Who has?
+          go: who
+        - text: Lio asked me to ask you about a song.
+          about: [song, lio, fiddler]
+          when: [{quest: {quest: hold.song, stage: gather}}, {not: {flag: verse_sef}}]
+          go: verse
+        - text: Is it safe in this wood?
+          go: safe
+        - text: I'll go softly.
+    who:
+      say: The clamp. If she draws too hard she burns. If she doesn't draw, she dies. You sit with her. That's the whole trade. Thirty years. I've had worse company.
+      options:
+        - text: I'd buy some charcoal.
+          go: buy
+        - text: I'll leave you to her.
+    buy:
+      say: There's a heap. “Wares”, and it's yours. I take wood, too, if it's straight.
+    verse:
+      say: >-
+        Ha! That fiddler. I had the middle. “A hundred winters, said the men, and then we'll bring it home. A hundred winters came and went, and every one
+        alone.” I used to sing it to the clamp. She didn't draw well on it. I stopped.
+      do: [{set: verse_sef}]
+      options:
+        - text: Thank you, Sef.
+    safe:
+      say: >-
+        No. Pigs to the south-east. Don't stand in front of one. Folk with scarves on, north, past the big oak. And in the dell to the south,
+        well, my hens won't go, and my hens are idiots.
+      options:
+        - text: What's in the dell?
+          go: dell
+        - text: Thank you.
+    dell:
+      say: Knees.
+  topics:
+    - words: [song]
+      say: I gave you what I had of it. The rest was somebody else's, and I expect it still is.
+    - words: [rusk, hunter]
+      say: West of here, up a ladder. You won't see them. Say good morning anyway.
+    - words: [cold, winter]
+      say: I've burned twice the wood this spring that I did last. The forest's getting thinner, and so am I.
+  unknown: I don't get out much.
+rusk:
+  start:
+    - {when: {quest: {quest: pasts.hart, stage: ask}}, go: hart}
+    - {go: hello}
+  nodes:
+    hart:
+      say: You didn't walk on your heels. You've done this before. On whose land?
+      options:
+        - text: I'm looking for a white hart. It'll be lame. That was me.
+          do: [{set: hart_told}]
+          go: hart_told
+        - text: Is there any work going?
+          do: [{offer_work: {}}]
+        - text: Nobody's. Something else.
+          go: hello
+    hart_told:
+      say: ...Six years, it's come through the oak at evening, and I've wondered who. I never took it. You don't take a thing that's already carrying somebody. Go and sit there. Don't let it see you first.
+    hello:
+      say: You walk on your heels. I heard you at the oak.
+      options:
+        - text: How should I walk?
+          go: walk
+        - text: Is there any work going?
+          do: [{offer_work: {}}]
+        - text: What do you hunt?
+          go: hunt
+        - text: I'll try to do better.
+    walk:
+      say: >-
+        As if the floor were asleep. And stop when it stops. Things notice change. If you're going to hit it, hit it before it turns round, and hit it
+        as though you had only the one.
+      do: [{if: {when: {not: {flag: rusk_taught}}, then: [{practise: {skill: ways.shadow, amount: 12}}, {set: rusk_taught}]}}]
+      options:
+        - text: Thank you.
+    hunt:
+      say: Whatever has come down that shouldn't have. It used to be deer. The hounds at the top, the white ones, I've seen those as low as the cairn. I don't sell those skins. They melt.
+      options:
+        - text: What brings them down?
+          go: down
+        - text: Do you buy skins?
+          go: skins
+    down:
+      say: Hunger. But not theirs. Something up there is hungry, and they are how it goes about it.
+      options:
+        - text: I'll be careful.
+    skins:
+      say: Buy, sell, and stretch. The bench is there, if you'd rather do it yourself. You'll do it badly. Do it anyway.
+  topics:
+    - words: [sow, boar, pig, pigs, wallow, hollow]
+      say: The pigs in the Wallow are her grandchildren. She's further in. I took one shot at her, when I was young, with my father holding my belt. Two of us, and we still ran.
+    - words: [bridge, brute]
+      say: I go past it at night, on my toes. It has never once turned round. It isn't deaf. It's proud.
+    - words: [pelts, pelt, skins, skin, hides, hide, leather]
+      say: I sell pelts. I buy anything whole. Two strips of leather to a pelt, at the bench there, or at Bera's.
+    - words: [thieves, thief, camp]
+      say: Two of them, mostly. One's asleep. It isn't always the one that you think.
+  unknown: Quiet. ...No. It was nothing.

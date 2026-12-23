@@ -1,0 +1,24 @@
+rounds:
+  name: The Rounds
+  giver: lamps.perrin
+  goal: visit
+  lead: Perrin Ash, up the ladder from the Lamp Tower, needs somebody to go and see which lamps are still standing.
+  asks:
+    - "Would you walk out to {what}? There was a lamp there. I'd like to know if there's still a post."
+    - "{what}. Just stand there for a minute, with a light. You never know who's looking."
+    - "I've a black pin at {what}. I should like it to be a grey one. That means that somebody went."
+  thanks:
+    - You went! And there's a post? There's half a post! Oh, that's marvellous.
+    - Grey pin. Look at it. Look how much better that is than black.
+    - Did anybody see you? No. But they could have. That's the entire idea.
+  tasks:
+    - {room: pass.lookout, each: [{pay: 13}]}
+    - {room: wood.oak, each: [{pay: 13}]}
+    - {room: fen.barrow, each: [{pay: 17}]}
+    - {room: mere.chapel, each: [{pay: 20}]}
+    - {room: mere.landing, each: [{pay: 16}]}
+    - {room: mine.winch, each: [{pay: 14}]}
+    - {room: heights.shrine, when: {visited: pass.cairn}, each: [{pay: 26}]}
+    - {room: deep.crossing, when: {visited: deep.road}, each: [{pay: 26}]}
+    - {room: moor.low, when: {visited: moor.edge}, each: [{pay: 38}]}
+  do: [{standing: {faction: lamps.lamps, by: 9}}, {practise: {skill: ways.warding, amount: 6}}]

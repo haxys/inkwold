@@ -1,0 +1,5 @@
+strike: {name: strike, tell: draws its head back into an S, hit: bite, force: 14, venom: 3}
+lash: {name: lash, tell: throws a loop of itself sideways, hit: lash, force: 22, block: false}
+hew: {name: hew, tell: lifts a sword that is mostly rust, hit: hew, force: 42}
+grasp: {name: grasp, tell: "opens its hand, and the frost runs along the floor towards you", hit: freeze, force: 48, block: false}
+moan: {name: wail, tell: "tips back its empty helmet, and the dust begins to go in", hit: wither, force: 70, shove: true}

@@ -1,0 +1,29 @@
+crate:
+  name: crate marked OPEN AT ONCE
+  nouns: [crate, box]
+  description: Light, and it clinks. Addressed to the Weighhouse, Sill, by hand.
+  text: "WEIGHHOUSE, SILL. BY HAND. OPEN AT ONCE. Then, smaller: mind, they're glass."
+  bulk: 3
+  actions:
+    open:
+      do: [{tell: "The lid is nailed. It says to open it at once, but it says it to the Weighhouse. Oda will have the tool for it."}]
+  tags: [keepsake]
+  visible: [{any: [{quest: {quest: landing.first_day, stage: arrive}}, {quest: {quest: landing.first_day, stage: weigh}}]}, {not: {has: landing.crate}}]
+settlers_ticket:
+  name: settler's ticket
+  nouns: [ticket]
+  description: Stiff blue card with your name in Oda Finch's square capitals.
+  text: "{name} is written down. Entitled to a month's bunk, a voice in the moot, and whatever they can carry."
+  bulk: 0
+  tags: [keepsake]
+day_board:
+  name: slate board
+  nouns: [board, slate, notice]
+  description: Oda writes the day's useful facts on it, underlined according to how tired she is of being asked.
+  fixed: true
+  text:
+    - >-
+      BREAD: at the bakery, east of the market. BROTH: at the Kettle, west. WORK: ask, or just
+      start. THE FLATS: read the tide before you go and believe it when you get there.
+    - when: flooded
+      text: Under that, in fresh chalk, FLATS ARE UNDER WATER NOW. YES, NOW.

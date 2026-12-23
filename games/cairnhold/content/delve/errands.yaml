@@ -1,0 +1,23 @@
+stores:
+  name: Short of Something
+  giver: delve.gudrun
+  goal: bring
+  lead: Gudrun Holt, in the Counting Room inside the Old Mine, is always short of something, and has it written down.
+  asks:
+    - I'm {what} short. I've counted twice. Counting doesn't make any more.
+    - "It says here {what}. It doesn't say where from. That's you."
+    - Bring me {what}, and don't run.
+  thanks:
+    - That's the number that it says. I like it when it's the number that it says.
+    - Good. Down there. No, square to the wall. Good.
+    - Did you check the roof? Always check the roof. Thank you.
+  tasks:
+    - {item: craft.iron_ore, fewest: 4, most: 8, at: mine.gallery, each: [{pay: 4}]}
+    - {item: craft.ash_pole, fewest: 4, most: 8, at: pass.meadow, each: [{pay: 4}]}
+    - {item: craft.silver_ore, fewest: 1, most: 3, at: mine.seam, each: [{pay: 17}]}
+    - {item: craft.chip, fewest: 1, most: 3, at: mine.glow, each: [{pay: 16}]}
+    - {item: craft.stonecrop, fewest: 3, most: 6, at: pass.scree, each: [{pay: 6}]}
+    - {item: deep.shell, fewest: 1, most: 3, at: deep.sump, when: {visited: deep.sump}, each: [{pay: 32}]}
+    - {item: craft.pale_cap, fewest: 3, most: 5, at: deep.garden, when: {visited: deep.garden}, each: [{pay: 11}]}
+    - {item: craft.star_ore, fewest: 1, most: 2, at: heights.starfall, when: {visited: heights.starfall}, each: [{pay: 46}]}
+  do: [{standing: {faction: delve.delvers, by: 9}}, {practise: {skill: craft.smithing, amount: 6}}]

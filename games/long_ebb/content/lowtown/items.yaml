@@ -1,0 +1,47 @@
+notice_board:
+  name: notice board
+  nouns: [board, notices, notice]
+  description: Three layers deep. The top ones are the arguments people are having now.
+  fixed: true
+  text:
+    - >-
+      WANTED: hands at the boiling shed, paid by the shift, ask Marn Holloway. LOST: one boat,
+      sentimental. GRETE MOLL'S SCALES ARE HONEST, signed G. MOLL. Under it in another hand:
+      THEN WHERE'S MY OTHER HALF POUND.
+    - when: {in_force: common.fair_price}
+      text: "A fresh sheet: FAIR PRICE IS IN FORCE. If you are charged over, say so in the moot."
+tide_board:
+  name: tide board
+  nouns: [board, table, tides]
+  description: Printed on the hill, posted every month. The ink is very black and very sure of itself.
+  fixed: true
+  text:
+    - >-
+      HIGH WATER AND SAFE HOURS, by order of the Tide Office. It says the flats are clear for
+      eight hours in every twelve.
+    - when: {flag: knows_tables_false}
+      text: You know now that they are not. You count again. An hour and a quarter is missing.
+    - when: {visited: flats.reck_stone}
+      text: Somebody has scratched one word in the margin, small. NO.
+arden_glass:
+  name: guide's glass
+  nouns: [telescope]
+  description: A brass spyglass with S. ARDEN worn nearly smooth. It pulls the third marker close enough to touch.
+  tags: [keepsake]
+perrin_letter:
+  name: letter to Y. Maar
+  plural: letters to Y. Maar
+  nouns: [letter, envelope]
+  description: Forty years old and never sent. The flap has been opened and gummed again many times.
+  text: >-
+    “Ysolde. It was my hands on the wheel. They said an hour, to clear the sill, and then it would
+    open again. They had the pumps going before I was up the ladder. I have watched your ship
+    lie there every day since. I don't ask anything. P.”
+  bulk: 0
+  tags: [keepsake]
+  triggers:
+    - {on: looked, do: [{set: read_perrins_letter}]}
+good_scarf:
+  name: knitted scarf
+  nouns: [scarf]
+  description: Blue and grey, in a pattern like small waves. Nessa will take a tally and a rumor for one.

@@ -1,0 +1,24 @@
+gudrun:
+  name: Gudrun Holt
+  short: Gudrun
+  description: Fifty, square and grey, with a pencil line down one cheek. She checks the roof every time she comes into a room, and she does it in the open air as well.
+  pronouns: she
+  role: chief of the Delvers
+  nouns: [chief, woman, delver]
+  home: delve.hall
+  dialogue: delve.gudrun
+  idle:
+    - knocks on a prop, and listens to it
+    - moves a lunch, and draws a line under where it was
+anders:
+  name: Little Anders
+  short: Anders
+  description: He has to come through doors sideways. He is holding something the size of a thimble in the tips of two fingers.
+  pronouns: he
+  role: the Delvers' smith
+  nouns: [smith, boy]
+  home: delve.forge
+  dialogue: delve.anders
+  idle:
+    - breathes out, very carefully, away from the hinge
+    - ducks, though there is nothing there

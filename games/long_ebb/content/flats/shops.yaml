@@ -1,0 +1,17 @@
+wrack:
+  room: flats.wrack_line
+  wild: true
+  wares:
+    common.wood: {price: 4, usual: 16}
+beds:
+  room: flats.mussel_beds
+  wild: true
+  wares:
+    common.mussels: {price: 4, usual: 16}
+    common.kelp: {price: 3, usual: 8}
+ribs:
+  room: flats.sand_ribs
+  wild: true
+  wares:
+    common.sand: {price: 6, usual: 8}
+    common.grey_sand: {price: 4, usual: 10}

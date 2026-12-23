@@ -1,0 +1,2 @@
+cotton: {name: some bog cotton, room: fen.causeway, item: craft.bog_cotton, verb: pick, holds: 3, every: 25, seconds: 2}
+dust: {name: some grave dust, room: fen.chamber, item: craft.grave_dust, verb: gather, holds: 2, every: 60, seconds: 4}

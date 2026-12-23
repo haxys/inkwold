@@ -1,0 +1,101 @@
+maar:
+  name: Captain Ysolde Maar
+  short: Captain Maar
+  nouns: [captain, ysolde]
+  role: master of the Constance
+  description: Seventy and still square, in a uniform coat with the Company's buttons cut off. On the ship she stands straight. Ashore, she leans.
+  pronouns: she
+  home: wreck.captains_cabin
+  traits: [voice, seawise, exact]
+  bonds: {lowtown.perrin: 15, wreck.lisbet: 80, works.sef: 35, hill.crane: -20, hill.tobit: -5, wreck.kit: 30}
+  dialogue: wreck.maar
+  parting:
+    - "I have the watch. Dismissed. Oh, sit, if you want to."
+    - "You'll excuse me. She doesn't walk her own decks."
+  idle: [{does: taps the barometer and doesn't care for what it says, at: wreck.chart_room}, corrects your balance with one finger]
+  routine:
+    - {from: "06:00", at: wreck.chart_room, doing: writing up a log for a ship that hasn't moved}
+    - {from: "12:00", at: wreck.slant_deck, doing: inspecting leeks}
+    - {from: "17:00", at: wreck.shadow, doing: tapping props with a mallet and listening}
+    - {from: "18:30", at: wreck.galley, doing: at the head of the table}
+    - {from: "21:00", at: wreck.captains_cabin, doing: sitting at the window that looks into Net Lane}
+lisbet:
+  name: Lisbet Maar
+  nouns: [mate]
+  role: ship's mate
+  description: Eighteen, oil to the elbows. She has never seen a ship float and knows exactly how it's done.
+  pronouns: she
+  home: wreck.engine_room
+  traits: [voice, seawise, poor]
+  bonds: {wreck.maar: 80, lowtown.pip: 45, wreck.kit: 25, works.sef: 25, works.wren: 20}
+  dialogue: wreck.lisbet
+  parting:
+    - "I've got to go, there's a thing leaking. There's always a thing leaking."
+    - "Can you remember all that? Good. Tell me the rest later."
+  idle: [{does: turns a brass wheel a quarter and listens with her whole body, at: wreck.engine_room}, wipes her hands on a rag that makes them worse]
+  needs:
+    hunger: {per_hour: 9, go: lowtown.bakery, when: {stocks: {shop: lowtown.bakery, item: common.bread}}, doing: buying bread and looking for Pip, do: [{consume: {shop: lowtown.bakery, item: common.bread}}]}
+  routine:
+    - {from: "07:00", at: wreck.engine_room, doing: greasing something that hasn't turned in forty years}
+    - {from: "14:30", at: wreck.slant_deck, doing: not waiting for anyone}
+    - {from: "18:30", at: wreck.galley, doing: eating as if timed}
+    - {from: "20:00", at: wreck.stern_gallery, doing: looking at a painted line}
+    - {from: "22:00", at: wreck.engine_room, asleep: true, doing: asleep in the shaft tunnel}
+kit:
+  name: Kit Marrow
+  nouns: [scavenger]
+  role: finds things
+  description:
+    - Quick, with a coat of pockets. Kit stands near doors, and has already seen what you're carrying.
+    - when: {quest: {quest: flats.lamp, ending: low}}
+      text: They've stopped standing near doors when you're about.
+  pronouns: they
+  home: wreck.hold
+  traits: [voice, poor, scofflaw, discreet, seawise]
+  bonds: {lowtown.hob: 20, lowtown.dov: -30, lowtown.pip: 35, wreck.maar: 35, flats.edda: 40, hill.fenn: -5}
+  dialogue: wreck.kit
+  parting:
+    - "Is that somebody coming? No? I'll be off anyway."
+    - "Got to see somebody about something. Check your pockets. No, go on, they're fine."
+  idle: [turns out one pocket and puts everything into another, {does: listens at the curtain, at: wreck.hold}]
+  needs:
+    hunger: {per_hour: 9, go: lowtown.kettle, when: {stocks: {shop: lowtown.kettle, item: common.broth}}, doing: eating with one eye on the door, do: [{consume: {shop: lowtown.kettle, item: common.broth}}]}
+  routine:
+    - {from: "05:00", at: flats.wrack_line, doing: going through the wrack}
+    - {from: "07:00", at: works.boiling_shed, doing: stacking driftwood}
+    - {from: "08:30", at: wreck.hold, doing: sorting pockets}
+    - {from: "15:30", at: flats.wrack_line, doing: going through the wrack}
+    - {from: "17:30", at: works.boiling_shed, doing: stacking driftwood}
+    - {from: "19:00", at: lowtown.kettle, doing: not selling anything to anyone}
+    - {from: "22:00", at: wreck.hold, doing: awake and still}
+ballast:
+  name: Ballast
+  nouns: [cat]
+  role: ship's cat
+  description: Grey, enormous and sloped. Generations of living here have given her two short legs, or she's just standing like that.
+  pronouns: it
+  home: wreck.saloon
+  traits: [discreet]
+  idle:
+    - looks at you as if you were weather
+    - washes one paw, considers the others, and declines
+  routine:
+    - {from: "05:00", at: wreck.saloon, asleep: true, doing: asleep on top of the chairs}
+    - {from: "13:00", at: wreck.slant_deck, doing: lying where people want to walk}
+    - {from: "18:30", at: wreck.galley, doing: under the only level table}
+    - {from: "20:00", at: lowtown.market, doing: owning the market}
+    - {from: "01:00", at: wreck.saloon, asleep: true, doing: asleep on top of the chairs}
+  actions:
+    stroke:
+      aliases: [pet, pat]
+      when: [{not: {flag: stroked_ballast}}]
+      do: [{set: stroked_ballast}, {emote: {text: "allows it, for the moment, and starts up like an engine."}}]
+      otherwise: [{emote: {text: "leans on your hand until you have to lean back."}}]
+  triggers:
+    - on: given
+      when: [{any: [{event: {field: item, is: common.mussels}}, {event: {field: item, is: common.broth}}]}, {not: {flag: fed_ballast}}]
+      do:
+        - {set: fed_ballast}
+        - {emote: {text: "eats the lot, gets up off what it was lying on, and walks away without looking back."}}
+        - {tell: "It was lying on a sheet of paper."}
+        - {give: wreck.log_page_three}

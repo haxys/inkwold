@@ -1,0 +1,6 @@
+flour:
+  carrier: quay.dell
+  from: quay.store
+  to: quay.bakery
+  item: common.flour
+  load: 3

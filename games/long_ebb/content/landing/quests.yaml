@@ -1,0 +1,49 @@
+first_day:
+  name: A Place at the Table
+  summary: Get off the cart, get written down, and learn how Sill talks.
+  tutorial: true
+  begin: [{at: landing.tailgate}]
+  stages:
+    arrive:
+      journal: "You have reached Sill. Take the crate and carry it down off the cart to Oda at the weighhouse."
+      hint:
+        - when: {not: {has: landing.crate}}
+          text: "Type “take crate”, then “down”, then “south”. You can click any of those words instead."
+        - when: {has: landing.crate}
+          text: "You have the crate. The weighhouse is “down” off the cart and then “south”."
+      do:
+        - {tell: {text: "Type what you want to do in plain words, or click anything underlined. Try “look at the map”, or “talk to Tam”.", tone: notice}}
+      advance: [{when: {at: landing.weighhouse}, to: weigh}]
+    weigh:
+      journal: "Oda Finch keeps the weighhouse. Give her the crate from the cart."
+      hint:
+        - when: {has: landing.crate}
+          text: "“Give crate to Oda”, or “talk to Oda” and choose a reply by its number."
+        - when: {not: {has: landing.crate}}
+          text: "You left the crate behind. It is on the cart: “north”, “up”, “take crate”."
+      at: landing.weighhouse
+    sense:
+      journal: Oda wants to know which of your senses is the sharp one. It will change what you notice in Sill.
+      hint: "“Talk to Oda” and choose. Ears overhear, eyes read old salt, hands know what things are worth. There is no wrong answer."
+    bread:
+      journal: "Go south down the causeway to the market, then east to the bakery, and buy a loaf."
+      hint: "“wares” shows what a shop has, and “buy bread” buys it. If the shop is shut the keeper is out, so wait a little and try again."
+      at: lowtown.bakery
+      advance: [{when: {has: common.bread}, to: salt}]
+    salt:
+      journal: "The walls here keep what happens. Go to the pump court, west of the market and then south, and read the salt with “recall”."
+      hint: "From the bakery: “west”, “west”, “south”. Then “recall” to list the moments held there, and “recall 1” to watch one."
+      at: lowtown.pump_court
+      advance: [{when: {watched: lowtown.first_well}, to: talk}]
+    talk:
+      journal: "You have seen what happened. Now find out what people say happened: ask anyone in Sill about rumors."
+      hint: "Hob at the Kettle never stops. The Kettle is north of the pump court. “ask Hob about rumors”."
+      at: lowtown.kettle
+      advance: [{when: heard, to: settled}]
+    settled:
+      journal: You know how to eat, how to listen, and that the two do not always agree. That is most of living here.
+      ending: settled
+      do:
+        - {pay: 10}
+        - {tell: {text: "“Rumors” keeps what you have been told. The salt keeps what is true. When they differ, somebody in Sill has a problem. Grete has one now. So does a woman called Sunniva Arden.", tone: story}}
+        - {tell: {text: "Type “help” at any time. “Journal” shows what you are in the middle of.", tone: notice}}

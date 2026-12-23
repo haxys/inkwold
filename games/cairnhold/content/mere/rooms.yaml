@@ -1,0 +1,185 @@
+shore:
+  name: The Mere Shore
+  description: >-
+    The fen gives up, and there is a lake. It has gone down this spring by the height of a house. A road comes out of the
+    trees, crosses a wide strip of cracked mud, and goes on down into a village, as if nobody had told it.
+  details:
+    lake, mere: Flat and brown. It is still going down. You can hear it, if you wait, like someone drinking through their teeth.
+    mud: Footprints in it. Small, round and very close together.
+    road: Cobbles. Whoever laid them expected carts.
+  exits:
+    west: fen.pool
+    north: mere.landing
+    south: mere.reeds
+    east: mere.street
+landing:
+  name: The Ferry Landing
+  description: >-
+    A hut, a jetty, and a ferry sitting on dry mud at the end of its rope, forty yards from any water. Somebody has gone on
+    painting it.
+  details:
+    ferry, boat: "“THE PATIENCE.” The blue is still wet."
+    jetty: You could walk under it. A fish did, once, and stayed.
+    hut: One chair outside, facing the water.
+  exits:
+    south: mere.shore
+reeds:
+  name: The Reed Beds
+  description: >-
+    Reeds twice your height, and one path through them that is as wide as a boat. They all lean over together when you
+    stop, and straighten up when you go on.
+  details:
+    reeds: Some of them have feet.
+    path: Cut, and lately. The stubble is all at one height, and the height is a child's.
+    eye, mark: "An eye, cut into a post. A round one, with a tuft on either side. There is a way in, behind it."
+  exits:
+    north: mere.shore
+    in: owls.den
+    up:
+      to: hold.lane
+      hidden: {not: {holds: {contest: hold.road, faction: owls.owls}}}
+      label: the culvert
+  residents:
+    - {npc: mere.reedling, count: 2, every: 25}
+street:
+  name: Nether Street
+  description: >-
+    Eleven houses with weed on the roofs and water to the ankle. Every door is open. People who leave in a hurry don't
+    shut doors, and people who mean to come back do.
+  details:
+    doors: Not one was broken. They were opened from inside, all on the same night.
+    houses: Plates on the tables. One of them has a very old fish on it, looking pleased.
+    weed: It has grown up the walls to the height of the bedroom windows, and stopped.
+  exits:
+    west: mere.shore
+    north: mere.chapel
+    east: mere.green
+chapel:
+  name: The Drowned Chapel
+  description: >-
+    Benches in rows, all floated up against one wall and settled there in a heap, like people trying to get out of a
+    door. A stair goes up inside the tower. There is a rope beside it, and the rope is swinging.
+  details:
+    benches: Names carved in the backs. Whoever sat behind Tam Reck was not listening to the sermon.
+    rope: Wet, but only at the end. Something has hold of the other end of it.
+  exits:
+    south: mere.street
+    up: mere.belfry
+belfry:
+  name: The Belfry
+  description:
+    - Four open arches, a green bell as big as a cart, and a view of everywhere the water used to be.
+    - when: {present: mere.bellman}
+      text: Someone is standing under the bell with the rope round both hands, looking at the water. He has been standing there a good deal longer than you can hold your breath.
+    - when: {quest: {quest: mere.bell, ending: rung at last}}
+      text: Somebody has hung a coat on the bell-frame. It is dry.
+  details:
+    bell: "Cast into the rim: WHEN THE WATER COMES I CALL. The clapper is as long as your leg."
+    water: You can see the line of it on the hills. It went over the top of here.
+  exits:
+    down: mere.chapel
+  residents:
+    - {npc: mere.bellman, every: 60}
+  actions:
+    ring:
+      label: Ring the bell
+      aliases: [ring bell, ring the bell, pull rope, pull the rope, toll bell]
+      show: {quest: {quest: mere.bell, stage: climb}}
+      when: {any: [{not: {present: mere.bellman}}, {unseen: {}}]}
+      do:
+        - tell: >-
+            You put your whole weight on it. For a moment nothing happens, sixty years late, and then it happens all at once.
+            Below, in Nether Street, eleven doors bang shut, one after another, down to the water. After that it is only a bell.
+        - soothe: {seconds: 120}
+        - set: bell_rung
+      otherwise:
+        - tell: He has the rope, and he won't let go of it. You could make him, or be so quiet that he forgets you are here.
+    unhook:
+      label: Take down the clapper
+      aliases: [take clapper, unhook clapper, take down clapper, silence bell, silence the bell, remove clapper]
+      show: {quest: {quest: mere.bell, stage: climb}}
+      when: {any: [{not: {present: mere.bellman}}, {unseen: {}}]}
+      do:
+        - tell: >-
+            One pin, rusted through. The clapper goes down past you, through two floors, and into the mud under the chapel as
+            far as it can go. The bell turns a little in the wind and says nothing. It seems to be a relief to everybody.
+        - soothe: {seconds: 120}
+        - set: bell_silenced
+      otherwise:
+        - tell: He has the rope, and he won't let go of it. You could make him, or be so quiet that he forgets you are here.
+green:
+  name: The Drowned Green
+  description: >-
+    A pump, a stone cross and a ring of apple trees. The trees are black and slick, and every one of them is in flower.
+  details:
+    trees, flower, flowers: The petals are cold. They smell of apples, and of pond.
+    pump: It works. You wish that it hadn't.
+    cross: "“To those of Nethercote who did not come back from the war.” Somebody has added, lower down, with a nail: “Lucky.”"
+  exits:
+    west: mere.street
+    north: mere.mill
+    south: mere.hall
+    east: mere.ford
+ford:
+  name: The Coach Road
+  description:
+    - The road out of the village goes down into the last of the lake, and doesn't come up again. There are wheel ruts under the water, and the water in them is moving.
+    - when: {present: mere.team}
+      text: Six horses stand out there up to their chests, in harness. They are waiting for somebody to say go.
+  details:
+    ruts, road, water: The mail went through at ten past two, on the night that the lake came. It was never late.
+    harness: Good leather, black with wet, and it goes back and back behind them to something that you can't see.
+  exits:
+    west: mere.green
+  residents:
+    - {npc: mere.team, every: 180}
+mill:
+  name: The Mill Pool
+  description: >-
+    The wheel has come off and lies in the race. Below it is the one deep place that the lake left behind when it went.
+    The surface is quite smooth. It is the smoothness of someone holding a door shut.
+  details:
+    wheel: Oak, black as iron. There are toothmarks in it, and they are a foot apart.
+    pool, surface: You take one step back, without having decided to.
+  exits:
+    south: mere.green
+  residents:
+    - {npc: mere.pike, every: 30}
+hall:
+  name: Nethercote Hall
+  description: >-
+    It was a fine house, and it still has the manners of one. The mud on the stairs is even. The clock in the hall has
+    stopped at ten past two. There are fresh boot prints across the floor, going down to the cellar and not coming up.
+  details:
+    clock: Ten past two in the morning, from the moon on it.
+    prints: Good boots, well mended. They were carrying something between them.
+    stairs: They go up to a landing, and from there straight into the sky.
+  exits:
+    north: mere.green
+    down: mere.cellar
+cellar:
+  name: The Hall Cellar
+  description:
+    - Vaults, and black water to the knee, and wine that is certainly ready by now. Something large goes round the far pillar, slowly, and doesn't come out the other side.
+    - when: [{quest: {quest: owls.case, stage: fetch}}, {not: {has: owls.case}}]
+      text: On the top rack, out of the wet, is a flat tin case with an owl scratched on it.
+  details:
+    wine: You could sell it to somebody you disliked.
+    boots: A pair of them, standing on the bottom step. Good ones, well mended.
+  exits:
+    up: mere.hall
+  residents:
+    - {npc: mere.pike, every: 40}
+  stock:
+    - {item: craft.shard, every: 360}
+  actions:
+    lift:
+      label: Take the tin case
+      aliases: [take case, take tin case, take the case, take the tin case, get case, take tin]
+      show: [{quest: {quest: owls.case, stage: fetch}}, {not: {has: owls.case}}]
+      when: {any: [{unseen: {}}, {not: {present: mere.pike}}]}
+      do:
+        - tell: You reach up and slide it off the rack. Something inside it chinks, very gently, like small bottles.
+        - give: owls.case
+      otherwise:
+        - tell: The water between you and the rack is moving. You would have to deal with that first, or go so softly that it doesn't notice.

@@ -1,0 +1,41 @@
+# A tiny world for engine tests. Not a game.
+gate:
+  name: Gate
+  description:
+    - An iron gate with a brass bell beside it.
+    - when: {flag: rang}
+      text: The bell is still humming.
+  exits:
+    north: yard.shed
+    east: yard.lane
+  details:
+    brass bell, bell: Green at the edges.
+  actions:
+    ring:
+      label: Ring the bell
+      aliases: [strike]
+      do:
+        - set: rang
+        - announce: The bell rings.
+  stock: [yard.lamp, {item: yard.pebble, count: 2, every: 10}]
+
+shed:   # dark in here
+  name: Shed
+  description: Tools and dust.
+  exits:
+    south: yard.gate
+    down:
+      to: yard.cellar
+      when: {has: yard.lamp}
+      blocked: Too dark to risk the ladder.
+  stock: [yard.crate, yard.red_apple, yard.green_apple]
+
+lane:
+  name: Lane
+  description: A lane.
+  exits: {west: yard.gate}
+
+cellar:
+  name: Cellar
+  description: Cold.
+  exits: {up: yard.shed}

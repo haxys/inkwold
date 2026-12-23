@@ -1,0 +1,48 @@
+wayside:
+  name: Three Dead Lamps
+  summary: There used to be a lamp at every bad place on the road. There is a person who minds that there isn't.
+  lead: There is a ladder behind the lamp in the Lamp Tower, and somebody is singing at the top of it.
+  stages:
+    light:
+      journal: >-
+        Perrin Ash has a map with three pins in it that they can't stop looking at. One is on the switchbacks, one is on the wood path, and one is at the mouth of the barrow in the fen. They were wayside lamps. They want lighting. It takes a little of what is inside you, and you don't get it back at once.
+      hint: Go to the switchbacks, north of the scree. Go to the wood path, west of the wood's edge. Go to the barrow mouth, south of the still pool. Light the lamp at each. It takes 15 Ember.
+      advance:
+        - {when: [{flag: lamp_switchbacks}, {flag: lamp_wood}, {flag: lamp_barrow}], to: say}
+    say:
+      journal: Three lamps are alight that weren't. From the last of them you could see the first.
+      hint: Tell Perrin Ash. Go up from the Lamp Tower.
+      at: lamps.loft
+      advance:
+        - {when: {flag: lamps_told}, to: done}
+    done:
+      journal: Perrin let you put in the white pins yourself. A carter came in after dark on the same night, the first in years. He said that he had just kept going to the next one.
+      ending: three white pins
+      do: [{pay: 30}, {standing: {faction: lamps.lamps, by: 45}}, {practise: {skill: ways.flame, amount: 20}}, {practise: {skill: ways.warding, amount: 20}}]
+beacons:
+  name: The First, the Second and the Last
+  summary: There were beacons on the moor, so that people lost in the snow could find the pass.
+  lead: Perrin Ash, up the ladder from the Lamp Tower, has three pins that are off the edge of the map.
+  stages:
+    light:
+      journal: >-
+        There are three beacons on the High Moor, past the Cold House. The first is low, the second is high, and the last is a lantern that can be turned to face either way. People died looking for them, after they went out. Perrin has never been able to decide if they
+        ought to say “people” or “we”.
+      hint: Cross the High Bridge and the snowfield, and go east on to the moor. The low beacon is north of the standing stones, the high one is north of that, and the last is east. Each takes 30 Ember, and the last two are not empty.
+      advance:
+        - {when: [{flag: beacon_low}, {flag: beacon_high}, {flag: beacon_far}], to: turn}
+    turn:
+      journal: All three are lit. The last one is still swinging on its chain. If it faces north, anyone who is out there will see it, and come, and nobody knows who that is. If it faces south, Cairnhold will never have a dark night again.
+      hint: Go and tell Perrin Ash, in the loft over the Lamp Tower. They will ask you which way it faces.
+      at: lamps.loft
+      advance:
+        - {when: {flag: beacon_north}, to: north}
+        - {when: {flag: beacon_south}, to: south}
+    north:
+      journal: It faces north. On the third night somebody walked in out of the white, with a child on their back, and asked if this was the place with the light. Perrin has had to get a bigger map.
+      ending: a light for strangers
+      do: [{pay: 80}, {give: craft.heart}, {standing: {faction: lamps.lamps, by: 70}}, {practise: {skill: ways.warding, amount: 40}}]
+    south:
+      journal: It faces south. In Back Lane they have started to leave the shutters open. There is one long gold stripe down the whole valley, right to the gate. Nobody has come from the north. Nobody would, now, know to.
+      ending: a light for home
+      do: [{pay: 80}, {give: craft.heart}, {standing: {faction: lamps.lamps, by: 70}}, {practise: {skill: ways.flame, amount: 40}}]

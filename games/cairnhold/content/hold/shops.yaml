@@ -1,0 +1,24 @@
+smithy:
+  name: Bera's rack
+  keeper: hold.bera
+  sells: {craft.iron_bar: 12, craft.charcoal: 6, craft.leather: 6, craft.knife: 2, craft.iron_sword: 2, craft.iron_shield: 2, craft.cap: 2, craft.mail: 1}
+  buys: [weapon, armour, metal, hide, wood]
+  silver: 200
+stillroom:
+  name: The still-room shelf
+  keeper: hold.tamsin
+  sells: {craft.red_tonic: 6, craft.blue_tonic: 4, craft.silverleaf: 3, craft.redcap: 3, craft.wolfs_tongue: 3, craft.emberroot: 3, craft.bog_cotton: 3}
+  buys: [plant, brew]
+  silver: 150
+square:
+  name: Corvin's table
+  keeper: hold.corvin
+  sells: {craft.linen: 8, craft.leather: 4, craft.boots: 2, craft.hood: 2, craft.staff: 2, craft.red_tonic: 3, craft.runners_shoes: 1}
+  buys: [weapon, armour, material, plant, brew, shard, trinket]
+  silver: 300
+tower:
+  name: Wenna's drawer
+  keeper: hold.wenna
+  sells: {craft.chip: 4, craft.shard: 1, craft.grey_hood: 1, craft.warders_cloak: 1, craft.robe: 2}
+  buys: [shard, trinket]
+  silver: 120

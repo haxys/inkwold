@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opening…</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/game/theme.css">
+<script type="module" src="/static/app.js"></script>
+</head>
+<body data-stage="opening">
+<a class="skip" href="#input">Skip to the command line</a>
+
+<main id="door" aria-labelledby="door-title">
+  <div class="door-card">
+    <h1 id="door-title"></h1>
+    <p id="door-tagline"></p>
+    <p id="door-welcome"></p>
+    <form id="door-form" autocomplete="on">
+      <label for="name">What should people call you?</label>
+      <input id="name" name="username" autocomplete="username" maxlength="16" required spellcheck="false">
+      <div id="password-row" hidden>
+        <label for="password">Password for that name</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" maxlength="200">
+      </div>
+      <button type="submit">Step in</button>
+      <p id="door-note" role="status"></p>
+    </form>
+  </div>
+</main>
+
+<div id="world">
+  <header id="bar">
+    <p id="game-title"></p>
+    <p id="clock" aria-label="World time"></p>
+    <p id="link" role="status"></p>
+    <nav aria-label="Tools">
+      <span id="shortcuts"></span>
+      <button type="button" data-cmd="help">Help</button>
+      <button type="button" id="open-settings">Settings</button>
+      <button type="button" id="toggle-side" aria-expanded="false" aria-controls="side">Around you</button>
+    </nav>
+  </header>
+
+  <section id="story" aria-label="What happens">
+    <div id="playtest" hidden>
+      <span>This is a private playtest. Nothing here is shared or saved.</span>
+      <button type="button" data-cmd="build leave">Leave</button>
+    </div>
+    <div id="log" role="log" aria-live="polite" aria-relevant="additions" tabindex="0"></div>
+    <button type="button" id="to-latest" hidden>New text below</button>
+    <div id="pinned"></div>
+    <div id="urgent" role="group" aria-label="Quick"></div>
+    <div id="offers" role="group" aria-label="Things you could do"></div>
+    <form id="composer" autocomplete="off">
+      <label for="input" class="unseen">Type what you want to do</label>
+      <input id="input" role="combobox" aria-expanded="false" aria-controls="completions"
+        aria-autocomplete="list" autocapitalize="none" autocorrect="off" spellcheck="false"
+        enterkeyhint="send" maxlength="4000" placeholder="Type what you want to do">
+      <button type="submit">Do it</button>
+      <ul id="completions" role="listbox" aria-label="Suggestions" hidden></ul>
+    </form>
+  </section>
+
+  <aside id="side" aria-label="Around you">
+    <section id="map-box" aria-labelledby="map-title">
+      <h2 id="map-title">Map</h2>
+      <div id="map"></div>
+      <details id="places"><summary>Places you know</summary><ul id="places-list"></ul></details>
+    </section>
+    <section aria-labelledby="here-title">
+      <h2 id="here-title">Here</h2>
+      <div id="exits" role="group" aria-label="Ways out"></div>
+      <ul id="people" class="cards" aria-label="People here"></ul>
+      <ul id="items" class="cards" aria-label="Things here"></ul>
+    </section>
+    <section aria-labelledby="journal-title">
+      <h2 id="journal-title">Journal</h2>
+      <ul id="journal"></ul>
+    </section>
+    <div id="panels"></div>
+    <section aria-labelledby="carry-title">
+      <h2 id="carry-title">Carrying <span id="load"></span></h2>
+      <ul id="inventory" class="cards"></ul>
+    </section>
+  </aside>
+</div>
+
+<dialog id="settings" aria-labelledby="settings-title">
+  <form method="dialog">
+    <h2 id="settings-title">Settings</h2>
+    <label>Light
+      <select id="set-light">
+        <option value="">Match this device</option><option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select></label>
+    <label>Text size
+      <select id="set-size">
+        <option value="">Standard</option><option value="large">Large</option>
+        <option value="larger">Larger</option>
+      </select></label>
+    <label class="check"><input type="checkbox" id="set-quiet"> Screen reader: skip comings and goings</label>
+    <p class="keys">Keys: <kbd>/</kbd> command line, <kbd>Tab</kbd> complete, <kbd>↑</kbd> <kbd>↓</kbd>
+      earlier lines, <kbd>Alt</kbd>+<kbd>M</kbd> map, <kbd>Alt</kbd>+<kbd>H</kbd> what is here,
+      <kbd>Alt</kbd>+<kbd>L</kbd> the story.</p>
+    <div class="row"><button type="button" id="set-password">Set a password</button><button type="button" data-cmd="characters" data-close>Your characters</button><button>Close</button></div>
+  </form>
+</dialog>
+
+<dialog id="password-box" aria-labelledby="pw-title">
+  <form id="pw-form">
+    <h2 id="pw-title">Set a password</h2>
+    <p>Use it with your name to come back from any device.</p>
+    <input type="text" name="username" id="pw-user" autocomplete="username" hidden>
+    <label for="pw-new">New password, at least 8 characters</label>
+    <input id="pw-new" type="password" autocomplete="new-password" minlength="8" maxlength="200" required>
+    <div class="row"><button type="submit">Set password</button><button type="button" data-close>Cancel</button></div>
+  </form>
+</dialog>
+
+<dialog id="sheet" aria-labelledby="sheet-title">
+  <div class="row spread"><h2 id="sheet-title" tabindex="-1"></h2><button type="button" id="sheet-close" data-close>Close</button></div>
+  <p id="sheet-news" role="status"></p>
+  <div id="sheet-body"></div>
+</dialog>
+
+<dialog id="admin" aria-labelledby="admin-title">
+  <div class="row spread"><h2 id="admin-title">World status</h2><button type="button" id="admin-close">Close</button></div>
+  <div id="admin-body"></div>
+</dialog>
+
+<dialog id="editor" aria-labelledby="editor-title">
+  <form id="editor-form">
+    <div class="row spread"><h2 id="editor-title"></h2><button type="button" id="editor-close">Close</button></div>
+    <div role="group" aria-label="Editor view" class="row tabs">
+      <button type="button" id="as-form" aria-pressed="true">Form</button>
+      <button type="button" id="as-text" aria-pressed="false">Text</button>
+    </div>
+    <div id="editor-problems" role="status"></div>
+    <div id="editor-fields"></div>
+    <label id="editor-text-row" hidden>Definition, as YAML
+      <textarea id="editor-text" rows="24" spellcheck="false"></textarea></label>
+    <div class="row foot">
+      <button type="submit">Save draft</button>
+      <button type="button" id="ed-preview">Preview</button>
+      <button type="button" id="ed-playtest">Playtest</button>
+      <button type="button" id="ed-publish">Publish</button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>

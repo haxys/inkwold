@@ -1,0 +1,44 @@
+/* The Long Ebb: salt fog by day, deep water by night, and the orange of a channel buoy.
+   A tide staff runs between the story and the sidebar, and fills as the sea comes in. */
+@font-face {
+  font-family: "Stencil"; font-weight: 100 900; font-display: swap;
+  src: url("/game/big-shoulders-stencil-latin-wght-normal.woff2") format("woff2");
+}
+:root {
+  --ground: light-dark(#dfe6e4, #0d1a20);
+  --sheet: light-dark(#eef2f0, #13252c);
+  --ink: light-dark(#10242c, #d9e4e2);
+  --dim: light-dark(#475f66, #8fa6aa);
+  --rule: light-dark(#b2c2c1, #29434b);
+  --accent: light-dark(#b03a10, #ff8a55);
+  --person: light-dark(#0c5a63, #7fd0cf);
+  --thing: light-dark(#5b5410, #cfc777);
+  --speech: light-dark(#0b1a20, #f6fbfa);
+  --warn: light-dark(#a02316, #ffa08c);
+  --water: light-dark(#7ea9ab, #1f5963);
+  --display: "Stencil", "Atkinson", sans-serif;
+  --display-weight: 800;
+  --display-case: uppercase;
+  --display-spacing: -.01em;
+  --radius: 2px;
+}
+#world { grid-template-columns: minmax(0, 1fr) 1.6rem 22rem; grid-template-areas: "bar bar bar" "story staff side"; }
+#world::before {
+  content: ""; grid-area: staff; border-inline: 1px solid var(--rule);
+  background:
+    repeating-linear-gradient(to top, var(--ink) 0 2px, transparent 2px 5%) left / 45% 100% no-repeat,
+    repeating-linear-gradient(to top, var(--ink) 0 2px, transparent 2px 25%) left / 85% 100% no-repeat,
+    linear-gradient(to top, var(--water) calc(var(--level) * 100%), var(--sheet) calc(var(--level) * 100%));
+}
+#side { border-left: 0; }
+#game-title { color: var(--accent); }
+#door { background: linear-gradient(to top, var(--water) 24%, transparent 24.1%), var(--ground); }
+.l-room { letter-spacing: .01em; }
+.label { font-size: 12px; }
+@media (max-width: 860px) {
+  #world { grid-template-columns: minmax(0, 1fr) .7rem; grid-template-areas: "bar bar" "story staff"; }
+  body[data-side] #side { grid-column: 1 / -1; }
+}
+
+/* What the salt remembers, set apart from what is happening now. */
+.l-echo { border-left: 2px solid var(--accent); padding-left: .9rem; margin-bottom: 0; padding-block: .2rem; }

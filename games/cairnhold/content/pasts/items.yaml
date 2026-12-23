@@ -1,0 +1,18 @@
+colours: {name: rolled colours, nouns: [colours, flag, cloth], description: "Blue, once, with a white bird on it. Eleven names are sewn round the edge, each by whoever it belonged to. The last is yours. You never could sew.", bulk: 1}
+lamp: {name: clay lamp, nouns: [lamp], description: "It fits in one hand. It is lit, and it doesn't mind the wind.", bulk: 1}
+brooch: {name: silver brooch, nouns: [brooch], description: "A leaf, with a bent pin. On the back somebody has cut “A. to B., so that you'll come home.” You had never turned it over.", bulk: 0}
+cup: {name: stoppered cup, nouns: [cup], description: "A horn cup with a wooden stopper, sealed with wax. You have carried it for four years, and you have never opened it.", bulk: 0}
+
+# What each ending leaves someone with.
+ribbon: {name: strip of blue cloth, nouns: [ribbon, cloth, strip], description: "It was the corner with your name in it. The captain cut it off for you, and looked at the ceiling while they did it.", bulk: 0, worth: 40, tags: [armour], wear: neck, lends: {health: 15, armour: 3}}
+ash_ring: {name: ring of ash and wire, nouns: [ring, necklace], description: "Wire from the fringe, on a cord. It is still a little warm. Nobody will ever follow it anywhere.", bulk: 0, worth: 40, tags: [armour], wear: neck, lends: {breath: 1, power: 2}}
+wick: {name: plaited wick, nouns: [wick], description: "The end of the wick from the lamp at the lookout. It was longer than the lamp needed.", bulk: 0, worth: 40, tags: [armour], wear: neck, lends: {ember: 20, warmth: 5}}
+thimble: {name: brass thimble, nouns: [thimble], description: "One of the two in the Quiet House gave it to you. She pointed at the lamp, and then at you, and then she went to sleep.", bulk: 0, worth: 40, tags: [armour], wear: neck, lends: {mend_power: 20}}
+arrow: {name: old arrowhead, nouns: [arrowhead], description: "Yours. The barb had grown over. You have never been so careful about anything.", bulk: 0, worth: 40, tags: [armour], wear: neck, lends: {stealth: 14}}
+hide: {name: white hood, nouns: [hood], description: "White hide, and softer than it should be. Other hunters will look at it, and then at you.", bulk: 2, worth: 90, tags: [armour], wear: head, lends: {armour: 7, ambush: 0.4}}
+punch: {name: maker's punch, nouns: [punch], description: "A steel punch with your own mark on the end of it, back to front. It isn't a very good mark. It is yours, though.", bulk: 0, worth: 40, tags: [armour], wear: neck, lends: {craft: 4}}
+apron: {name: scorched apron, nouns: [apron], description: "Bera's old one. “It stops sparks,” she said, “and it stops people asking you things.”", bulk: 4, worth: 60, tags: [armour], wear: body, lends: {armour: 9, warmth: 18}}
+stopper: {name: wooden stopper, nouns: [stopper], description: "Tamsin drilled it and put it on a string. It doesn't stop anything now.", bulk: 0, worth: 40, tags: [armour], wear: neck, lends: {brewing: 12}}
+empty_cup: {name: clean cup, nouns: [cup], description: "A horn cup. It has been washed eleven times. It's a cup.", bulk: 0, worth: 40, tags: [armour], wear: neck, lends: {health: 10, ember: 10}}
+leaf: {name: bent pin, nouns: [pin], description: "Bera kept the leaf. She gave you the pin, since it was the only part of it that was ever yours.", bulk: 0, worth: 40, tags: [armour], wear: neck, lends: {haggle: 3, capacity: 8}}
+gloves: {name: soft gloves, nouns: [gloves], description: "They were on the step the next morning, with no note. She knows. She has decided not to have said so. You wear them on a cord round your neck, and put them on when it matters.", bulk: 0, worth: 40, tags: [armour], wear: neck, lends: {stealth: 8, capacity: 8}}

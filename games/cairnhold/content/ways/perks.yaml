@@ -1,0 +1,56 @@
+# Each lends numbers that the rules ask about. “Numbers” in the help explains them.
+
+# --- Arms
+firm_grip: {name: Firm Grip, skill: ways.arms, at: 15, summary: "Every weapon hits a little harder.", lends: {power: 2}}
+follow_through: {name: Follow Through, skill: ways.arms, at: 22, after: ways.firm_grip, summary: "You hit much harder when something is off balance.", lends: {followup: 40}}
+long_wind: {name: Long Wind, skill: ways.arms, at: 30, after: ways.firm_grip, summary: "Swinging takes less Stamina.", lends: {swing_ease: 2, breath: 1}}
+wide_arc: {name: Wide Arc, skill: ways.arms, at: 40, after: ways.follow_through, summary: "A blow goes on into something else that is attacking you.", lends: {cleave: 60}}
+last_word: {name: The Last Word, skill: ways.arms, at: 50, after: ways.wide_arc, summary: "You hit twice as hard when something is nearly done.", lends: {finish: 100}}
+
+# --- Guard
+braced: {name: Braced, skill: ways.guard, at: 15, summary: "You wear armour as if it were better than it is.", lends: {armour: 5}}
+settled_shield: {name: Settled Shield, skill: ways.guard, at: 22, after: ways.braced, summary: "Blocking and shoving take less Stamina.", lends: {block_ease: 3, shove_ease: 5}}
+answer: {name: The Answer, skill: ways.guard, at: 30, after: ways.settled_shield, summary: "Whatever you block gets the edge back.", lends: {riposte: 8}}
+unmoved: {name: Unmoved, skill: ways.guard, at: 40, after: ways.answer, summary: "Nothing gets through a block, and a block takes half of what no shield should stop.", lends: {absorb: 20, brace: 50}}
+second_wind: {name: Second Wind, skill: ways.guard, at: 50, after: ways.unmoved, summary: "Once in each fight, when it is going badly, you find more in yourself.", lends: {second_wind: 40}}
+
+# --- Flame
+kindled: {name: Kindled, skill: ways.flame, at: 15, summary: "There is more Ember in you.", lends: {ember: 25}}
+flare: {name: Flare, skill: ways.flame, at: 22, after: ways.kindled, summary: "You can burn everything around you at once.", teaches: [ways.flare]}
+cold_snap: {name: Cold Snap, skill: ways.flame, at: 30, after: ways.kindled, summary: "You can stop any blow before it falls.", teaches: [ways.snap]}
+quick_hands: {name: Quick Hands, skill: ways.flame, at: 40, after: ways.flare, summary: "You cast a second faster.", lends: {quick_hands: 1}}
+white_heat: {name: White Heat, skill: ways.flame, at: 50, after: ways.quick_hands, summary: "Everything you burn burns harder.", lends: {spell_power: 40}}
+
+# --- Warding
+steady_light: {name: Steady Light, skill: ways.warding, at: 15, summary: "Your spells cost less Ember.", lends: {thrift: 15}}
+shell: {name: Shell, skill: ways.warding, at: 22, after: ways.steady_light, summary: "You can wear Ember like armour.", teaches: [ways.shell]}
+hush: {name: Hush, skill: ways.warding, at: 30, after: ways.steady_light, summary: "You can make a creature forget why it was angry.", teaches: [ways.hush]}
+shared_warmth: {name: Shared Warmth, skill: ways.warding, at: 40, after: ways.shell, summary: "Whatever good your spells do you they do for everyone with you.", lends: {shared: 1, ember_flow: 0.5}}
+last_ember: {name: The Last Ember, skill: ways.warding, at: 50, after: ways.shared_warmth, summary: "When you would fall, 40 Ember keeps you up instead.", lends: {last_ember: 1}}
+
+# --- Shadow
+soft_step: {name: Soft Step, skill: ways.shadow, at: 15, summary: "You are harder to notice.", lends: {stealth: 20}}
+from_the_dark: {name: From the Dark, skill: ways.shadow, at: 22, after: ways.soft_step, summary: "A blow from hiding does far more.", lends: {ambush: 1.5}}
+half_turn: {name: Half Turn, skill: ways.shadow, at: 30, after: ways.soft_step, summary: "Dodging takes less Stamina and leaves them off balance.", lends: {dodge_ease: 6, sidestep: 1}}
+gone: {name: Gone, skill: ways.shadow, at: 40, after: ways.half_turn, summary: "You can slip out of sight in the middle of a fight.", lends: {vanish: 1}}
+unseen_hand: {name: Unseen Hand, skill: ways.shadow, at: 50, after: ways.from_the_dark, summary: "You are very hard to notice and worse to be noticed by.", lends: {stealth: 20, ambush: 1.5}}
+
+# Arms, for the devoted: one or the other
+heavy_hand: {name: Heavy Hand, skill: ways.arms, at: 60, instead_of: ways.quick_blade, summary: "You hit less often than some, and it matters more.", lends: {power: 10}}
+quick_blade: {name: Quick Blade, skill: ways.arms, at: 60, instead_of: ways.heavy_hand, summary: "You swing half as often again.", lends: {swift: 1}}
+
+# Guard, for the devoted: one or the other
+stone_wall: {name: Stone Wall, skill: ways.guard, at: 60, instead_of: ways.coiled_spring, summary: "You stand where you like, and things break on you.", lends: {armour: 14, health: 25}}
+coiled_spring: {name: Coiled Spring, skill: ways.guard, at: 60, instead_of: ways.stone_wall, summary: "Whatever you block pays for it, and a shove costs you little.", lends: {riposte: 16, shove_ease: 4}}
+
+# Flame, for the devoted: one or the other
+wildfire: {name: Wildfire, skill: ways.flame, at: 60, instead_of: ways.deep_well, summary: "Everything you burn burns a good deal harder.", lends: {spell_power: 50}}
+deep_well: {name: Deep Well, skill: ways.flame, at: 60, instead_of: ways.wildfire, summary: "You can go on burning things for a long time.", lends: {thrift: 20, ember: 50}}
+
+# Warding, for the devoted: one or the other
+open_hand: {name: Open Hand, skill: ways.warding, at: 60, instead_of: ways.winter_coat, summary: "You give far more back when you mend.", lends: {mend_power: 60}}
+winter_coat: {name: Winter Coat, skill: ways.warding, at: 60, instead_of: ways.open_hand, summary: "Little that burns or bites can reach you.", lends: {warmth: 30, armour: 8}}
+
+# Shadow, for the devoted: one or the other
+quiet_knife: {name: Quiet Knife, skill: ways.shadow, at: 60, instead_of: ways.smoke, summary: "Your first blow is very often the last.", lends: {ambush: 2}}
+smoke: {name: Smoke, skill: ways.shadow, at: 60, instead_of: ways.quiet_knife, summary: "You are nearly impossible to see, or to hit.", lends: {stealth: 35, dodge_ease: 4}}

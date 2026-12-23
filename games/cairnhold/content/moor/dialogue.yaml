@@ -1,0 +1,76 @@
+ysolt:
+  start:
+    - {when: {quest: {quest: moor.wool, ending: bread for wool}}, go: bread}
+    - {when: {quest: {quest: moor.wool, ending: driven off}}, go: quiet}
+    - {when: {quest: moor.wool}, go: during}
+    - {go: hello}
+  nodes:
+    hello:
+      say: Stop there. You're from over the hill. From the town. There's a town? My gran said that there was a town. We thought it was a story, to make us eat.
+      options:
+        - text: We thought there was nobody up here.
+          go: nobody
+        - text: What happened to the pen?
+          about: [reavers, pen, sheep, raiders]
+          go: reavers
+        - text: I'm only passing through.
+    nobody:
+      say: "We put a light out, every year, on the hill. Nobody came. After a while you think, well, they don't want to."
+      options:
+        - text: What happened to the pen?
+          go: reavers
+        - text: Somebody's come now.
+    reavers:
+      say: >-
+        Reavers. They come at night, and take three, and leave the gate shut behind them. That's Asa. I taught her that. She was my neighbour. Hers died, all her sheep, the second winter, and she wouldn't ask. Then she had people with her, and she couldn't
+        ask. I'd give them the mutton. It's that I can't live on it either.
+      options:
+        - text: What do you need?
+          go: need
+        - text: I could make them stop.
+          when: {not: {quest: moor.wool}}
+          do: [{begin: moor.wool}]
+          go: stop
+        - text: That's hard.
+    need:
+      say: Bread. Do you know how long it is since I had bread? I've wool to the rafters. You can't eat it. We've tried.
+      options:
+        - text: I know a man who would sell his own awning for cheap wool.
+          when: {not: {quest: moor.wool}}
+          do: [{begin: moor.wool}]
+          go: corvin
+        - text: I could make the reavers stop.
+          when: {not: {quest: moor.wool}}
+          do: [{begin: moor.wool}]
+          go: stop
+        - text: I'll see what I can do.
+    corvin:
+      say: Then go and tell him. But it's a long way, and they're on the road. Whoever he sends, she'll have the cart off them, and the horse. ...I don't suppose that he'd hire her?
+    stop:
+      say: She's in the big lantern, on the last hill. If she's gone the rest will go. I'm not asking you to. I want you to remember that I didn't ask. She'll look you in the eye, and say something fair.
+    during:
+      say: Three more, last night. She shut the gate.
+      options:
+        - text: Your captain is dead. The rest will scatter.
+          when: {bested: moor.captain}
+          do: [{set: wool_driven}]
+          go: quiet
+        - text: How can I help?
+          go: how
+        - text: I'm working on it.
+    how:
+      say: A cart with bread on it, or the end of Asa. I'd sooner it was the cart. I'd sooner that it was soon.
+    bread:
+      say: I had toast. I had it this morning, with my eyes shut. Asa was at the table. She didn't say anything, and I didn't say anything, and she had four pieces.
+    quiet:
+      say: It's quiet. I sleep. I keep counting, and it keeps coming out right. ...Take this. It's the best one. I was keeping it for somebody.
+  topics:
+    - words: [asa, captain]
+      say: She was funny. That's what I can't get past. She used to do all the sheep's voices.
+    - words: [fort, tower, watchman]
+      say: West. There's somebody up in the tower. My gran used to wave to him. He doesn't bother anybody. He just wants to be told something.
+    - words: [beacon, beacons, light]
+      say: There are three. They were lit so that people in the snow could find us, and then so that we could find the town. Then nobody could spare it.
+    - words: [hatch, sheep, warm]
+      say: That's Duchess. She won't move. If you want to go down, you go round her.
+  unknown: That's a town thing, is it?

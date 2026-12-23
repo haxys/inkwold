@@ -1,0 +1,24 @@
+route_nine:
+  title: Route Nine
+  at: "00:25"
+  text: "“STATE POLICE, 12.20 AM. ROCK DOWN ON ROUTE NINE AT MILLER CUT, BOTH LANES. TRAFFIC TO USE THE OLD MILL ROAD.”"
+  do: [{set: {name: tonight_route_nine, on: world}}, {tell: "Out past the river a pair of headlights slows, and turns off."}]
+lost_dog:
+  title: Lost Dog
+  at: "01:45"
+  text: "“HARROW. BROWN DOG, ONE WHITE FOOT, ANSWERS TO CAPTAIN. LAST SEEN MILL STREET. A BOY IS ASKING.”"
+  do: [{set: {name: tonight_dog, on: world}}]
+harrow_dam:
+  title: Harrow Dam
+  at: "02:45"
+  text: "“URGENT. HARROW DAM HAS FAILED. ALL PERSONS BELOW THE MILL TO HIGH GROUND AT ONCE. DO NOT USE BRIDGE.” The paper's yellow. The strip is dated 4.40 A.M., APRIL 11, 1961."
+  do:
+    - {set: {name: tonight_panic, on: world}}
+    - {push: 12}
+    - {tell: {text: "Down in Harrow the lights come on, all of them, street after street. Then the headlights start. It's a good dam. They built it again in 1963. You know that, and they're running.", tone: story}}
+    - {after: {minutes: 5, do: [{air: "That's it. That's it, honey. Say it again."}]}}
+clearing:
+  title: Clearing by Six
+  at: "04:45"
+  text: "“WEATHER, 4.40 AM. RAIN MOVING OFF EAST. CLEAR BY SUNRISE, WHICH IS 5.58.”"
+  do: [{set: {name: tonight_clearing, on: world}}, {tell: You hear yourself say the word sunrise. It sounds like something you made up.}]

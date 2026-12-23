@@ -1,0 +1,19 @@
+unhooked:
+  room: hill.bell_tower
+  title: Somebody with a ladder
+  when: three years ago
+  scene:
+    - It is the morning after. The bell is still moving a little.
+    - "Kit Marrow comes up the stair with a ladder and a blanket, wraps the clapper as if it were a child, and unhooks it."
+    - "“You told him it was clear,” Kit says to the bell. “You don't get to say anything else.”"
+  act: common.took
+  who: wreck.kit
+  what: the chapel bell's clapper
+aground:
+  room: wreck.slant_deck
+  title: Six in the evening
+  when: forty years ago
+  scene:
+    - The deck is level. It's crowded with people in hats, and every one of them is waving.
+    - Then all of them stop waving, not together, but one by one.
+    - The deck begins to tilt. A woman of thirty in a captain's coat walks up it, against it, and takes hold of the wheel, and holds on.

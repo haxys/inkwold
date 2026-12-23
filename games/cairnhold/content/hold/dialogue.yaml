@@ -1,0 +1,1157 @@
+ide:
+  start:
+    - {when: {quest_done: hold.scratches}, go: after}
+    - {when: {quest: {quest: hold.scratches, stage: tell}}, go: done}
+    - {when: {quest: hold.scratches}, go: waiting}
+    - {when: {number: {name: power, at_least: 5}}, go: armed}
+    - {go: hello}
+  nodes:
+    armed:
+      say: >-
+        First one up the road this year, and you've had a sword off my rack before you've said good morning. Good.
+        You may want it.
+      options: &greeting
+        - text: What am I going to need it for?
+          go: wolf
+        - text: What are those marks on the gate?
+          go: wolf
+        - text: You haven't asked what I did before this.
+          when: {not: {has_past: {}}}
+          go: past
+        - text: I'll be careful.
+    hello:
+      say: >-
+        First one up the road this year, and not so much as a stick on you. Take what you need from the rack. I
+        would sooner lend it than carry you in.
+      options: *greeting
+    wolf:
+      say: >-
+        Something with four claws to a foot. A wolf, and a bold one, down in the thicket past the bend. It
+        comes up at night and tries the gate. I can't leave it, and I can't sleep for it.
+      options:
+        - text: I'll go and see to it.
+          do: [{begin: hold.scratches}]
+          go: advice
+        - text: How would anyone fight a thing like that?
+          go: lesson
+        - text: That sounds like your job.
+          go: job
+    past:
+      say: I don't, as a rule. But go on. It's a long road for somebody with nothing to leave.
+      options:
+        - text: I carried a spear for a lord who lost.
+          do: [{remember: pasts.soldier}]
+          go: known
+        - text: I kept the lamps in a house of learning, until there was no house.
+          do: [{remember: pasts.keeper}]
+          go: known
+        - text: I ate what I could catch, on land that wasn't mine.
+          do: [{remember: pasts.poacher}]
+          go: known
+        - text: I worked another man's forge, and he signed what I made.
+          do: [{remember: pasts.forgehand}]
+          go: known
+        - text: People came to me when they couldn't pay anybody else.
+          do: [{remember: pasts.healer}]
+          go: known
+        - text: I sold things. Some of them were mine.
+          do: [{remember: pasts.peddler}]
+          go: known
+        - text: I'd rather not say.
+    known:
+      say: Then you've a head start on somebody. It won't hold you to anything up here. It might come up the road after you, though. It mostly does.
+      options:
+        - text: What are those marks on the gate?
+          go: wolf
+        - text: I'll remember that.
+    job:
+      say: It is. I have one gate and one pair of legs. Think about it.
+      options:
+        - text: All right. I'll go.
+          do: [{begin: hold.scratches}]
+          go: advice
+        - text: I have thought about it.
+    lesson:
+      say: >-
+        Watch it, and not your own hands. Everything shows you what it means to do. If it comes with its teeth, block, and hit
+        it while it's off its feet. If it throws its whole weight, no shield will help, so dodge. And if it stops to
+        gather itself, shove it, before it finishes.
+      options:
+        - text: Then I'll go and see to it.
+          when: {not: {quest: hold.scratches}}
+          do: [{begin: hold.scratches}]
+          go: advice
+        - text: Block, dodge, shove. I have it.
+    advice:
+      say: >-
+        Wear the coat, and hold the sword. You would be surprised who forgets. North along the road, and east at the bend.
+        Osk's stew first, if you have any sense.
+      options:
+        - text: How do I fight it?
+          go: lesson
+        - text: I'm going.
+    waiting:
+      say: It's still out there. I heard it.
+      options:
+        - text: Tell me again how to fight it.
+          go: lesson
+        - text: I'm on my way.
+    done:
+      say: You're walking, so it isn't. Let me see. Well. That is a lot of wolf.
+      options:
+        - text: The gate should be quiet tonight.
+          do: [{give: hold.charm}, {set: told_ide}, {warm: 15}]
+          go: charm
+    charm:
+      say: >-
+        Take this. It came off the last one, my mother's time. It keeps you warm, and if you have any fire in you, it
+        feeds it. I never did.
+      options:
+        - text: Thank you, Sergeant.
+    after:
+      say:
+        - when: {not: {quest_done: hold.lamp}}
+          text: Quiet out there. I'm going to sleep tonight. Six hours. You have no idea.
+        - when: {quest: {quest: hold.lamp, ending: the lamp broken}}
+          text: The whole pass went white for as long as it takes to shout. Hob rang the bell. For once I let him. Was that you?
+        - when: {quest: {quest: hold.lamp, ending: two lamps lit}}
+          text: Hob says there are forty lights at the top of the pass. I told him to go ahead and tell people. He didn't know what to do with himself.
+        - when: {quest: {quest: hold.lamp, ending: the light brought home}}
+          text: You came through my gate with a light in your coat, and the snow on the road had gone before I'd shut it behind you. I'll not ask.
+      options:
+        - text: Is there anything else out there?
+          go: more
+        - text: Is there any work going?
+          do: [{offer_work: {}}]
+        - text: Good.
+    more:
+      say:
+        - when: {not: {quest: hold.lamp}}
+          text: "Wolves don't come this low in spring unless something is pushing them. It's cold up there, and it's coming down. Wenna in the tower knows more than she says."
+        - There's always another wolf. And if you want someone to practise on who talks back, there's the ring, south and down.
+  topics:
+    - words: [wolf, scratches, marks, gate]
+      say: Down the road, past the bend, in the thicket. It watches you a while before it comes. Use that.
+    - words: [road, lanterns, guards, night]
+      say:
+        - {when: {holds: {contest: hold.road, faction: watch.watch}}, text: "I've got two on the gate at night, and I'm asleep by eleven. I'd forgotten about being asleep."}
+        - {when: {holds: {contest: hold.road, faction: owls.owls}}, text: "Somebody's taking my lanterns. They leave a turnip. I've had soup four nights running."}
+        - {when: {not: {any: [{holds: {contest: hold.road, faction: watch.watch}}, {holds: {contest: hold.road, faction: owls.owls}}]}}, text: "It's dark, and it's got wolves in it. You can help the captain light it, or you can help them down at the reeds not to. I know which I'd like."}
+    - words: [captain, stroud, watch, recruit, join]
+      say: Up the steps, and east along the wall. The captain's all right. They've been here a week, and they've washed the windows.
+    - words: [owls, smugglers, wren]
+      say: There's a mark on a post, out on the mere. I've never seen it. If I'd seen it I'd have to go and do something about it.
+    - words: [ring, arena, fighting]
+      say: South, and down the steps. If you go down, you've agreed to it. Nowhere else, or you answer to me.
+    - words: [ember, fire, magic]
+      say: Some people have it. A warmth they can throw. If you have it you'll know. Try to “scorch” something that deserves it.
+  unknown: I watch a gate. Ask me about the gate.
+osk:
+  start:
+    - {when: {quest_done: hold.lamp}, go: warm}
+    - {go: hello}
+  nodes:
+    warm:
+      say: They're sitting further from the fire. Have you noticed? I've had to move the benches. Never thought I'd have to move the benches.
+      options: &osk_talk
+        - text: What's in it?
+          go: turnip
+        - text: Have people been brought in here hurt?
+          go: hurt
+        - text: Lio says you used to sing. There was one about a lamp.
+          about: [song, lio, singing]
+          when: [{quest: {quest: hold.song, stage: gather}}, {not: {flag: verse_osk}}]
+          go: verse
+        - text: Thank you.
+    hello:
+      say:
+        - {when: {at: hold.hearth}, text: Sit. Eat. You look like the road.}
+        - {when: {not: {at: hold.hearth}}, text: The pot can spare me for an hour. It'll be the same pot.}
+      options: *osk_talk
+    verse:
+      say: >-
+        Not since my father. He had the start of it. “She lit them in, she lit them warm, she lit them through the door. And half the light
+        she had to give, she gave, and gave them more.” He'd stop there and go and see to the fire. I thought that was the end.
+      do: [{set: verse_osk}]
+      options:
+        - text: I don't think it was.
+        - text: Thank you, Osk.
+    turnip:
+      say: Turnip. And confidence. It's worth twenty more knocks to a fighting man, and that's not me saying so, that's Ide.
+    hurt:
+      say: Everyone who falls down out there wakes up on that bench. We go and get them. We always have.
+  topics:
+    - words: [song]
+      say: You have my father's bit. He'd be surprised that anybody wanted it.
+    - words: [stew, food, pot]
+      say: Help yourself. It never gets any lower. I've stopped asking.
+  unknown: Couldn't tell you. Have some stew.
+bera:
+  start:
+    - {when: [{quest: {quest: pasts.brooch, stage: choose}}, {has: pasts.brooch}], go: brooch}
+    - {when: {quest: {quest: pasts.mark, stage: choose}}, go: mark}
+    - {go: hello}
+  nodes:
+    mark:
+      say: You've been at my rack. You had your thumb on the mark. Halloran's, those. I bought two dozen from him, ten years back. I always thought they were better than he was.
+      options:
+        - text: I made them. I'd like to strike my own mark. This is mine, too.
+          when: {has_work: {tag: weapon}}
+          do: [{set: mark_struck}]
+          go: marked
+        - text: I made them. I'd like to strike my own mark.
+          when: {not: {has_work: {tag: weapon}}}
+          go: mark_show
+        - text: They're good swords. Let him have them.
+          do: [{set: mark_left}]
+          go: mark_left
+        - text: Something else, Bera.
+          go: hello
+    mark_show:
+      say: Then show me one. A blade that you made here, on that anvil, and that isn't rough. I don't lend the punch out for stories.
+    marked:
+      say: Hm. Left-handed. In a hurry near the point. ...Yes. That's the same hand. Hold it straight, now, and hit it once. Only once. Nobody gets two goes at a name.
+    mark_left:
+      say: He fed you, I suppose. That's something. That's not much. Take the apron. You'll want one that isn't his.
+    brooch:
+      say: Shut the door, if you're coming in. What's that you've got?
+      options:
+        - text: It's yours. I took it out of your coat, at a fair, and I sold it.
+          do: [{take: pasts.brooch}, {set: brooch_owned}]
+          go: brooch_told
+        - text: Nothing. Something else, Bera.
+          go: hello
+    brooch_told:
+      say: ...What did you get for it? ...Eleven. You were robbed. It's worth forty. Go away now. Come back tomorrow, when I've stopped being somebody who might hit you.
+    hello:
+      say:
+        - when: {not: {done_work: {errand: hold.order, count: 3}}}
+          text: Mind the sparks. The small anvil's free, if you want it. The big one isn't, and won't be.
+        - when: [{done_work: {errand: hold.order, count: 3}}, {not: {done_work: {errand: hold.order, count: 8}}}]
+          text: You again. Good. I've left your hammer where you left it.
+        - when: [{done_work: {errand: hold.order, count: 8}}, {not: {skill: {skill: craft.smithing, at_least: 40}}}]
+          text: They ask for you now. Not for me. I said that I'd pass it on, and I've passed it on.
+        - when: [{done_work: {errand: hold.order, count: 8}}, {skill: {skill: craft.smithing, at_least: 40}}]
+          text: The big anvil's free, if you want it. I never said that. Pell heard me not say it.
+      options:
+        - text: Could I learn to make something?
+          go: learn
+        - text: Is there any work going?
+          do: [{offer_work: {}}]
+        - text: What do you sell?
+          go: sell
+        - text: Another time.
+    learn:
+      say: >-
+        Anyone can. Red rock from the scree north of here, two lumps to a bar. Bar on the anvil. Hit it until it's a
+        knife, or until you've learned something. Your first will be ugly. I'll still give you money for it.
+      options:
+        - text: How would I make it better?
+          go: better
+        - text: And leather?
+          go: leather
+        - text: I'll fetch some ore.
+    better:
+      say: >-
+        Make more. When you're well past what a thing needs, it comes out fine, and then better than fine. After that
+        you can hone it, once, with a bit of the same metal. After that you go and see Wenna, who'll tell you it was half finished.
+      options:
+        - text: Thank you.
+    leather:
+      say: One pelt makes two strips. If you would sooner not meet the wolf, Rusk sells pelts, out in the wood. The bench is there. Don't move the cat.
+      options:
+        - text: I wouldn't dare.
+    sell:
+      say: "Say “wares” and I'll show you. Iron. Plain, honest, and dearer than doing it yourself."
+      options:
+        - text: Fair.
+  topics:
+    - words: [ore, iron, scree]
+      say: North along the road and up. It's a mess of broken rock. The red bits.
+    - words: [star iron, star, starfall]
+      say: It falls. The last of it came down at the top of the Heights, past the snowfield. Dress for it. Then find somebody who can work it, and I hope that it's you.
+    - words: [steel]
+      say: Steel wants charcoal, and somebody who knows what they're doing.
+    - words: [cat]
+      say: She came with the building.
+  unknown: I know iron. Ask me iron.
+tamsin:
+  start:
+    - {when: {quest: {quest: pasts.cup, stage: ask}}, go: cup}
+    - {when: {quest: {quest: pasts.cup, stage: fetch}}, go: cup_test}
+    - {go: hello}
+  nodes:
+    cup:
+      say: Don't touch the... what's that? It's sealed. Why's it sealed? You've gone a very odd colour.
+      options:
+        - text: Someone drank from it, and died. I made it. I want to know what was in it.
+          do: [{set: cup_shown}]
+          go: cup_ask
+        - text: It's nothing. Something else.
+          go: hello
+    cup_ask:
+      say: Oh. Oh, sit down. No, not there, that's acid. ...I can find out. I need a frostwort, a fresh one, and it goes blue if it was you. I'm sorry. I should have put that better. I'll put it better by the time you're back.
+    cup_test:
+      say: I've been practising how to put it. Have you got the frostwort? And do you want to know? Those are two questions. The second one's the big one.
+      options:
+        - text: I have it. Tell me.
+          when: {has: craft.frostwort}
+          do: [{take: craft.frostwort}, {take: pasts.cup}, {set: cup_known}]
+          go: cup_known
+        - text: No. I don't think that I do. Pour it away.
+          do: [{take: pasts.cup}, {set: cup_poured}]
+          go: cup_poured
+        - text: Not yet. Something else.
+          go: hello
+    cup_known:
+      say: It's not blue. Look. Look at it! It isn't blue at all! It's silverleaf, and honey. It's nicer than mine. It wasn't you. It wasn't ever you. ...Do you want to sit in the chair with the acid on it? I can move the acid.
+    cup_poured:
+      say: All right. Yes. On the step, then, and I'll wash it. I'm good at washing things. I'll do it properly.
+    hello:
+      say: Don't touch the... no, that one's all right. Are you hurt, curious, or lost?
+      options:
+        - text: Curious.
+          go: curious
+        - text: Is there any work going?
+          do: [{offer_work: {}}]
+        - text: Somebody left this case on your step.
+          acts: puts a flat tin case down on the table
+          when: [{quest: {quest: owls.case, stage: decide}}, {has: owls.case}]
+          do: [{take: owls.case}, {set: case_given}]
+          go: case
+        - text: Hurt.
+          go: hurt
+        - text: Lost.
+          go: lost
+    case:
+      say: What step? I haven't got a... oh. Oh! Do you know what this is? There's a law about this. There are eleven people in this town who can't breathe, and there's a law about it. I never saw you. I've never seen anybody. Give me that spoon.
+    curious:
+      say: >-
+        Good! Everything that grows does three things. Eat a bit, and you'll find out one. When two plants do the same thing, put
+        them in the still together, and you get that thing in a bottle, only more so. That's all of it. That's the whole art. The rest is labels.
+      options:
+        - text: What should I start with?
+          go: start
+        - text: Is it safe to eat them?
+          go: safe
+    start:
+      say: Frostwort and hearthmoss, from the meadow. I won't say what they share. You'd never forgive me.
+      options:
+        - text: I'll go and look.
+    safe:
+      say: Mostly! Nothing up here will kill you in one bite. Redcap will make you sorry. But then you'll know, won't you?
+      options:
+        - text: I suppose I will.
+    hurt:
+      say: "Red bottle. “Wares”, and then the red bottle. It tastes of beetroot. I'm working on it."
+      options:
+        - text: Thank you.
+    lost:
+      say: Out, up, and right for the gate. Left for the tower, but she'll know you're coming.
+      options:
+        - text: Thank you.
+  topics:
+    - words: [potion, brew, still, venom]
+      say: Two plants with something in common. Three, if they all agree, is better. If they've nothing in common you get mud.
+  unknown: I'd have to look it up. I'd have to find the book. I'd have to find the table.
+corvin:
+  start:
+    - {when: {quest: {quest: pasts.brooch, stage: see}}, go: brooch}
+    - {go: hello}
+  nodes:
+    brooch:
+      say: Ah, now. You've an eye. That's old silver, that is. It was somebody's mother's. The man I had it from had that from the woman he bought it off, and she had it from the peddler himself.
+      options:
+        - text: It wasn't his mother's. I'll give you twenty for it.
+          when: {silver: 20}
+          do: [{charge: 20}, {give: pasts.brooch}]
+          go: brooch_sold
+        - text: It wasn't his mother's. I'll come back with twenty silver.
+          when: {not: {silver: 20}}
+        - text: Something else, Corvin.
+          go: hello
+    brooch_sold:
+      say: It wasn't his... Oh. Oh, I see. Twenty, then. I'd usually say thirty, but I find that I'm enjoying this.
+    hello:
+      say:
+        - {when: {at: hold.square}, text: "Come in out of the wind. There's no in, but come anyway."}
+        - {when: {not: {at: hold.square}}, text: "I'm not here. I'm having my supper. But since you are."}
+        - {when: {skill: {skill: craft.trade, at_least: 20}}, text: "They ask me whose work it is, now. I tell them. I put the price up first, and then I tell them."}
+        - Buying, or selling?
+      options:
+        - text: What do you buy?
+          go: buy
+        - text: Is there any work going?
+          do: [{offer_work: {}}]
+        - text: Could you sell something for me?
+          go: leave
+        - text: You keep looking at the wood.
+          when: {not: {quest: wood.strongbox}}
+          go: wood
+        - text: I have your box.
+          when: [{quest: {quest: wood.strongbox, stage: decide}}, {has: wood.strongbox}, {not: {flag: opened_box}}]
+          do: [{take: wood.strongbox}, {set: box_back}]
+          go: shut
+        - text: I have your box. I looked inside it.
+          when: [{quest: {quest: wood.strongbox, stage: decide}}, {has: wood.strongbox}, {flag: opened_box}]
+          do: [{take: wood.strongbox}, {set: box_back}]
+          go: opened
+        - text: The camp was empty, Corvin. I'm sorry.
+          when: [{quest: {quest: wood.strongbox, stage: decide}}, {has: wood.strongbox}]
+          do: [{take: wood.strongbox}, {set: box_kept}]
+          go: kept
+        - text: What would you give me for this ring?
+          when: {has: fen.ring}
+          go: ring
+        - text: There are people on the moor with wool to the roof, and no bread.
+          about: [wool, moor, bread, ysolt]
+          when: {quest: {quest: moor.wool, stage: choose}}
+          go: wool
+        - text: Only looking.
+    wool:
+      say: Say that again. No, say “to the roof” again. ...And what's between me and it? There's always something between me and it.
+      options:
+        - text: Hungry people with axes. Hire them.
+          do: [{set: wool_deal}]
+          go: hired
+        - text: Let me come back to you.
+    hired:
+      say: Hire the... Nobody could rob the cart, because everyone who robs carts would be on it. That's either very stupid or it's the best idea I've had all year. It was my idea, I think. I'll need more soup.
+    wood:
+      say: >-
+        Do I? A box fell off my cart. It fell off into somebody's arms. They camp past the Split Oak, I'm told, and I'm told it by people who
+        would know. There's nothing in it. I'd pay you sixty to have nothing back.
+      options:
+        - text: I'll fetch it.
+          do: [{begin: wood.strongbox}]
+          go: shutit
+        - text: What's really in it?
+          go: nothing
+        - text: Not today.
+    nothing:
+      say: Paper. Very dull paper. Shut, if you please. I'd like it back shut.
+      options:
+        - text: I'll fetch it.
+          do: [{begin: wood.strongbox}]
+          go: shutit
+        - text: Not today.
+    shutit:
+      say: Shut. I did say shut?
+      options:
+        - text: You did.
+    shut:
+      say: "And shut. And you didn't... no. Thank you. Here, it's more than I said. Take it before I notice."
+      options:
+        - text: A pleasure.
+    opened:
+      say: >-
+        Ah. Then you know I'm a fool. They'd never take it as a gift, you see. They'd starve first, politely. So I write it down, and I look
+        stern, and then I forget. If it got about I'd be ruined. People would be nice to me.
+      options:
+        - text: I saw nothing. You're a miser, and everybody says so.
+        - text: Your secret's safe.
+    kept:
+      say: Empty. Yes. I expect it was. Well. These things find their price.
+      options:
+        - text: I expect they do.
+    ring:
+      say: >-
+        Don't put it down, don't put it down on the, thank you. Gold, old, and somebody's. A hundred and forty, and I never saw you, and I'll have it
+        over the south road by dark.
+      options:
+        - text: Done.
+          do: [{take: fen.ring}, {pay: 140}, {set: ring_sold}]
+          go: ringdone
+        - text: It has an owner.
+          go: owner
+    ringdone:
+      say: It's still looking at me. Is it looking at you?
+      options:
+        - text: Not any more.
+    owner:
+      say: They mostly do.
+    buy:
+      say: >-
+        Anything with a use. I give what I can and still eat. If you want more, get better at asking. People do. “Wares” shows you
+        what I'd give.
+      options:
+        - text: And if I made it myself?
+          go: leave
+        - text: All right.
+    leave:
+      say: >-
+        Leave it on my table and name your price. “Leave knife for 30”, say. Someone comes by who wants it, you get your silver, and I keep one
+        part in ten for standing here. Ask too much and it stands here with me.
+      options:
+        - text: Who buys?
+          go: who
+        - text: That seems fair.
+    who:
+      say: Drovers. The guard. People with aunts. You'd be surprised what a good knife does to a person.
+      options:
+        - text: I'll make some, then.
+  topics:
+    - words: [silver, money, price]
+      say: I start each cart with what I can afford to lose. When it's gone, it's gone until the next one.
+    - words: [owls, owl, wren, smugglers, reeds]
+      say: I've never met them. If you were to go through the fen, and round the lake, and into the reeds, and see an eye on a post, you could tell them that I said so.
+    - words: [delvers, gudrun, mine]
+      say: They pay on the day, and they count it twice. They're in the front of the old mine. Ask for Gudrun, and don't lean on anything.
+  unknown: I could find out. It would cost me something. You see where this is going.
+wenna:
+  start:
+    - {when: {quest: {quest: pasts.lamp, stage: tell}}, go: tenth}
+    - {when: {quest: {quest: hold.lamp, stage: broke}}, go: broke}
+    - {when: {quest: {quest: hold.lamp, stage: fed}}, go: fed}
+    - {when: {quest: {quest: hold.lamp, stage: brought}}, go: brought}
+    - {when: {quest_done: hold.lamp}, go: after}
+    - {when: {quest: hold.lamp}, go: during}
+    - {go: hello}
+  nodes:
+    tenth:
+      say: You carry your hands as if they had something in them. I do that. Which house was it?
+      options:
+        - text: The one that closed. I was to put out ten lamps. I put out nine.
+          go: tenth_told
+        - text: How does binding work?
+          go: work
+        - text: Another time.
+    tenth_told:
+      say: And you said ten. And you've been listening for it ever since. Well, it won't have waited. They don't. But I can give you another. Here. It's lit from mine, so mind what you think about while you hold it. Leave it where it's needed.
+      do: [{if: {when: {not: {has: pasts.lamp}}, then: [{give: pasts.lamp}]}}]
+      options:
+        - text: Where is it needed?
+          go: tenth_where
+        - text: Thank you, Wenna.
+    tenth_where:
+      say: Somewhere that people wait. There's the lookout, for those who are out there, or the Quiet House, for those who aren't going anywhere. I wouldn't presume. I only do lamps.
+    broke:
+      say: "It came down the valley like a shout. Look at it. I can't. She's gone, isn't she?"
+      options:
+        - text: She watched it go. She was pleased, I think.
+          do: [{set: told_wenna}]
+          go: broke2
+        - text: She's gone.
+          do: [{set: told_wenna}]
+          go: broke2
+    broke2:
+      say: Well. The town will be warm. That's what I'm for, that the town should be warm. Take this. It was lying on my table this morning, and it isn't mine.
+      options:
+        - text: Goodbye, Wenna.
+    fed:
+      say: I was at the window. I counted them. Forty. I have never seen forty. How much of it was yours?
+      options:
+        - text: All of it.
+          do: [{set: told_wenna}]
+          go: fed2
+        - text: It'll grow back.
+          do: [{set: told_wenna}]
+          go: fed2
+    fed2:
+      say: So that is what paying a debt looks like. We'd forgotten. Take this. She sent it down with somebody's goat.
+      options:
+        - text: Goodbye, Wenna.
+    brought:
+      say: Oh, give her here. Give her here, my dear, you're frozen. There. Move up, you. There's two of you now.
+      options:
+        - text: Will she be all right?
+          do: [{set: told_wenna}]
+          go: brought2
+    brought2:
+      say: She's asked me who won. I don't know what she means. I've told her that everybody did. She'd like you to have the shawl. She says it was always too warm.
+      options:
+        - text: Goodbye, Wenna. Goodbye, Hallin.
+    after:
+      say:
+        - when: {quest: {quest: hold.lamp, ending: the lamp broken}}
+          text: It needs no keeping now. I sit with it anyway. One gets used to being leaned at.
+        - when: {quest: {quest: hold.lamp, ending: two lamps lit}}
+          text: Good evening. She says good evening too. We do it with a cloth, over the glass. We have a sort of alphabet.
+        - when: {quest: {quest: hold.lamp, ending: the light brought home}}
+          text: Hush. They've only just stopped talking.
+      options:
+        - text: How does binding work?
+          go: work
+        - text: Goodnight.
+    during:
+      say: You've a cold wind on you. Have you found out?
+      options:
+        - text: Where did you say the records were?
+          when: {quest: {quest: hold.lamp, stage: ask}}
+          go: below
+        - text: It was borrowed. We were meant to take it back a hundred years ago.
+          when: {quest: {quest: hold.lamp, stage: climb}}
+          go: borrowed
+        - text: There's a woman up there. She's still waiting.
+          when: {quest: {quest: hold.lamp, stage: meet}}
+          go: waiting
+        - text: How does binding work?
+          go: work
+        - text: Not yet.
+    below:
+      say: Down. Through the hatch, and mind Edda. It will be under Debts. I've always thought it would be under Debts.
+      options:
+        - text: I'll look.
+    borrowed:
+      say: >-
+        Ah. Then I have been keeping somebody else's lamp. Go up. Somebody has to. If it were me I would take a warm coat and no
+        opinions.
+      options:
+        - text: I'll go.
+    waiting:
+      say: A hundred years late, and she's still... Whatever you do, do it to her face. We owe her that before we owe her anything.
+      options:
+        - text: I will.
+    hello:
+      say: You came up the stairs loudly. That's good. The ones who come up quietly want something.
+      options:
+        - text: I do want something. What is that lamp?
+          go: lamp
+        - text: What do you do here?
+          go: work
+        - text: I'll go down as loudly.
+    lamp:
+      say: >-
+        Ember. The same as you have, if you have any. It was lit before the wall was built, and it has been a little lower every
+        winter that I have been here. I don't tell people that. I'm telling you because you asked what it was and not what it was worth.
+      options:
+        - text: What do you do here?
+          go: work
+        - text: What happens if it goes out?
+          go: out
+        - text: Why is it getting lower?
+          do: [{begin: hold.lamp}]
+          go: why
+    why:
+      say: >-
+        Nobody has asked me that before. I think that the people who lit it knew. They were great ones for writing things down. If it's anywhere, it's in the records,
+        under us. I have never gone to look. I'm telling you that, too.
+      options:
+        - text: Then I'll look.
+        - text: You were afraid of what it would say.
+          go: afraid
+    afraid:
+      say: Of course I was. I'm old. I'm not stupid.
+    out:
+      say: I don't know. I have made a point of not finding out.
+      options:
+        - text: I see.
+    work:
+      say: >-
+        I bind. Ember will live in a made thing, if it is asked properly. Bring me nothing. Bring the table something old that has it
+        already, and “unmake” it. You'll see how it was done. Then you can do it, with a shard and something of your own.
+      options:
+        - text: The thing I unmake is lost?
+          go: lost
+        - text: Where would I find a shard?
+          go: shard
+    lost:
+      say: Yes. That is the price of looking inside. I kept my mother's necklace for forty years before I looked.
+      options:
+        - text: Was it worth it?
+          go: worth
+    worth:
+      say: It kept my hands warm. That was all it was for.
+    shard:
+      say: I have small ones. The big ones are where the cold is worst. I expect there is a reason.
+      options:
+        - text: Thank you.
+  topics:
+    - words: [ember, lamp]
+      say: Hold your hand near it. If it leans, you have some. It has never not leaned. I don't tell people that either.
+    - words: [perrin, lamplighters, lamplighter, ladder, singing]
+      say: Behind the lamp, and up. That's Perrin. I taught them everything I know, and they went and enjoyed it.
+    - words: [bind, binding, unmake, boon, enchant]
+      say: Unmake to learn. Bind to use what you learned. It is not complicated. It is only expensive.
+    - words: [hallin, house, woman]
+      say:
+        - when: {quest: {quest: hold.lamp, ending: the light brought home}}
+          text: Ask her yourself. Lean close. She has been telling me about a goat.
+        - when: {quest: {quest: hold.lamp, ending: two lamps lit}}
+          text: She signs off every night with the same four letters. I looked them up. They're a recipe.
+        - when: {quest: {quest: hold.lamp, ending: the lamp broken}}
+          text: I never met her. I've kept half of her for fifty years, and I never met her.
+        - when: {not: {quest_done: hold.lamp}}
+          text: "I know the name. It's in the first line of everything, and then it isn't anywhere."
+  unknown: That isn't a thing I know. I find I don't mind.
+hob:
+  start:
+    - {when: {quest: {quest: hold.lamp, ending: two lamps lit}}, go: forty}
+    - {when: {quest_done: hold.lamp}, go: dark}
+    - {go: hello}
+  nodes:
+    forty:
+      say: Forty! I counted them twice. I told Ide, and Ide said “tell everyone”. I've told everyone. Have I told you?
+      options:
+        - text: You have now.
+        - text: Is it true you're not allowed the horn?
+          go: horn
+    dark:
+      say: That light's gone, the one at the top. It isn't cold any more, though. I keep looking for it anyway. I'd got used to somebody else being up.
+      options:
+        - text: So had they.
+        - text: Is it true you're not allowed the horn?
+          go: horn
+    hello:
+      say: "Evening. Is it evening? I've had it wrong before."
+      options:
+        - text: What do you see up here?
+          go: see
+        - text: Is it true you're not allowed the horn?
+          go: horn
+        - text: Keep warm, Hob.
+    see:
+      say: >-
+        Road. Snow. More snow than there was. And there's a light, right up at the top. Not every night. It's about as big as a... you know when you hold a
+        candle a long way off? I told Ide. Ide said not to tell anybody. So, don't.
+      options:
+        - text: A light, in an empty house?
+          go: light
+        - text: I won't.
+    light:
+      say: I said I saw a light. I didn't say I liked it.
+    horn:
+      say: It was one time. It was a very wolfy-looking sheep.
+      options:
+        - text: They can be.
+  topics:
+    - words: [light, house, north]
+      say: Right up at the top. You can't see it if you look straight at it.
+  unknown: I mostly do nights.
+edda:
+  start:
+    - {when: [{quest_done: hold.lamp}, {not: {flag: edda_struck}}], go: struck}
+    - {when: {flag: met_edda}, go: again}
+    - {go: hello}
+  nodes:
+    struck:
+      say: I've closed an entry. Bottom of Debts. I've never closed one that old. I wrote “Yes,” under all the others, and then I had to go and stand outside.
+      do: [{set: edda_struck}]
+      options: &edda_talk
+        - text: Where would I find the founders' ledger?
+          when: [{quest: {quest: hold.lamp, stage: ask}}]
+          go: ledger
+        - text: Is there any work going?
+          do: [{offer_work: {}}]
+        - text: Why is there a board across the mine?
+          when: {not: {quest: {quest: mine.dace, ending: the mine opened}}}
+          go: mine
+        - text: You know the mine's open again?
+          when: {quest: {quest: mine.dace, ending: the mine opened}}
+          go: reopened
+        - text: What do you write down?
+          go: write
+        - text: What have you got down about me?
+          when: {has_past: {}}
+          go: about_me
+        - text: That's fair.
+    about_me:
+      say:
+        - {when: {was: pasts.soldier}, text: "“Soldier, formerly. Stands with their back to the wall.” You're doing it now."}
+        - {when: {was: pasts.keeper}, text: "“Keeper of lamps, formerly. Looks at ours.” I've put “fondly”, and a question mark."}
+        - {when: {was: pasts.poacher}, text: "“Hunter.” That isn't quite what you said to Ide, is it? I've left a space after it."}
+        - {when: {was: pasts.forgehand}, text: "“Smith.” Not “smith's hand”. I thought about it, and I put “smith”."}
+        - {when: {was: pasts.healer}, text: "“Healer. Doesn't say so.” Tamsin will find out. Tamsin finds out everything, and then loses it."}
+        - {when: {was: pasts.peddler}, text: "“In trade.” I have a list of what's gone missing since you came. It's empty. I'm keeping it, though."}
+      options:
+        - text: That's fair.
+    reopened:
+      say: I've started a new page. Nine names, in at seven, and I stand there at dusk and tick them out. It takes no time at all. I'd like it to go on taking no time at all.
+      options:
+        - text: So would I.
+    again:
+      say:
+        - {when: {not: {has_tagged: weapon}}, text: "I have you down twice today already. “Same person. Still hopeful.”"}
+        - {when: {has_tagged: weapon}, text: "I've had to amend you. “One, on foot, armed.” I left “hopeful”."}
+      options: *edda_talk
+    hello:
+      say:
+        - Name? No, don't tell me, I've got it. I wrote you down when you came through the gate.
+        - {when: {not: {has_tagged: weapon}}, text: "“One, on foot, no weapon, hopeful.”"}
+        - {when: {has_tagged: weapon}, text: "“One, on foot, hopeful.” The sword is new, isn't it?"}
+      do: [{set: met_edda}]
+      options: *edda_talk
+    ledger:
+      say: Bottom of Debts. It's holding up the shelf, so read it where it is, please. Nobody has asked for it since I was a girl. Why, is something due?
+      options:
+        - text: I think so. Yes.
+    mine:
+      say: Because there were thirty-one people in it, the last time, and I had to write them down. I have good handwriting. It took all day.
+      options:
+        - text: I'm sorry.
+    write:
+      say: Everything. It isn't that anybody will read it. It's so that it happened.
+      options:
+        - text: I see.
+  topics:
+    - words: [weather, cold, winter]
+      say: Twenty years of “colder”. I tried “colder than that” in one of them. It didn't help.
+    - words: [hallin, founders, debt]
+      say: The founders came up from the south with nothing, and they were very nearly nobody. Somebody took them in. It never says who. I've always thought that was odd.
+  unknown: If it isn't under Births, Debts or Weather, it didn't happen here.
+pell:
+  start:
+    - {when: {quest: {quest: hold.proof, ending: an honest proof}}, go: proud}
+    - {when: {quest: {quest: hold.proof, ending: a borrowed proof}}, go: ashamed}
+    - {when: {quest: hold.proof}, go: waiting}
+    - {go: hello}
+  nodes:
+    hello:
+      say: If you're looking for me, I'm not here. Is she looking for me?
+      options:
+        - text: Is this about the hammering?
+          go: trouble
+        - text: I never saw you.
+    trouble:
+      say: >-
+        I have to show her a proof piece. One fine thing, all my own work, and then I'm a smith. I've made nineteen. They're all knives. Four of them were meant to be
+        spoons. Could you make one? A good one. I could just show it to her. I wouldn't say it was mine. I just wouldn't say.
+      options:
+        - text: I'll make you something fine.
+          do: [{begin: hold.proof}]
+          go: thanks
+        - text: That's between you and Bera.
+    thanks:
+      say: Fine or better. She can tell. A weapon or armour, anything. I'll be behind the woodpile. I'm always behind the woodpile.
+      options:
+        - text: I know.
+    waiting:
+      say: Have you got it? Did anyone see you?
+      options:
+        - text: Here. It's good work.
+          when: {has_work: {tag: weapon, grade: fine}}
+          do: [{hand_over: {tag: weapon, grade: fine}}, {set: pell_piece}]
+          go: given
+        - text: Here. This armour ought to do it.
+          when: {has_work: {tag: armour, grade: fine}}
+          do: [{hand_over: {tag: armour, grade: fine}}, {set: pell_piece}]
+          go: given
+        - text: "(Smithing) Come with me. You're hitting it too cold, and I can show you."
+          when: {skill: {skill: craft.smithing, at_least: 24}}
+          do: [{set: pell_taught}]
+          go: taught
+        - text: Not yet.
+    given:
+      say: Oh, that's... yes. That's what I see in my head when I start. Right. Right. I'm going to go in there and not say anything.
+      options:
+        - text: Good luck, Pell.
+    taught:
+      say: >-
+        Too cold? That's all? Nineteen, and that's ALL? No, it doesn't want to go there, does it, it wants... oh. Oh, it moves. Look. Look! That's not a spoon.
+      options:
+        - text: No. It isn't.
+    proud:
+      say: She's hung it up! Over the anvil! People have to duck!
+      options:
+        - text: So I saw.
+    ashamed:
+      say: Everybody says it's lovely work. It is. It's really lovely work.
+      options:
+        - text: You'll make your own one day.
+  unknown: I only know iron. I don't even know iron.
+ott:
+  start:
+    - {when: [{quest: {quest: fen.ring, stage: find}}, {not: {has: fen.ring}}], go: ringask}
+    - {when: [{quest: {quest: fen.ring, stage: return}}, {not: {has: fen.ring}}], go: ringback}
+    - {when: {flag: met_ott}, go: again}
+    - {go: hello}
+  nodes:
+    ringback:
+      say: It's back on its nail. They do that. I came down this morning and there was ice in the butter.
+      options:
+        - text: I'll take it all the way this time.
+          do: [{give: fen.ring}]
+          go: gave
+        - text: Leave it there for now.
+    again:
+      say: There you are. Sit. Eat. You've not been eating.
+      options:
+        - text: What are all these things?
+          go: things
+        - text: I can't stay.
+    hello:
+      say: Sit. Not there, that's Harold's. Eat this. Whose are you?
+      do: [{set: met_ott}]
+      options:
+        - text: Nobody's, up here.
+          go: nobody
+        - text: What are all these things?
+          go: things
+        - text: I can't stay.
+    nobody:
+      say: You are now. Eat.
+      options:
+        - text: Thank you, Granny.
+    things:
+      say: People leave things. They don't mean to, but they do. I keep them so that they haven't gone. That spoon was my sister. Mind the seventh ring, it bites.
+      options:
+        - text: Who left the seventh?
+          go: seventh
+        - text: It's a good way to do it.
+    seventh:
+      say: Jory brought me that. He digs. All boys dig. It's pretty, but I can't get the kitchen warm.
+      options:
+        - text: I see.
+    ringask:
+      say: You're looking at my rings. You've got a fen look about you. It's the seventh, isn't it? I said to Jory, I said, nobody drops a thing like that.
+      options:
+        - text: It came off a dead man's hand, and he'd like it back.
+          do: [{give: fen.ring}, {warm: 10}]
+          go: gave
+        - text: "(Trade) I could take it off your hands. It's cooling your bread."
+          when: {skill: {skill: craft.trade, at_least: 15}}
+          do: [{give: fen.ring}, {practise: {skill: craft.trade, amount: 8}}]
+          go: gave2
+        - text: Only admiring them.
+    gave:
+      say: Of course he would. Take it. Tell him that the boy's sorry. He isn't, but he's going to be.
+      options:
+        - text: I'll tell him.
+    gave2:
+      say: Is it! I've been blaming the yeast. Take it, take it. And a bun.
+      options:
+        - text: Thank you, Granny.
+  topics:
+    - words: [ring, seventh, frost]
+      say:
+        - {when: {any: [{flag: ring_returned}, {flag: ring_sold}]}, text: "Six nails, six rings. The bread's rising."}
+        - {when: {not: {any: [{flag: ring_returned}, {flag: ring_sold}]}}, text: Jory brought me that one. It's pretty. I can't get the kitchen warm.}
+    - words: [harold]
+      say: My husband. He's only been dead twenty years. He'll want his chair.
+    - words: [jory, boy, spade]
+      say: My daughter's youngest. If something has a lid on it, he's had it off.
+  unknown: I'll find out. Come back when I've been to the square.
+marl:
+  start: hello
+  nodes:
+    hello:
+      say: Softly. Are you here to lie down, or to visit?
+      options:
+        - text: To lie down, if there's a bed.
+          do: [{restore: {health: 60}}]
+          go: rest
+        - text: What's the matter with them?
+          go: matter
+        - text: Only passing.
+    rest:
+      say: There is always a bed. There. It was only that you had stopped, and noticed.
+      options:
+        - text: Thank you, Sister.
+    matter:
+      say: Frostbite. It's the second month of spring. I've stopped telling them that it's unusual. They'd stopped believing me.
+      options:
+        - text: Where is it coming from?
+          go: north
+        - text: I hope they mend.
+    north:
+      say: Down the pass, at night, close to the ground. I put rolled blankets along the door. You can feel it stop, and wait.
+      options:
+        - text: I'll remember that.
+  topics:
+    - words: [song, lio]
+      say: I come for the hands. I can't hear a tune in a room that loud. I can see where it stops.
+  unknown: I'm sorry. I mostly know what hurts.
+nessa:
+  start: hello
+  nodes:
+    hello:
+      say: "You here to fight, or to learn to?"
+      options:
+        - text: To learn.
+          go: learn
+        - text: What are the rules of the ring?
+          go: rules
+        - text: I'm only looking.
+    learn:
+      say: >-
+        Then stop looking at the teeth. Everyone looks at the teeth. Look at the weight. If it's over the back foot, it's coming. If it's all
+        gone quiet and gathered up, get in and shove. Everything that wants to hurt you a lot has to stop and think about it first.
+      options:
+        - text: And if there are two of them?
+          go: two
+        - text: Thank you.
+    two:
+      say: Don't be there. If you have to be there, have a friend. If you haven't got a friend, have a wall. And if you haven't got a wall, sneak off and come back.
+      options:
+        - text: Thank you.
+    rules:
+      say: Down the steps is yes. Up the steps is no. Nobody takes anything off anybody. If I say it's over, it's over.
+      options:
+        - text: Fair.
+  topics:
+    - words: [ear]
+      say: Won it. Lost it. It was a long afternoon.
+  unknown: Couldn't say. Hit it and see.
+brand:
+  start:
+    - {when: {quest: {quest: mine.dace, stage: say}}, go: well}
+    - {when: {quest: {quest: mine.dace, ending: the mine opened}}, go: opened}
+    - {when: {quest: {quest: mine.dace, ending: a quiet seam}}, go: quiet}
+    - {when: {quest: mine.dace}, go: waiting}
+    - {go: hello}
+  nodes:
+    hello:
+      say: That seat's... no. No, it isn't. Sit down.
+      options:
+        - text: Whose seat was it?
+          about: [dace, seat, mine, partner]
+          go: dace
+        - text: Another time.
+    dace:
+      say: >-
+        Dace's. We worked the old mine, on the quiet, before the snow. I came up for a new rope, and the snow came, and by the time I could get there...
+        I've been back. I get as far as the board. Eleven times. I just want to know. Whatever it is.
+      options:
+        - text: I'll go in and look.
+          do: [{begin: mine.dace}]
+          go: thanks
+        - text: I'm sorry, Brand.
+    thanks:
+      say: North, to the scree, and west. It's a long gallery, and you keep on along it. Don't go down the winch. If it's bad, don't tell me it was quick. Everybody says it was quick.
+      options:
+        - text: I'll tell you what I find.
+    waiting:
+      say: Have you been in?
+      options:
+        - text: Not yet.
+    well:
+      say: You've been in. You've got the dust on you. Say it, then.
+      options:
+        - text: They're alive. They've found silver, Brand. A lot of it.
+          do: [{set: brand_silver}]
+          go: silver
+        - text: They're alive. There's nothing in there but Dace, and they like it.
+          do: [{set: brand_quiet}]
+          go: nothing
+        - text: Give me a moment.
+    silver:
+      say: Alive? And... silver? How much is... no, alive? Alive! Move, I've got to find my boots. I've got to find everybody's boots.
+      options:
+        - text: Be careful in there.
+    nothing:
+      say: >-
+        They like it! They'd like it! All winter! I'll kill them. I'll take them a pie, and then I'll kill them. Nothing down there at all?
+      options:
+        - text: Not a thing.
+    opened:
+      say: Nine of us, with picks, and more asking. Dace has painted a line on the floor. You don't cross the line.
+      options:
+        - text: Good. Don't.
+    quiet:
+      say: Took them a pie. They said that the crust was “interesting geologically”. I went right in. I didn't even see the board.
+      options:
+        - text: I'm glad.
+  topics:
+    - words: [dace, partner]
+      say:
+        - when: {quest: {quest: mine.dace, stage: find}}
+          text: Small. Talks to rocks. Eats the crust first. You'd know them if you saw them.
+        - when: {quest_done: mine.dace}
+          text: All winter. All winter, and they never thought to send up a note.
+    - words: [mine]
+      say: It's a good mine. It was never the mine's fault.
+  unknown: I don't know much, these days.
+lio:
+  start:
+    - {when: {quest: {quest: hold.song, stage: sing}}, go: sing}
+    - {when: {quest_done: hold.song}, go: after}
+    - {when: {quest: hold.song}, go: waiting}
+    - {go: hello}
+  nodes:
+    hello:
+      say: "...and da, da, and that's where it stops. Every time. It's like coming down a stair that isn't there."
+      options:
+        - text: What's it about?
+          go: about
+        - text: It's a good tune.
+    about:
+      say: >-
+        A woman with a lamp. Everyone over sixty goes a funny colour when I play it, and nobody will say why. Osk knew it. Sef knew it, the charcoal man. The fen-wife threw a boot
+        at me. If somebody could get me the words, I'd finish it, and then I could play something else.
+      options:
+        - text: I'll ask them.
+          do: [{begin: hold.song}]
+          go: thanks
+        - text: Good luck with it.
+    thanks:
+      say: Mind the boot.
+      options:
+        - text: I will.
+    waiting:
+      say: Anything? Even a rhyme?
+      options:
+        - text: Not all of it yet.
+    sing:
+      say: >-
+        Go on, then. ...Oh. Oh, that isn't a song, that's a bill. And it doesn't say what they did. They never went back, did they? How do I end that?
+      options:
+        - text: Sing it as it happened. They never went back.
+          do: [{set: sang_true}]
+          go: truth
+        - text: Sing that they went back for her in the spring.
+          do: [{set: sang_kind}]
+          go: kind
+        - text: Let me think about it.
+    truth:
+      say: They'll hate it. All right. All right. Somebody hold my drink.
+      options:
+        - text: I'll stay and listen.
+    kind:
+      say: That's the one they'll ask for. It might even do some good, if it makes them wish it. Hold my drink.
+      options:
+        - text: I'll stay and listen.
+    after:
+      say:
+        - when: {quest: {quest: hold.song, ending: sung true}}
+          text: It has an end now. Nobody asks for it, and nobody leaves while I'm playing it.
+        - when: {quest: {quest: hold.song, ending: sung kindly}}
+          text: It has an end now. I keep playing it, to hear it get there.
+        - when: {quest: {quest: hold.lamp, ending: the light brought home}}
+          text: Wenna left her window open last night while I played. I could swear that somebody up there was humming.
+        - when: {quest: {quest: hold.lamp, ending: two lamps lit}}
+          text: And now it'll want another verse, won't it? You couldn't have told me before I'd learnt it?
+      options:
+        - text: So do we.
+  unknown: I could hum it for you.
+jory:
+  start:
+    - {when: {flag: ring_returned}, go: better}
+    - {when: {flag: jory_told}, go: told}
+    - {go: hello}
+  nodes:
+    better:
+      say: "Look. Both the same. I can feel the cold with it now, and it's just ordinary cold. Did he say anything?"
+      options:
+        - text: He said thank you.
+          go: liar
+        - text: Not a word.
+    liar:
+      say: He never.
+    told:
+      say: I did do it. But I said, so it's only half.
+      options:
+        - text: That's about right.
+    hello:
+      say: I didn't do it.
+      options:
+        - text: What happened to your hand?
+          go: hand
+        - text: Of course you didn't.
+    hand:
+      say: Nothing. It's just cold. It's just that one. It's been cold since I... since nothing.
+      options:
+        - text: Since you went digging in the fen?
+          go: fen
+        - text: Keep it in your pocket.
+    fen:
+      say: It had a DOOR. If you put a door on something you WANT people to. And he wasn't even using it. I gave it to Gran, so it isn't stealing.
+      options:
+        - text: He's using it now, Jory.
+          go: now
+    now:
+      say: I left my spade there. You can have it. I don't want it.
+      do: [{set: jory_told}]
+  topics:
+    - words: [goat]
+      say: It started it.
+  unknown: I didn't do that either.

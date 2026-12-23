@@ -1,0 +1,22 @@
+the_order:
+  room: hill.tide_office
+  title: Eight hours
+  when: six years ago
+  scene:
+    - "Aldous Venn, with more hair, lays two sheets on the desk. “Seven and a half,” he says. “It was eight. It'll be seven next year.”"
+    - "Isaura Crane reads both. “If I print this, the salt buyers go elsewhere by spring. Then there's no flour. Then there's no town for it to be true of.”"
+    - "“People walk out there on this number.”"
+    - "“Then we'll pay for the wall fast, and you will print eight till it's paid for. One year, Aldous.”"
+    - He picks up the type for an 8. He holds it for a while, and sets it.
+  act: common.falsified
+  who: hill.crane
+  what: the tide tables
+key_night:
+  room: hill.warden_house
+  title: In the corner, a little white
+  when: three years ago
+  needs: [{sense: eye}]
+  scene:
+    - Isaura Crane sits at the end of the table meant for twelve. There is a hat on the table, a man's, wet.
+    - "“Tell them,” she says. “Tell them, tell them, tell them.” She is not talking to anyone."
+    - After a time she gets up and fetches a bucket and a cloth, and begins on the walls.

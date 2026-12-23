@@ -1,0 +1,139 @@
+road:
+  name: The North Road
+  description:
+    - >-
+      The road bends between two shoulders of rock. Snow lies in the shade of them, and there are tracks in it that are
+      not from boots. A thicket crowds the slope to the east.
+    - when: {holds: {contest: hold.road, faction: watch.watch}}
+      text: "A lantern hangs at the bend, and there is a guard under it, stamping. “Evening,” they say, whatever time it is."
+    - when: {holds: {contest: hold.road, faction: owls.owls}}
+      text: There is an iron hook at the bend for a lantern, and no lantern. You have the feeling that you have been counted.
+  details:
+    tracks: Each as wide as your hand. They go both ways, to the gate and back.
+    rock: Black, and wet.
+  exits:
+    south: hold.gatehouse
+    east: pass.thicket
+    north: pass.scree
+    west: pass.meadow
+thicket:
+  name: The Thicket
+  description:
+    - Thorn and dead bracken, pressed flat in the middle where something sleeps.
+    - when: {not: {present: pass.wolf}}
+      text: Nothing is sleeping there now.
+  details:
+    bracken, bed: Still warm.
+    thorn: Tufts of grey fur, all at the height of your waist.
+  exits:
+    west: pass.road
+    east: fen.causeway
+  residents:
+    - {npc: pass.wolf, every: 25}
+scree:
+  name: The Scree
+  description: >-
+    Half the mountain has come down here at one time or another, and lies where it stopped. There are rust-red
+    streaks in the broken faces, and somebody has left a barrow with one wheel.
+  details:
+    streaks, faces: Iron. It comes away in lumps if you are rude to it.
+    barrow: It has given up.
+  exits:
+    south: pass.road
+    north: pass.switchbacks
+    west: mine.mouth
+meadow:
+  name: The High Meadow
+  description: >-
+    Snow in the hollows and green everywhere else, all of it in a hurry. A few ash trees stand along a stream that is
+    mostly noise.
+  details:
+    stream: So cold that it aches to look at.
+    ash, trees: Straight and thin, all leaning the same way.
+  exits:
+    east: pass.road
+    west: wood.edge
+switchbacks:
+  name: The Switchbacks
+  description: >-
+    The road folds back on itself eleven times. At each corner there is a flat stone to sit on, and at each stone you
+    understand why. Something thin and pale slides between the warm ones.
+  details:
+    stones, stone: Worn into seats by two hundred years of tired people.
+    corners: Eleven. You have counted.
+  exits:
+    south: pass.scree
+    north: pass.cairn
+  actions:
+    lamp:
+      label: Light the wayside lamp
+      aliases: [light lamp, light the lamp, light wayside lamp]
+      show: [{quest: {quest: lamps.wayside, stage: light}}, {not: {flag: lamp_switchbacks}}]
+      when: {left: {of: ember, at_least: 15}}
+      do: [{spend: {of: ember, by: 15}}, {set: lamp_switchbacks}, {tell: "There is a lamp on a leaning post, with a wasps' nest in it. You move the nest, and put your hand round the wick, and think about somebody being late. It catches. The eleven corners all have shadows now, and none of them is as deep as it was."}]
+      otherwise: [{tell: It would take 15 Ember. You haven't that much in you just now.}]
+  residents:
+    - {npc: fen.adder, every: 30}
+cairn:
+  name: The Cairn
+  description:
+    - >-
+      A heap of stones as high as a house. Everyone who comes this far adds one, and it is how the town got its name. The wind
+      has teeth from here on. The road goes on north to a bridge. A goat path goes east.
+    - when: {holds: {contest: hold.road, faction: watch.watch}}
+      text: A line of lanterns goes back along the foot of the cliff to the town wall.
+    - when: {holds: {contest: hold.lines, faction: lamps.lamps}}
+      text: "Behind the heap is the first of the lamps. You can see the next from it, higher up, and from there, they say, you can see the next."
+  details:
+    stones, heap: Some have names on them. Most of them are just stones that somebody carried up a hill.
+    bridge: You can see it from here. You can see that there is something on it.
+  exits:
+    south: pass.switchbacks
+    north: heights.bridge
+    east: pass.lookout
+    west:
+      to: hold.wall
+      hidden: {not: {holds: {contest: hold.road, faction: watch.watch}}}
+      label: the wall road
+    up:
+      to: moor.edge
+      hidden: {not: {holds: {contest: hold.lines, faction: lamps.lamps}}}
+      label: the lamp path
+  actions:
+    colours:
+      label: Look under the stones
+      aliases: [look under stones, search stones, search the stones, search cairn, look for colours]
+      show: [{quest: {quest: pasts.colours, stage: look}}, {not: {has: pasts.colours}}]
+      do: [{tell: "It is on the south side, where a man with one leg could reach. It has been wrapped in oilcloth, and tied with the knot that your sergeant used to shout about."}, {give: pasts.colours}]
+    add:
+      label: Add a stone
+      aliases: [add stone, add a stone, leave stone, place stone]
+      do:
+        - if:
+            when: {not: {flag: added_stone}}
+            then: [{tell: "You find a good one, and set it where it will stay. You feel, for no reason, as if somebody had counted you."}, {set: added_stone}, {practise: {skill: ways.warding, amount: 5}}]
+            else: [{tell: You find yours. It hasn't moved.}]
+lookout:
+  name: The Lookout
+  description: >-
+    A shelf of rock with a wall on the windy side and the black mark of old fires. The whole valley is laid out below,
+    small enough to pick up.
+  details:
+    fires, mark: Somebody waited here, more than once, for someone.
+    valley: "The town, with its smoke. West, the dark edge of the Harrow Wood. East, the fen, shining."
+    wall: "Scratched in it: SHE STILL HAS A LIGHT ON. The date is a hundred and ten years ago."
+  exits:
+    west: pass.cairn
+  actions:
+    tenth:
+      label: Leave the clay lamp here
+      aliases: [leave lamp, leave the lamp, put down lamp, set down lamp]
+      show: [{quest: {quest: pasts.lamp, stage: choose}}, {has: pasts.lamp}]
+      do: [{take: pasts.lamp}, {set: tenth_lookout}, {tell: "You put it behind the wall, on the black mark where the old fires were. You stand off a little way, and then a longer way. It can be seen. You say “ten”, to nobody."}]
+    iron:
+      label: Strike the iron
+      aliases: [strike iron, strike the iron, hit iron, ring iron, hit the iron]
+      show: [{quest: {quest: watch.irons, stage: walk}}, {not: {flag: iron_lookout}}]
+      do: [{set: iron_lookout}, {tell: "There is an iron bar on a chain, hung from a post, and it has been there so long that you took it for part of the post. You strike it once. It rings out over the whole valley. A long way down, on the wall, somebody very small stops walking."}]
+  stock:
+    - {item: craft.shard, every: 360}

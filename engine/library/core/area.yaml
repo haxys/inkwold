@@ -1,0 +1,4 @@
+core:
+  name: The engine
+  summary: Help shared by every game.
+  order: 999

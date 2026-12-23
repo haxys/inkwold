@@ -1,0 +1,137 @@
+tam:
+  start:
+    - {when: {quest: {quest: landing.first_day, stage: arrive}}, go: wake}
+    - {when: {flag: {name: course, is: road, on: world}}, go: road}
+    - {go: idle}
+  nodes:
+    wake:
+      say: >-
+        This is Sill. End of the road, and everything past it used to be fish. That crate goes to
+        Oda in the weighhouse, south from the bollards. Take it down for me and she'll see you
+        right. My knees and I are staying here.
+      options:
+        - {text: "Where's the harbour?", go: harbour}
+        - {text: "I'll take it down.", do: [{warm: 5}]}
+    harbour:
+      say: >-
+        You're looking at it. Forty years back the tide went out one night and didn't come home.
+        They call it the Long Ebb. Folk came down to see, then folk came down to stay.
+      options:
+        - {text: "And it never came back?", go: back}
+        - {text: "I'll take the crate down."}
+    back:
+      say: >-
+        Never's a big word. I water the horse at the bottom of the causeway. Used to be I had to
+        carry the bucket.
+      options:
+        - {text: "I'll take the crate down.", do: [{set: heard_tam}]}
+    idle:
+      say: Cart leaves when it's loaded. It's loaded when the salt comes. The salt comes when it comes.
+      options:
+        - {text: "What do you carry?", go: cargo}
+        - {text: "Is the sea coming back?", when: {flag: heard_tam}, go: sea}
+        - {text: "Safe road."}
+    cargo:
+      say: >-
+        Salt out, flour in. Six bags of the one buys two of the other. If the pans stop, Grete
+        stops, and then you'll see how friendly a town is.
+    sea:
+      say: >-
+        I've an opinion and a horse, and the horse agrees with me. Ask that surveyor on the
+        hill why he measures everything twice.
+      do: [{set: pointed_to_venn}]
+    road:
+      say: So they're coming after all. I've told the horse. She says it's about time, and who's paying.
+  topics:
+    - words: [sea, tide, ebb, harbour, water]
+      say: Went out one night and didn't come home. If you want it in numbers there's a surveyor up the hill who does everything twice.
+    - words: [crate, oda, weighhouse]
+      say: Oda's in the weighhouse, down off the cart and south. She'll want it weighed.
+    - words: [horse]
+      say: Her name's Interest. Because she accrues.
+    - words: [inland, road, away]
+      say: Three days to the first tree. You'll have noticed.
+  unknown: I only know the road.
+oda:
+  start:
+    - {when: [{quest: {quest: landing.first_day, stage: weigh}}, {has: landing.crate}], go: crate}
+    - {when: {quest: {quest: landing.first_day, stage: sense}}, go: sense}
+    - {when: {quest: {quest: landing.first_day, stage: weigh}}, go: nocrate}
+    - {when: {quest: {quest: hill.owed, stage: tables}}, go: tables}
+    - {go: idle}
+  nodes:
+    nocrate:
+      say: Tam's late, or you are. There should be a crate. It'll be on the cart, back up north and then up.
+    crate:
+      say: Ah. Spectacles, a gross. Forty years of salt light and the whole town squints. Hand it over.
+      options:
+        - text: Hand over the crate.
+          acts: slides the crate across the counter
+          do: [{take: landing.crate}, {warm: 5}, {pay: 4}, {advance: {quest: landing.first_day, stage: sense}}]
+          go: sense
+    sense:
+      say: >-
+        Now, you. Name I have. The next column is what you're good for. Living inland wears one
+        sense sharp and leaves the others alone. Which is yours?
+      options:
+        - text: "My ears. I hear what people murmur."
+          do: [{set: {name: sense, to: ear}}, {advance: {quest: landing.first_day, stage: bread}}]
+          go: ear
+        - text: "My eyes. I can read what's faded."
+          do: [{set: {name: sense, to: eye}}, {advance: {quest: landing.first_day, stage: bread}}]
+          go: eye
+        - text: "My hands. I know what things are worth."
+          do: [{set: {name: sense, to: hand}}, {advance: {quest: landing.first_day, stage: bread}}]
+          go: hand
+    ear:
+      say: Then you'll know our business before we do. Try to be decent about it.
+      do: [{give: landing.settlers_ticket}]
+      options: [{text: "What now?", go: next}]
+    eye:
+      say: Then the old salt will talk to you, and it doesn't talk to many. Don't believe that makes it kind.
+      do: [{give: landing.settlers_ticket}]
+      options: [{text: "What now?", go: next}]
+    hand:
+      say: Then nobody will cheat you twice. Dov will be heartbroken.
+      do: [{give: landing.settlers_ticket}]
+      options: [{text: "What now?", go: next}]
+    next:
+      say: >-
+        Now you eat. South down the causeway to the market, then east. Buy a loaf from Grete.
+        You've tallies in your pocket, and she likes to see a new face pay.
+    tables:
+      say:
+        - >-
+          The tide tables? Printed on the hill, delivered here, handed out at the Low Gate. I
+          weigh the bundle. It has weighed the same for six years.
+        - when: {regard: 10}
+          text: Which is odd, if you think about it. A true thing changes.
+      do: [{set: oda_on_tables}]
+    idle:
+      say: "Weighing or being weighed?"
+      options:
+        - {text: "Who runs this town?", go: runs}
+        - {text: "Has anyone left lately?", go: left}
+        - {text: "Neither, thanks."}
+    runs:
+      say: >-
+        The compact does. It's a list of rules, and it hangs in the Moot Hall at the top of the
+        stair. Anyone I've written down can propose one. The Warden keeps the list, and she'd
+        like you to think that's the same as running things.
+    left:
+      say: >-
+        Eleven this year. I write the reason in the last column. "Family", mostly. Nobody writes
+        "damp".
+      do: [{set: oda_on_leavers}]
+  topics:
+    - words: [list, ledger, name]
+      say: If you're in it, you eat. If you're not, I haven't seen you, and I see everyone.
+    - words: [sea, tide, tables]
+      say: I weigh what comes up the causeway. So far that isn't the sea.
+    - words: [reck, tobias]
+      say: Tobias Reck. Twelve stone four. I don't like crossing out.
+    - words: [sunniva]
+      say: She guided on the flats for eighteen years and never lost a hat. Then she lost Tobias Reck, or that's what's said.
+    - words: [salt, flour]
+      say: Six bags out, two sacks in, every hour there's salt to send. I have never once been thanked for it.
+  unknown: That isn't in the ledger, and I'm not one to guess.

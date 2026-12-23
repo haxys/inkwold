@@ -1,0 +1,207 @@
+stairhead:
+  name: Stairhead
+  description:
+    - >-
+      You come out on the old quay with your heart going. Up here the houses have doors that meet the
+      ground and windows that match. Iron rings are set along the edge for ships to tie to, and below them
+      is the whole of Lowtown's smoke.
+    - when: flooded
+      text: Past the roofs the flats are gone. There's a great deal of sky, and it's moving.
+  exits:
+    down: {to: lowtown.stairfoot, label: two hundred steps}
+    north: hill.moot_hall
+    east: hill.surgery
+    west: hill.terrace
+  details:
+    rings, iron rings: Somebody polishes them. It isn't clear who, or what for.
+    houses, doors, windows: Harbour pilots' houses. Everyone who lives in one can tell you which pilot.
+moot_hall:
+  name: Moot Hall
+  description:
+    - >-
+      It was the Company's pay office, and it still has the counter, with a grille, and a brass slot worn
+      by forty years of hands and then by forty years of elbows. The compact hangs on the wall behind,
+      written large. Benches face it in a ring, so that nobody sits at the front.
+    - when: {time: {after: "18:30", before: "22:00"}}
+      text: People drift in after work, to argue or to be warm.
+    - when: {quest: {quest: hill.owed, stage: town}}
+      text: This is the place to say it, if you are going to.
+  exits:
+    south: hill.stairhead
+    east: hill.archive
+    up: {to: hill.bell_tower, label: the tower stair}
+    down: {to: hill.lamp_store, label: a trapdoor}
+  details:
+    sound: Coughing. Benches. Somebody winning an argument with somebody who left an hour ago.
+    compact, wall: >-
+      The rules the town has agreed, in six different hands. Type “compact” to read them, and “propose”
+      to change them.
+    grille, counter, slot: Money came out of it, then it didn't, then people started saying things into it instead.
+    benches, bench, ring: The bench by the door is the best one for leaving angrily.
+  tags: [indoors, moot]
+  actions:
+    testify:
+      label: Hold up the glass and speak
+      aliases: ["hold up the glass", "hold up the cast", "speak"]
+      show: [{quest: hill.owed}, {any: [{holds_cast: hill.the_order}, {holds_cast: deep.last_night}]}]
+      do:
+        - announce: "{name} stands on a bench and holds a glass up to the window, and everyone in the hall watches what is in it."
+        - if:
+            when: {holds_cast: hill.the_order}
+            then: [{convince: {act: common.falsified, about: hill.crane, what: the tide tables}}]
+        - if:
+            when: {holds_cast: deep.last_night}
+            then: [{convince: {act: common.shut_out_the_sea, about: lowtown.perrin, what: the sea}}]
+        - {set: testified}
+    tell the moot:
+      label: Tell the moot all of it
+      aliases: ["speak to the moot", "address the moot", "tell them", "tell everyone", "tell the truth", "tell them all of it"]
+      show: [{quest: {quest: hill.owed, stage: town}}, {flag: crane_exposed}, {not: {flag: told_the_moot}}]
+      do:
+        - {set: told_the_moot}
+        - {announce: {everywhere: true, text: "The hand bell rings until the hall is full. It is {name} on the bench. The tables are false, and have been for six years. The Warden had them made so. Tobias Reck went out on that number, and Sunniva Arden stood at the gate and told him not to. And what keeps the sea out is under the flats, and it is failing. Nobody interrupts."}}
+        - if:
+            when: {present: hill.crane}
+            then: [{announce: "Isaura Crane stands up when her name is said. “That's right,” she says. “All of it.” She doesn't sit down again."}]
+            else: [{announce: "People look round for the Warden. Her chair is empty, and nobody moves to sit in it."}]
+        - {convince: {act: common.falsified, about: hill.crane, what: the tide tables}}
+        - {convince: {act: common.falsified, about: hill.crane, npc: lowtown.hob, what: the tide tables}}
+        - {convince: {act: common.falsified, about: hill.crane, npc: lowtown.nessa, what: the tide tables}}
+        - {convince: {act: common.falsified, about: hill.crane, npc: lowtown.jory, what: the tide tables}}
+        - {convince: {act: common.falsified, about: hill.crane, npc: hill.reck, what: the tide tables}}
+        - {convince: {act: common.warned, about: lowtown.sunniva, what: Tobias Reck}}
+        - {convince: {act: common.warned, about: lowtown.sunniva, npc: lowtown.hob, what: Tobias Reck}}
+        - {convince: {act: common.warned, about: lowtown.sunniva, npc: lowtown.nessa, what: Tobias Reck}}
+        - {convince: {act: common.warned, about: lowtown.sunniva, npc: works.marn, what: Tobias Reck}}
+        - {convince: {act: common.warned, about: lowtown.sunniva, npc: hill.reck, what: Tobias Reck}}
+archive:
+  name: Archive
+  description:
+    - >-
+      Paper from floor to roof, and a smell like a dry biscuit. Tobit Lorn has filed everything that ever
+      came out of the mud with writing on it. The tide stopped at this door, he says, and he sounds a
+      little sorry.
+    - when: {sense: eye}
+      text: A gap on the Company shelf is the width of one large book. The dust in it is thin.
+  exits:
+    west: hill.moot_hall
+    south: hill.surgery
+  details:
+    gap, company shelf, shelf, dust: "HARBOUR WORKS, 3 of 4. The label's still there. The book isn't. It was signed out, six years ago, to the Warden."
+    paper: Love letters under L. Bills under B. Bills for love letters under both.
+  tags: [indoors]
+tide_office:
+  name: Tide Office
+  description:
+    - >-
+      A narrow room with one enormous window. Brass instruments stand in it on tripods, all pointing at
+      the same place. There is a press, and a stack of tide tables with the ink still wet.
+    - when: {quest: hill.owed}
+      text: Two notebooks lie side by side on the desk. One is the size of the tables. The other is thicker.
+  exits:
+    east: hill.terrace
+    down: {to: hill.cistern, label: a spiral stair}
+  details:
+    instruments, brass instruments: The third marker is dead centre in every one of them. You can see the weed on it. You can see how far up the weed goes.
+    press, tide tables, tables, stack: SAFE HOURS, EIGHT. The type for the 8 is worn. It hasn't been changed for a while.
+    notebooks, notebook, desk: The thin one matches the press. In the thick one, where the thin one says eight, it says six and three quarters.
+  tags: [indoors]
+cistern:
+  name: Cistern
+  description: >-
+    Pillars go away into the dark, up to their knees in still water. This was the Company's reserve, for
+    the ships. A measuring staff stands by the steps, and when you put a finger in the water and taste it
+    you wish you hadn't.
+  exits: {up: hill.tide_office}
+  details:
+    staff, measuring staff: Somebody has tied a thread at each month's level. The threads are getting closer together. The water's getting faster.
+    water: Salt. Not much. Enough.
+  tags: [indoors]
+terrace:
+  name: Garden Terrace
+  description:
+    - >-
+      Roses in half-barrels, and lavender, and a bench in memory of the harbourmaster. The Warden's
+      gardeners bring up seabed by the bucket because nothing else grows them so red.
+    - when: {time: {after: "21:00", before: "05:00"}}
+      text: There is a light in the Warden's window, and a shadow that goes to and fro across it.
+  exits:
+    east: hill.stairhead
+    north: hill.warden_house
+    west: hill.tide_office
+  details:
+    roses, rose: They do well on the dead. Fish, mostly.
+    bench: E. PAGET, HARBOURMASTER. HE KEPT THE LIGHTS. The date is the day after the sea went.
+warden_house:
+  name: Warden's House
+  description:
+    - >-
+      One good room, with a fire in it and a table meant for twelve. Isaura Crane uses one end. The grate
+      is full of paper ash, in layers, and the walls have been washed. You can see the tide marks from the
+      cloth, and in the corners, where a cloth doesn't go, a little white.
+  exits: {south: hill.terrace}
+  details:
+    grate, paper ash, ash, fire: A whole line survived near the edge. “...for as long as the wall is not paid for, it does nobody any good to...”
+    walls, corners, corner: Somebody scrubs the salt off this room. Every other wall in Sill is allowed to keep its mouth open.
+    table: Eleven chairs have dust on them.
+  tags: [indoors]
+surgery:
+  name: Surgery
+  description:
+    - >-
+      Scrubbed boards and good light. A ship's operating table has been bolted to the floor by somebody
+      who hadn't yet understood that the floor would be staying still. Bottles stand in a rack that swings.
+    - when: {quest: {quest: hill.fever, stage: gather}}
+      text: Dr. Pike has put one empty bottle by itself, in the middle of the table.
+  exits:
+    west: hill.stairhead
+    north: hill.archive
+    east: hill.ward
+  details:
+    bottles, rack: Most are labelled in Dr. Pike's hand. The gaps are labelled too.
+  tags: [indoors]
+ward:
+  name: The Ward
+  description:
+    - >-
+      Six beds and a stove. The windows are on the landward side; somebody thought it would be kinder.
+    - when: {not: {quest_done: hill.fever}}
+      text: Two beds are taken. In one is a small child with a chalk stub in her fist. In the other is an old pan hand called Gar, who winks at you, and then has to stop and breathe.
+    - when: {quest: {quest: hill.fever, ending: the child}}
+      text: One bed is taken. The other has been made very neatly.
+    - when: {quest: {quest: hill.fever, ending: the old man}}
+      text: Gar sits on the edge of his bed and won't lie down. He keeps looking at the small one, which has been made very neatly.
+    - when: {quest: {quest: hill.fever, ending: both}}
+      text: Both beds are taken by people who would like to know when they can get up.
+  exits: {west: hill.surgery}
+  details:
+    child, small child: Jory's third. The chalk's for the tide line. She hasn't missed a week, and she's asked somebody to do it for her.
+    gar, old pan hand, old man: "“Forty years on the pans,” he says. “I taught Bettany. I taught her wrong, and she worked it out.”"
+  tags: [indoors]
+bell_tower:
+  name: Bell Tower
+  description:
+    - >-
+      The storm bell hangs in a cage of beams above the whole town, green and enormous. From here you can
+      see all three markers.
+    - when: {not: {flag: {name: bell, on: world}}}
+      text: It has no clapper. There is only a hook, and a bright place in the bronze where one used to strike.
+    - when: {flag: {name: bell, on: world}}
+      text: The clapper is back, bound with new rope. When the flats begin to shine, Fenn leans on it.
+  exits: {down: hill.moot_hall}
+  details:
+    hook, bright place: It was unhooked, not cut. Somebody brought a ladder and took care.
+    markers, all three markers: One. Two. You have to look for three.
+lamp_store:
+  name: Lamp Store
+  description: >-
+    A stone vault under the hall where the harbour lamps were put away: reds, greens and one great white, in
+    straw, like eggs. On the far wall the Company painted its harbour in plan, for the lamplighters. The
+    damp has been at it, but only at the bottom.
+  exits: {up: hill.moot_hall}
+  details:
+    plan, far wall, harbour, painting: >-
+      Quays, moorings, lights. And across the mouth of the harbour, past the third marker, one straight
+      line with a word on it that has been painted over. You can still feel the letters. SILL.
+    lamps, reds, greens, white: They've been cleaned. In this room, that must have taken someone years.
+  tags: [indoors]

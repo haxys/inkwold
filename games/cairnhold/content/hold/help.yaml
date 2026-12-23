@@ -1,0 +1,253 @@
+fighting:
+  title: Fighting
+  keywords: [combat, attack, block, dodge, shove, scorch, blow, wolf, kill]
+  mechanics: [fighting]
+  body: >-
+    “Attack” something and you keep at it. Before it strikes back, it shows you what is coming, and you have
+    about six seconds to answer. Type the first letter, press Tab and then Enter, or press a button. If that is too quick, “more time” gives you ten. “Block” stops most things and leaves it open to you. “Dodge” avoids anything, but is
+    tiring. “Shove” breaks off an attack that takes some gathering. “Scorch” burns it, whatever it is
+    wearing. When you have answered, you go back to attacking by yourself. Walking away works too, unless a blow is already on its way.
+
+vitals:
+  title: Health, Stamina and Ember
+  keywords: [health, stamina, ember, magic, rest, heal, hurt, die, death]
+  mechanics: [vitals]
+  body: >-
+    Health is how much more you can take. If it runs out, somebody finds you and you wake by the Long
+    Hearth with everything you had. Stamina is spent on swings, blocks and dodges. Ember is a warmth inside you that
+    you can throw. All three come back by themselves, and sooner out of a fight.
+
+great:
+  title: Fights that take several people
+  keywords: [great, party, boss, held, free, struggle, rescue, together, sow, team, stoker, winter]
+  mechanics: [great]
+  when: {visited: wood.hollow}
+  body: >-
+    Look at something before you attack it. A few creatures say that they would take two people, or three, or four. They only fight back, so you can
+    look as long as you like. Some of their blows land on everyone, and each of you needs an answer. Some take hold of you: “struggle”, or have a
+    friend “free” you, which is quicker. And some are so heavy that two or three of you have to “shove” before it lands. Everyone who helped gets a share.
+
+gear:
+  title: Things to wear and wield
+  keywords: [wear, wield, equip, armour, weapon, sword, coat, gear]
+  mechanics: [wearing]
+  body: >-
+    A sword in your pack is only heavy. “Hold” it to use it, and “wear” a coat to be glad of it. Whatever was
+    there before comes off. “Inventory” lists what you have on.
+
+ring:
+  title: Fighting other people
+  keywords: [pvp, arena, ring, duel, player]
+  mechanics: [arena]
+  when: {at: hold.yard}
+  body: >-
+    People can fight each other in the ring below the drill yard, and nowhere else. Going down there is
+    agreeing to it. If you lose, you are helped out with your Health restored and nothing taken.
+    A bout teaches you nothing, though.
+
+bouts:
+  title: How a bout goes
+  keywords: [bout, heavy, feint, ring, duel, cut, pvp]
+  mechanics: [bouts]
+  when: {at: hold.ring}
+  body: >-
+    In the ring you see every swing about six seconds before it lands, and so do they. A quick cut is stopped by “block”, which leaves whoever threw
+    it open. “Heavy” goes through a guard and hurts more, but “shove” puts them off it. “Feint” looks heavy, and is only a cut, so a shove does
+    nothing and a block does. “Dodge” gets you clear of anything, and tires you. A shove breaks a raised guard and stops a spell. If you ask for “more
+    time”, you both get it.
+
+skills:
+  title: Skills, levels and perks
+  keywords: [skill, level, perk, learn, grow, train, character, build, numbers]
+  mechanics: [skills]
+  body: >-
+    You get better at what you do. Landing blows teaches Arms, blocking teaches Guard, burning things teaches
+    Flame, and so on. Every five points is a level. A level lets you “grow” Health, Stamina or
+    Ember by ten, and “learn” one perk that a skill is good enough for. If no perk suits you, “grow” again
+    and the perk is spent on that instead. “Skills” shows it all, and “skills arms”
+    shows one. You can put down the sword and take up something else whenever you like.
+
+devotion:
+  title: Being great at something
+  keywords: [devote, devotion, master, specialise, specialize, limit, forty, turn from]
+  mechanics: [devotion]
+  body: >-
+    Anyone can get to 40 in every skill. To go further in one, “devote arms”, or whatever it is you love. You can be devoted to three. At
+    60 there are two more perks in each, and you can have only one of them. If you change your mind, “turn from arms” takes you back to 40,
+    and gives you back what you spent on perks above that.
+
+pasts:
+  title: Who you were before
+  keywords: [past, background, origin, before, class, soldier, poacher, peddler, healer]
+  mechanics: [pasts]
+  body: >-
+    “Past” lists who you might have been before you came up the road, or you can tell Ide at the gate. You choose once, whenever you like. It gives you a
+    head start in two skills, and something small that stays with you. Later, when the gate is quiet, something from that life catches
+    up with you, and nobody else has that story. It doesn't stop you from learning anything.
+
+spells:
+  title: Spells
+  keywords: [spell, cast, magic, scorch, mend, flare, shell, hush, snap, heal]
+  mechanics: [spells]
+  body: >-
+    Everyone can “scorch” a thing and “mend” themselves. Perks in Flame and Warding teach more. A spell takes Ember
+    and a second or three. Fire goes past armour, and some creatures burn better than others. “Spells” lists what
+    you know, and what you could.
+
+sneaking:
+  title: Going unseen
+  keywords: [sneak, hide, stealth, shadow, ambush, creep]
+  mechanics: [sneaking]
+  body: >-
+    “Sneak” before you walk in, and a creature may not notice you. While it hasn't, your first blow lands at least twice as
+    hard, and it can't answer. Each second near one is another chance to be seen. Attacking gives you away.
+
+venom:
+  title: Venom
+  keywords: [venom, poison, cure, blood, sick]
+  mechanics: [venom]
+  body: >-
+    Some bites leave something in your blood, which goes on hurting for a few seconds. “Mend” clears it. A bite you block
+    or dodge leaves nothing. What works on you works on them too, if it is on your blade.
+
+making:
+  title: Making things
+  keywords: [craft, smith, forge, make, recipe, hone, bench, anvil]
+  mechanics: [making]
+  body: >-
+    “Recipes” lists everything you could make, what it takes and where. The forge and the bench are in the
+    Smithy. The further your Smithing is past what a thing needs, the better it comes out: rough, plain, fine, superb or
+    masterly. “Hone” makes it better again, once. “Make 5 iron bars” makes several.
+
+gathering:
+  title: Gathering
+  keywords: [gather, mine, pick, cut, ore, herb, plant, wood]
+  mechanics: [gathering]
+  body: >-
+    Where something grows, or is in the ground, “gather” gets it. You go on until there is no more or your hands are full. It
+    comes back with time, and nobody else can take yours.
+
+binding:
+  title: Binding Ember into things
+  keywords: [bind, unmake, boon, enchant, shard]
+  mechanics: [binding]
+  body: >-
+    In the Lamp Tower, “unmake” something with Ember in it. It is destroyed, and you learn how it was done. Then “bind” that into something you
+    wear or wield, using up a shard: “bind embers into circlet”. “Boons” lists what you know. A bigger shard and more Binding make
+    it stronger.
+
+brewing:
+  title: Potions and venoms
+  keywords: [brew, potion, taste, plant, still, drink, venom, coat, tonic]
+  mechanics: [brewing]
+  body: >-
+    Every plant does three things. “Taste” one to find out the first. In the Still-Room, “brew” two that share something, and you
+    get a bottle of it. “Plants” lists what you have found out. “Drink” a potion. “Coat” a weapon with a venom.
+
+trade:
+  title: Buying and selling
+  keywords: [buy, sell, shop, silver, money, wares, price, merchant]
+  mechanics: [trade]
+  body: >-
+    Where somebody is selling, “wares” shows what they have and what they would give for your things. Shops have only so much silver,
+    and get more with each cart, four times a day. You can wake a shopkeeper at night. The better your Trade, the better the prices.
+
+consigning:
+  title: Leaving things to be sold
+  keywords: [leave, consign, sell, craft, price]
+  mechanics: [consigning]
+  body: >-
+    A shop gives you about half of what a thing is worth, because it has to sell it again. You can wait and get more. “Leave sword for
+    50” puts it on the shelf at your price. Townspeople buy it if the price is fair, and so can other players. You are paid
+    wherever you are, less a tenth. “Buy” it yourself to take it back.
+
+work:
+  title: Work that never runs out
+  keywords: [work, job, errand, radiant, order, deliver, notice, repeat, bounty]
+  mechanics: [errands]
+  body: >-
+    Some people always have something that needs doing. Say “work” when you are with them, or read the notices on the
+    square to find out who they are. “Accept” it or ask for something else. It goes in your journal, and “hint” tells you where to
+    start. Say “work” again to them when it is done. If you are to deliver something, you are paid at the other end. You can have four jobs
+    on together, and “give up” any of them without anyone minding. Bera's orders are only for things that you made.
+
+company:
+  title: Parties and guilds
+  keywords: [party, guild, group, team, together, friends, companions, officer]
+  mechanics: [groups]
+  body: >-
+    “Party invite” someone to go about together for an evening. Everyone in the party who is there when something falls has a
+    share in it, and some steps of a quest count for all of you. “P” and some words speaks to them wherever they are. A guild
+    lasts: “guild found” gives it a name, and “g” speaks to it. “Party” and “guild” by themselves show who is in them.
+
+projects:
+  title: What a guild works towards
+  keywords: [project, projects, guild, give, contribute, goal, table, muster]
+  mechanics: [projects]
+  body: >-
+    “Guild projects” shows what your guild is working towards, and how far you have got. The leader and officers choose, with “guild project”
+    and its name. Some of it is silver and goods, which you hand over at the bank: “guild give 20 silver”, “guild give all leather”. The rest is things that any of
+    you do, and it is all counted together. What a project brings, it brings to everyone in the guild for as long as they are in it.
+
+bank:
+  title: A guild's bank
+  keywords: [bank, vault, guild, deposit, withdraw, share, silver]
+  mechanics: [group bank]
+  body: >-
+    A guild can keep silver and things together. “Guild bank” shows what is there, and who has moved what. Go to the square, or
+    to the Muster Hall, to use it: “guild deposit 20 silver”, “guild deposit 5 iron ore”, “guild withdraw knife”. Anyone in the
+    guild can put things in. Only the leader and officers can take them out, until the leader says “guild bank open”. “Home pay from guild”
+    pays the rent on anything that is shared with the guild.
+
+letters:
+  title: Letters and parcels
+  keywords: [mail, letter, parcel, post, send, write]
+  mechanics: [mail]
+  body: >-
+    “Write to” anyone, and they can read it whenever they are next here. Parcels are sent and collected at the
+    pigeonholes on the square: “send knife to Ada”, or “send 20 silver to Ada”. “Mail” shows what you have.
+
+bargains:
+  title: Trading with other people
+  keywords: [deal, trade, swap, exchange, barter]
+  mechanics: [trades]
+  body: >-
+    “Deal with” someone beside you. Each of you puts in what you would hand over, with “deal add knife” or “deal add 20 silver”.
+    Nothing moves until you have both said “deal agree” to the same thing. If either side changes, you both agree again.
+
+own:
+  title: A place of your own
+  keywords: [home, house, rent, property, locker, chest, stall, guest]
+  mechanics: [property]
+  body: >-
+    “Home” shows the rooms, lockers and stalls there are, and what they cost. Only you and your guests can go in, or take things
+    out, so take care whom you “home invite”. “Home share with guild” lets your whole guild in. “Home pay” keeps it for another
+    term, and a letter comes before it runs out. If it does, your things are sent to the pigeonholes on the square.
+
+stalls:
+  title: Keeping a stall
+  keywords: [stall, sell, market, price, row, passers-by]
+  mechanics: [stalls]
+  body: >-
+    Take a stall in the Stall Row, south of the drill yard, and “leave knife for 30” puts something on it at your price. “Wares”
+    shows what is on all of them. Other players can buy from it while you are away, and so may somebody passing, up to once an hour in
+    the daytime. All of the price is yours. Say “leave” again to change a price, and “take” to have something back.
+
+contests:
+  title: What the factions fight over
+  keywords: [contest, rival, rivals, road, hoist, culvert, lamp path, wall road, faction]
+  mechanics: [contests]
+  body: >-
+    The Watch and the Owls both want the road at night. The Lamplighters and the Delvers both want to be the way across the hills. Whatever anyone does for one of
+    them counts towards it, and when one side is far enough ahead, it opens a road that everybody can use, and its members have something extra. It lasts until the
+    other side has done as much, or until people stop helping. “Factions” shows how it stands. You never lose your own rank by it.
+
+factions:
+  title: Factions
+  keywords: [faction, factions, standing, rank, watch, owls, delvers, lamplighters, join, reputation]
+  mechanics: [factions]
+  body: >-
+    Four sets of people want different things for the valley. The Watch keeps the road, and the Owls carry things past it at night. The
+    Lamplighters want a light on every road, and the Delvers want to open the mine. “Factions” shows what each thinks of you, and where to
+    find them. Work for one and it thinks better of you, and its rival a little worse. You can belong to one at a time. A higher rank lends you
+    more, and opens a room with a shop in it. “Faction leave” gets you out.

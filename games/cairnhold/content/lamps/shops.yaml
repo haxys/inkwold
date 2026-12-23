@@ -1,0 +1,6 @@
+bench:
+  name: Tib's bench
+  keeper: lamps.tib
+  sells: {craft.chip: 8, craft.shard: 3, craft.heart: 1, craft.blue_tonic: 10, craft.robe: 2, craft.staff: 2, craft.rod: 1, craft.circlet: 1, craft.hearthmoss: 4, craft.marshlight: 4}
+  buys: [shard, trinket, plant, brew, material]
+  silver: 450

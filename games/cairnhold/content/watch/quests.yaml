@@ -1,0 +1,66 @@
+irons:
+  name: Three Irons
+  summary: The Watch used to walk the road every night, and strike an iron at each end to say that all was well.
+  lead: A captain has come up the road with orders. They have opened the Watch House, on the wall above the gate.
+  stages:
+    walk:
+      journal: >-
+        There are three iron bars, hung on posts, at the far ends of the old patrol. One is at the lookout, one at the wood's edge and one on the fen causeway. Nobody has struck them for seventy years. Captain Stroud wants to hear all three from the wall.
+      hint: Go to the lookout, east of the cairn. Go to the wood's edge, west of the high meadow. Go to the fen causeway, east of the thicket. Strike the iron at each.
+      advance:
+        - {when: [{flag: iron_lookout}, {flag: iron_wood}, {flag: iron_fen}], to: report}
+    report:
+      journal: Three irons, and you struck all of them. Up on the wall, people came out of their doors to listen.
+      hint: Report to Captain Stroud, in the Watch House. It is east along the wall, above the gatehouse.
+      at: watch.house
+      advance:
+        - {when: {flag: irons_told}, to: done}
+    done:
+      journal: Old people in Back Lane say that they slept properly. They say that they hadn't known they weren't.
+      ending: all's well
+      do: [{pay: 40}, {standing: {faction: watch.watch, by: 45}}, {practise: {skill: ways.guard, amount: 30}}]
+relief:
+  name: The Last Man on the Wall
+  summary: Seventy years ago, somebody in the north tower was told to wait for his relief.
+  lead: Captain Stroud, in the Watch House, has found a name on the roll that nobody ever crossed off.
+  stages:
+    order:
+      journal: >-
+        The Watch had a fort on the moor, once, past the Cold House. When the snow came they brought everybody home but one. Private E. Marrow, north tower, to be relieved. He never was. He is still on the roll. Captain Stroud says that there will have been an order, and that he
+        won't come down without it. Nor would they.
+      hint: Look for the order in the record room, under the tower. It will be with the debts.
+      at: hold.records
+      advance:
+        - {when: {has: watch.order}, to: tower}
+    tower:
+      shared: true
+      journal: You have the order for his relief. It is seventy years late, and it is still an order.
+      hint: Cross the High Bridge and the snowfield, go east past the star hole, and follow the drove road to Varr's Fold. The fort is west of the fold. Go up. You can read him the order. You could also make him come down.
+      at: moor.tower
+      advance:
+        - {when: {flag: watch_relieved}, to: off_duty}
+        - {when: {flag: watch_horn}, to: fallen}
+    off_duty:
+      do: [{set: watch_relieved}]
+      shared: true
+      journal: The north tower is empty. It feels as if somebody had put down something heavy.
+      hint: Tell Captain Stroud, in the Watch House.
+      at: watch.house
+      advance:
+        - {when: {flag: relief_told}, to: relieved}
+    fallen:
+      do: [{set: watch_horn}]
+      shared: true
+      journal: The north tower is empty. It feels as if somebody had put down something heavy.
+      hint: Tell Captain Stroud, in the Watch House.
+      at: watch.house
+      advance:
+        - {when: {flag: relief_told}, to: felled}
+    relieved:
+      journal: Private Marrow has been crossed off the roll, and against his name it says “relieved”. Ide asked to be the one who did it. She used a ruler.
+      ending: relieved
+      do: [{pay: 120}, {give: craft.heart}, {standing: {faction: watch.watch, by: 70}}, {warm: {npc: hold.ide, by: 30}}, {practise: {skill: ways.warding, amount: 40}}]
+    felled:
+      journal: Private Marrow has been crossed off the roll. It says “fell at his post”, and that is true. Ide read it, and put the pen down very carefully, and went out to look at the road.
+      ending: fell at his post
+      do: [{pay: 160}, {give: craft.steel_shield}, {standing: {faction: watch.watch, by: 70}}, {practise: {skill: ways.arms, amount: 40}}]

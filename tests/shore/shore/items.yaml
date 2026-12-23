@@ -1,0 +1,23 @@
+coat:
+  name: heavy coat
+  description: Waxed.
+  wear: body
+  lends: {warmth: 5}
+  bulk: 4
+jumper:
+  name: jumper
+  description: Itchy.
+  wear: body
+  lends: {warmth: 2, capacity: 3}
+oars:
+  name: pair of oars
+  description: Long.
+  wear: [left hand, right hand]
+torch:
+  name: torch
+  description: Bright.
+  wear: right hand
+anchor:
+  name: anchor
+  description: Rusted.
+  bulk: 14

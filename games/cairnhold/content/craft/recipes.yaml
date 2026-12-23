@@ -1,0 +1,40 @@
+# --- Materials
+iron_bar: {makes: craft.iron_bar, station: forge, needs: {craft.iron_ore: 2}, at: 1, seconds: 3}
+charcoal: {makes: craft.charcoal, count: 2, station: forge, needs: {craft.ash_pole: 1}, at: 1, seconds: 3}
+steel_bar: {makes: craft.steel_bar, station: forge, needs: {craft.iron_bar: 2, craft.charcoal: 1}, at: 22, perk: craft.steelwork}
+star_bar: {makes: craft.star_bar, station: forge, needs: {craft.star_ore: 2, craft.charcoal: 2}, at: 40, perk: craft.starwork, seconds: 6}
+leather: {makes: craft.leather, count: 2, station: bench, needs: {pass.pelt: 1}, at: 1, seconds: 3}
+
+# --- Iron, wood and leather
+knife: {makes: craft.knife, station: forge, needs: {craft.iron_bar: 1, craft.leather: 1}, at: 5}
+cap: {makes: craft.cap, station: forge, needs: {craft.iron_bar: 1, craft.linen: 1}, at: 8}
+iron_sword: {makes: craft.iron_sword, station: forge, needs: {craft.iron_bar: 2, craft.leather: 1}, at: 12, seconds: 5}
+iron_shield: {makes: craft.iron_shield, station: forge, needs: {craft.iron_bar: 2, craft.ash_pole: 1}, at: 14, seconds: 5}
+mail: {makes: craft.mail, station: forge, needs: {craft.iron_bar: 4, craft.linen: 1}, at: 18, seconds: 8}
+staff: {makes: craft.staff, station: bench, needs: {craft.ash_pole: 2, craft.iron_bar: 1}, at: 8}
+hood: {makes: craft.hood, station: bench, needs: {craft.leather: 2}, at: 5}
+boots: {makes: craft.boots, station: bench, needs: {craft.leather: 2}, at: 6}
+jack: {makes: craft.jack, station: bench, needs: {craft.leather: 4}, at: 10, seconds: 5}
+soft_shoes: {makes: craft.soft_shoes, station: bench, needs: {craft.leather: 1, craft.linen: 1}, at: 14}
+robe: {makes: craft.robe, station: bench, needs: {craft.linen: 3, pass.pelt: 1}, at: 12, seconds: 5}
+
+# --- Silver
+chain: {makes: craft.chain, station: forge, needs: {craft.silver_ore: 1}, at: 15}
+circlet: {makes: craft.circlet, station: forge, needs: {craft.silver_ore: 2}, at: 20}
+rod: {makes: craft.rod, station: forge, needs: {craft.silver_ore: 2, craft.chip: 1}, at: 25}
+
+# --- Steel
+steel_sword: {makes: craft.steel_sword, station: forge, needs: {craft.steel_bar: 2, craft.leather: 1}, at: 25, perk: craft.steelwork, seconds: 6}
+steel_shield: {makes: craft.steel_shield, station: forge, needs: {craft.steel_bar: 2, craft.ash_pole: 1}, at: 26, perk: craft.steelwork, seconds: 6}
+helm: {makes: craft.helm, station: forge, needs: {craft.steel_bar: 1, craft.linen: 1}, at: 24, perk: craft.steelwork}
+greaves: {makes: craft.greaves, station: forge, needs: {craft.steel_bar: 1, craft.leather: 2}, at: 24, perk: craft.steelwork}
+great_axe: {makes: craft.great_axe, station: forge, needs: {craft.steel_bar: 2, craft.ash_pole: 2}, at: 30, perk: craft.steelwork, seconds: 7}
+plate: {makes: craft.plate, station: forge, needs: {craft.steel_bar: 4, craft.leather: 2}, at: 34, perk: craft.steelwork, seconds: 10}
+
+# --- Star iron
+star_sword: {makes: craft.star_sword, station: forge, needs: {craft.star_bar: 2, craft.leather: 1}, at: 42, perk: craft.starwork, seconds: 10}
+
+# --- From farther off
+scale_coat: {makes: craft.scale_coat, station: bench, needs: {mere.scale: 5, craft.leather: 3}, at: 30, seconds: 8}
+shell_shield: {makes: craft.shell_shield, station: forge, needs: {deep.shell: 4, craft.iron_bar: 2}, at: 28, seconds: 7}
+moor_cloak: {makes: craft.moor_cloak, station: bench, needs: {moor.fleece: 4, craft.linen: 1}, at: 22, seconds: 6}

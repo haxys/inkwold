@@ -1,0 +1,51 @@
+props:
+  name: Six Good Props
+  summary: The Delvers don't ask if you can dig. They ask if you can hold something up.
+  lead: Gudrun Holt has moved into the Counting Room, north of the long gallery in the Old Mine, with a map and a great deal of timber.
+  stages:
+    set:
+      journal: >-
+        Before anybody digs, somebody props. Gudrun wants two good ash poles set in each of three places in the Old Mine. One pair in the long gallery, one in the flooded level, and one in the glow. She will knock on them herself afterwards.
+      hint: You need six ash poles. They can be cut in the high meadow, west of the road. Set two in the long gallery, two in the flooded level and two in the glow. The last two places are below the winch.
+      advance:
+        - {when: [{flag: prop_gallery}, {flag: prop_flooded}, {flag: prop_glow}], to: say}
+    say:
+      journal: Six props, straight and tight. The hill has settled on to them, and stopped.
+      hint: Tell Gudrun Holt, in the Counting Room, north of the long gallery.
+      at: delve.hall
+      advance:
+        - {when: {flag: props_told}, to: done}
+    done:
+      journal: Gudrun knocked on all six. She wrote “good” against five of them, and against the sixth she wrote “very good”, and wouldn't say which it was.
+      ending: they held
+      do: [{pay: 40}, {standing: {faction: delve.delvers, by: 45}}, {practise: {skill: craft.smithing, amount: 30}}]
+tally:
+  name: Thirty-One
+  summary: Thirty-one people went down the Old Mine and didn't come up. The books don't say why.
+  lead: Gudrun Holt, in the Counting Room, had a grandfather who came up, and never said a word about it.
+  stages:
+    find:
+      journal: >-
+        The last time that the mine was open, thirty-one people died in it. The Company's book says “fall of rock”. Gudrun's grandfather was overman that day. He lived to be ninety, and couldn't be in a room with the door shut. She wants to
+        know what happened. She thinks that she does know.
+      hint: There is an old road under the flooded level of the mine. Follow it north to the Four Ways, and go west, where the words have been knocked off the arch.
+      at: deep.tally
+      advance:
+        - {when: {has: delve.board}, to: say}
+    say:
+      journal: >-
+        It wasn't a fall of rock. There was a fire, and the door was barred, to save the rest, with thirty-one people behind it. Gudrun's grandfather barred it. He wrote it down, and hung it where nobody would look. The Delvers are all somebody's
+        grandchildren.
+      hint: Gudrun is in the Counting Room. You can give her the board and let her read the back of it. You could also tell her that it was too far gone to read.
+      at: delve.hall
+      advance:
+        - {when: {flag: tally_read}, to: read}
+        - {when: {flag: tally_hidden}, to: hidden}
+    read:
+      journal: Gudrun read it, and then she stood on a chair and read it out. Nobody said anything. Then Anders said “Peder Lund. He was mine.” It took an hour. There is a new rule at the top of the book, and it is about doors.
+      ending: the names read out
+      do: [{pay: 60}, {standing: {faction: delve.delvers, by: 70}}, {give: craft.steel_bar}, {give: craft.steel_bar}, {give: craft.star_ore}, {give: craft.star_ore}]
+    hidden:
+      journal: You rubbed out the chalk with your sleeve before you went in. Gudrun hung the board up with the tags showing, and said that it was good to have it back. She thanked you twice. Her grandfather would have, too.
+      ending: a broken board
+      do: [{pay: 160}, {standing: {faction: delve.delvers, by: 70}}, {practise: {skill: craft.trade, amount: 20}}]

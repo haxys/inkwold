@@ -1,0 +1,147 @@
+shadow:
+  name: Under the Constance
+  description:
+    - >-
+      Four hundred feet of black iron leans out over you. There is a village's worth of props under her,
+      each a different tree, and a rope ladder, and a hole in her side with a curtain across it. It is cool
+      here and smells of pennies.
+    - when: {flag: {name: course, is: open, on: world}}
+      text: Half the props have been painted white. Those are the ones to be knocked out first, when it's time.
+  exits:
+    west: {to: lowtown.low_gate, label: the Low Gate}
+    south: flats.mussel_beds
+    up: {to: wreck.slant_deck, label: a rope ladder}
+    in: {to: wreck.hold, label: behind the curtain}
+  details:
+    props, prop: Forty years of them. Captain Maar goes round every evening with a mallet and listens to each.
+    hole, curtain, side: Cut from inside, neatly, with a door's proportions. It's sailcloth. It has a bell on it.
+  tags: [mid]
+slant_deck:
+  name: The Slant
+  description:
+    - >-
+      The deck slopes like a roof. Battens have been nailed across it to walk on, and a whole garden is
+      growing in boxes with one long leg and one short. Everybody who lives here stands with one knee bent.
+    - when: {time: {after: "15:00", before: "18:00"}}
+      text: Somebody is laughing up by the rail.
+  exits:
+    down: {to: wreck.shadow, label: the rope ladder}
+    north: wreck.chart_room
+    south: wreck.stern_gallery
+    west: {to: wreck.galley, label: downhill}
+    east: {to: wreck.saloon, label: uphill}
+    up: {to: wreck.crows_nest, label: the mast}
+  details:
+    garden, boxes: Leeks. They grow straight up, whatever the deck thinks.
+    battens: The seventh is loose, and the regulars step over it. You'll remember, now.
+galley:
+  name: Galley
+  description: >-
+    A stove on gimbals hangs dead level in a room that isn't. Pans swing over it, all pointing the same
+    way. The table has been built with legs that make sense, and is the only thing aboard you'd trust
+    with soup.
+  exits:
+    east: wreck.slant_deck
+    down: wreck.engine_room
+  details:
+    stove, gimbals: It's never spilled. The Captain says so to people who have just said they'd be careful.
+    table, legs: Eight places. Sef's has a dent for an elbow.
+  tags: [indoors]
+saloon:
+  name: First-Class Saloon
+  description:
+    - >-
+      Chandeliers hang at an angle to the walls, which are at an angle to you. The carpet is still red
+      uphill. Everything loose slid down to the port side forty years ago, and has been left as it lay: a
+      drift of gilt chairs, a piano on top, open.
+    - when: {sense: ear}
+      text: The piano strings are humming, very low, all on one note. Something out under the flats is playing it.
+  exits: {west: wreck.slant_deck}
+  details:
+    piano: You press a key. It works. Three others go down by themselves.
+    chairs, drift, gilt chairs: You could climb it. There's a cat-shaped hollow at the top.
+    carpet, chandeliers: PASSENGERS ARE REQUESTED NOT TO DANCE IN HEAVY WEATHER.
+  tags: [indoors]
+chart_room:
+  name: Chart Room
+  description:
+    - >-
+      Long drawers of charts, every one of somewhere wet. On the table is this harbour, held down with a
+      brass hand. A pencil line comes in from the open sea, straight and confident, and stops one inch
+      from the quay.
+    - when: {quest: {quest: wreck.last_log, ending: returned}}
+      text: The log lies open beside it, whole, with a ribbon at the last page.
+  exits:
+    south: wreck.slant_deck
+    north: wreck.captains_cabin
+  details:
+    line, pencil line, harbour, table: 5.52 p.m. 5.58 p.m. 6.00 p.m. and nothing.
+    drawers, charts, drawer: She's never thrown one away. "They're all still true," she says, "except the one."
+  tags: [indoors]
+captains_cabin:
+  name: Captain's Cabin
+  description: >-
+    A brass bed, wedged; a desk, wedged; a birdcage hanging out from the wall at what must be true upright.
+    From the window, over the rail, you can see right into Net Lane. A chair is wedged there too, and the
+    sill is worn where someone puts their elbow.
+  exits: {south: wreck.chart_room}
+  details:
+    birdcage: Empty and clean. Its door is open. "In case," she says.
+    window, chair, sill: Forty years of evenings. You can see an old man hanging up nets.
+  tags: [indoors]
+stern_gallery:
+  name: Stern Gallery
+  description: >-
+    A little balcony with a gilded rail, right over the rudder, where first-class passengers stood to watch
+    where they'd been. The screw is below you, four blades, each higher than a man, green. A line has been
+    painted across the lowest. LISBET'S LINE, it says. WHEN IT GETS HERE WE GO.
+  exits: {north: wreck.slant_deck}
+  details:
+    screw, blades, line: The last tide left a wet mark on it. You look at how far there is to go. A hand. A hand and a half.
+    rail: Somebody has put a lick of new gold on it. You couldn't call that a sensible use of time. You look at it for a while.
+crows_nest:
+  name: Crow's Nest
+  description:
+    - >-
+      An iron bucket at the top of a leaning mast, so that you hang out over empty air with nothing below
+      but mussels. You can see everything there is.
+    - when: flooded
+      text: It is all water. If you put your hand up to hide the town it's forty years ago.
+    - when: {not: flooded}
+      text: Past the third marker, right along the edge of the flats, there's a line. It's too straight.
+  exits: {down: wreck.slant_deck}
+  details:
+    line, edge: Water behind it, and mud in front. The water's higher.
+hold:
+  name: The Hold
+  description:
+    - >-
+      Twenty hammocks and nets hang plumb in the dark, so you can tell how far over the ship is by how far
+      they are from the walls. This is where you live if you aren't on the list. There are a good many
+      more boots by the curtain than there are people who'll say good morning.
+    - when: {quest: {quest: flats.lamp, ending: low}}
+      text: Someone nods to you. Then someone else does.
+  exits:
+    out: {to: wreck.shadow, label: past the curtain}
+    east: {to: wreck.engine_room, label: a low door}
+  details:
+    boots: Mud from the first marker. Mud from the second. One pair with mud that's nearly black, from a very long way out.
+    hammocks, nets, hammock: Perrin's work. He's never asked who they were for.
+  tags: [indoors]
+engine_room:
+  name: Engine Room
+  description:
+    - >-
+      Three storeys of engine lying on its elbow. The brass has been kept bright. In the bottom corner,
+      where everything ends up, is a black pool with a skin of oil on it, and it is a little wider than its
+      own old edge.
+    - when: {contains: wreck.log_page_two}
+      text: Something square and pale is stuck to the pump casing just above the pool.
+  exits:
+    up: wreck.galley
+    west: wreck.hold
+  details:
+    engine, brass: Somebody's turned her over by hand, a quarter turn, not long ago. The oil's clean.
+    pool, black pool: You taste it. Salt. It comes in by the stern gland, says a chalk note, 2 PINTS A DAY. The 2 has been a 1.
+  stock: [{item: wreck.log_page_two, always: true}]
+  tags: [indoors]

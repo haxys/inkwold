@@ -1,0 +1,29 @@
+field:
+  name: The Field
+  description: Trodden grass between three tents.
+  exits: {in: fair.tent, north: fair.pen, east: fair.office, up: fair.loft}
+  stock: [{item: fair.apple, count: 6, always: true}, fair.crate, fair.locker]
+tent:
+  name: The Big Tent
+  description: Canvas, and a smell of canvas.
+  exits: {out: fair.field}
+pen:
+  name: The Pen
+  description:
+    - Hurdles, and nobody in them.
+    - {when: {holds: {contest: fair.ground, faction: fair.pigs}}, text: Pigs look over the hurdles.}
+  exits: {south: fair.field}
+office:
+  name: The Post Tent
+  description: A trestle, and a cash box chained to it.
+  tags: [post]
+  exits: {west: fair.field}
+loft:
+  name: The Hay Loft
+  description: Hay, and a view of the pigs.
+  exits: {down: fair.field, east: fair.nook}
+  stock: [fair.lantern]
+nook:
+  name: The Nook
+  description: Room for one, or two who get on.
+  exits: {west: fair.loft}

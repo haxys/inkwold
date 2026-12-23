@@ -1,0 +1,35 @@
+arms:
+  name: Arms
+  path: The strong
+  order: 10
+  summary: How hard your blows land.
+  grows: with every blow you land.
+  each: {arms: 1}
+guard:
+  name: Guard
+  path: The strong
+  order: 11
+  summary: How little gets through to you.
+  grows: as you block, shove and take knocks.
+  each: {armour: 0.3}
+flame:
+  name: Flame
+  path: The bright
+  order: 20
+  summary: How much harm your Ember does.
+  grows: as you cast at things that mean you harm.
+  each: {spell_power: 1}
+warding:
+  name: Warding
+  path: The bright
+  order: 21
+  summary: How much good your Ember does.
+  grows: as you mend, ward and calm.
+  each: {mend_power: 1, warmth: 0.3}
+shadow:
+  name: Shadow
+  path: The sly
+  order: 30
+  summary: How long before anything notices you.
+  grows: as you go unseen, strike from hiding and dodge.
+  each: {stealth: 1}

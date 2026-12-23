@@ -1,0 +1,4 @@
+ways:
+  name: Ways
+  summary: Skills, perks and spells. It has no rooms.
+  order: 90

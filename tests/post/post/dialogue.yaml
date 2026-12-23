@@ -1,0 +1,9 @@
+clerk:
+  start: hello
+  nodes:
+    hello:
+      say: Yes?
+      options:
+        - text: Is there anything to do?
+          do: [{offer_work: {}}]
+        - text: No.

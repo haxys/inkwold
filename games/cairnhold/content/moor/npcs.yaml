@@ -1,0 +1,60 @@
+ysolt:
+  name: Ysolt Varr
+  short: Ysolt
+  description: A long brown face, and hair with wool in it. She holds a crook as if she had just remembered that it was also a stick.
+  pronouns: she
+  role: shepherd
+  nouns: [shepherd, woman]
+  home: moor.fold
+  dialogue: moor.ysolt
+  routine:
+    - {from: "05:00", at: moor.fold, doing: counting sheep and staying awake}
+    - {from: "12:00", at: moor.track, doing: tying red wool to a post}
+    - {from: "14:00", at: moor.fold, doing: mending the pen}
+    - {from: "22:00", at: moor.fold, doing: "asleep in the pen, with a dog on her feet", asleep: true}
+  idle:
+    - says a number under her breath, and looks for the one that is missing
+    - "whistles, and something a long way off changes its mind"
+ram:
+  name: hoar ram
+  nouns: [sheep, tup]
+  description: As high as your shoulder, and white to the eyelashes with frost. Its horns go round twice. It doesn't care for you, and it wants you to have the time to notice.
+  pronouns: it
+  many: true
+  home: moor.stones
+drift:
+  name: walking drift
+  nouns: [snow, snowdrift]
+  description: Snow, with an idea of itself. Where the wind has cut it you can see blue, and in the blue is somebody's glove.
+  pronouns: it
+  many: true
+  home: moor.high
+reaver:
+  name: moor reaver
+  nouns: [raider, thief]
+  description: Hides on top of rags on top of bones. The axe is well kept. It is the only thing that is.
+  pronouns: they
+  many: true
+  home: moor.camp
+captain:
+  name: reaver captain
+  nouns: [raider, chief]
+  description: She has given her coat to somebody, and she is pretending not to be cold. She looks at you the way you would look at a gate that you had to get through by morning.
+  pronouns: she
+  many: true
+  home: moor.far
+watchman:
+  name: old watchman
+  plural: old watchmen
+  nouns: [watchman, man, guard, soldier]
+  description: The coat of the Watch, brushed. A horn. A lantern with no candle in it. You can see the rail through his hands, but the buttons are perfectly solid. He has kept those up.
+  pronouns: he
+  many: true
+  home: moor.tower
+winter:
+  name: long winter
+  nouns: [snow, ice, giant]
+  description: It is the year of the thick band, and it has stood up. There are things in it. A gate, a cradle, most of a cow. It isn't angry. It only never finished.
+  pronouns: it
+  many: true
+  home: moor.brow

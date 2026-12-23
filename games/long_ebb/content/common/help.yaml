@@ -1,0 +1,100 @@
+# Every mechanic registered in Python must be explained here. The test suite checks.
+
+starting:
+  title: New to Sill
+  keywords: [start, begin, tutorial, newcomer, first]
+  when: [{not: {quest_done: landing.first_day}}]
+  body: >-
+    You arrived on the salt cart with a crate and twelve tallies. The first entry in your journal
+    walks you through eating, listening, and reading the walls, and it takes about ten minutes.
+    Type “hint” whenever it isn't clear what to do.
+
+tide:
+  title: The tide
+  keywords: [sea, water, flood, flats, drown, danger, wrack, low]
+  mechanics: [tide]
+  when: {any: [{at: lowtown.low_gate}, {at: flats.shell_road}, {at: flats.first_marker}, {at: landing.causeway}]}
+  body: >-
+    Twice a day the sea comes back over the flats. The Tide panel says whether the water is rising
+    and how long the low ground has, and “time” does too. You are warned as it gets near. If it
+    catches you it carries you to dry ground, and it may keep something you were carrying: look for
+    it on the wrack line, west of the first marker, before somebody else does.
+
+
+    Notice when it really comes. It isn't when the board says.
+
+senses:
+  title: Your practised sense
+  keywords: [ear, eye, hand, hearing, sight, touch]
+  mechanics: [senses]
+  when: {quest: {quest: landing.first_day, stage: sense}}
+  body: >-
+    Oda asks which of your senses is the sharp one. Sharp ears overhear what people murmur to each
+    other. Sharp eyes can read old salt as well as fresh. Practised hands know what a thing would
+    fetch, and where, just by holding it. Places are described differently to each, so two people
+    in one room can know different things. Tell each other.
+
+salt:
+  title: What the salt remembers
+  keywords: [recall, memory, walls, echo, cast, glass, evidence, blank]
+  mechanics: [memory_salt]
+  when: {any: [{at: lowtown.pump_court}, {has: common.glass_blank}, {has: common.cast}]}
+  body: >-
+    The salt in Sill's walls keeps what happened near it. “Recall” lists the moments a place holds,
+    and “recall” with a name or number shows you one. It keeps what you do, too. Some moments only
+    show to a practised eye, or at a certain hour.
+
+
+    With a glass blank from Ivo Sand's glasshouse you can “cast” a moment and carry it away. “Show
+    cast to” someone, and they will believe their own eyes over anything they have been told. A
+    whole hall can be shown one at once.
+
+rumors:
+  title: Rumors
+  keywords: [gossip, talk, believe, lies, truth, tell, show, reputation, deeds]
+  mechanics: [rumors]
+  when: {heard: {}}
+  body: >-
+    People see things, and tell each other, and get them slightly wrong. “Ask” someone “about
+    rumors” to hear what they believe. “Rumors” lists what you have heard and from whom. “Tell”
+    someone a rumor to pass it on. What people believe changes how they treat whoever it is about,
+    including you.
+
+
+    Hearsay fades if nobody repeats it. Something seen, or shown in a cast, doesn't.
+
+compact:
+  title: The compact
+  keywords: [law, vote, moot, propose, clause, rules, town, politics]
+  mechanics: [compact]
+  when: {at: hill.moot_hall}
+  body: >-
+    Sill has no police. It has a compact: a short list of clauses that its people have voted for.
+    “Compact” shows them. In the Moot Hall you can “propose” a clause, somebody has to “second” it,
+    and two hours later hands are counted, yours included. “Ask” anyone “about” a clause to hear
+    how they lean. They vote by what they need, by what they believe, and by what they think of you.
+
+
+    A clause changes what everyone can do. If someone breaks one they aren't stopped, but they
+    are talked about.
+
+food:
+  title: Food
+  keywords: [eat, eating, food, hungry, hunger, bread, broth, meal]
+  mechanics: [trade]
+  body: >-
+    “Eat” works on bread, mussels, broth and anything else that looks like food. You won't starve if you
+    forget. The people of Sill do get hungry, and what they can't buy they go without, so what
+    you eat is one less for somebody.
+
+trade:
+  title: Trade and work
+  keywords: [buy, sell, money, tallies, price, shop, job, earn, economy]
+  mechanics: [trade]
+  when: {any: [{at: lowtown.bakery}, {at: landing.weighhouse}, {at: lowtown.chandlery}]}
+  body: >-
+    Money is tallies. “Wares” shows what a shop has and “buy” and “sell” do as they say. If the keeper
+    is out, the shop is shut. Everything on a shelf was made or carried there by somebody, so prices
+    rise when things run short. “Work” takes a turn at whatever a shop makes, for a wage, and “gather”
+    collects what grows or washes up on the flats. Dov Kessler, at the chandlery, sells a satchel and a
+    carrying frame, and with either you can carry a good deal more.

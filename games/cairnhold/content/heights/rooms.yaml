@@ -1,0 +1,172 @@
+bridge:
+  name: The High Bridge
+  description:
+    - One arch over a long drop, and no rail. The wind comes up through it.
+    - when: {present: heights.brute}
+      text: What you took for the far gatepost is sitting in the middle of it, with its back to you.
+    - when: {not: {present: heights.brute}}
+      text: There is rubble down the middle of it, in the shape of something that used to sit there.
+  details:
+    drop: You hear a stone go, and you wait, and after a while you stop waiting.
+    rubble: One of the pieces is a hand.
+  exits:
+    south: pass.cairn
+    north:
+      to: heights.snowfield
+      when: {any: [{not: {present: heights.brute}}, {unseen: {}}]}
+      blocked: It puts out one arm, without turning round, and the bridge is shut. You would have to break it, or not be noticed.
+  residents:
+    - {npc: heights.brute, every: 60}
+snowfield:
+  name: The Snowfield
+  description: >-
+    White above and white below. Your own tracks are the only thing in it, except that there are others beside them, and they are
+    bare, and they weren't there a moment ago.
+  details:
+    tracks: Long-toed dogs. They run in a ring, with you in the middle of it.
+  exits:
+    south: heights.bridge
+    west: heights.ledge
+    east: heights.starfall
+    north: heights.forecourt
+  residents:
+    - {npc: heights.hound, count: 2, every: 30}
+ledge:
+  name: The Goat Ledge
+  description: >-
+    A shelf as wide as one careful person. A crack in the rock breathes warm air at your ankles.
+  details:
+    crack: It goes down. A long way.
+  exits:
+    east: heights.snowfield
+    down: mine.crack
+    north: heights.shrine
+starfall:
+  name: The Star Hole
+  description: >-
+    A round pit with glass edges, where something came down once at a slant. No snow lies in it. The black lumps at the bottom are
+    all warm on the same side. To the east the hills stop.
+  details:
+    glass, edges: Sand, once. For about a second.
+    lumps: Star iron. Pick one up, and it turns over in your hand, so that the warm side is to the north.
+  exits:
+    west: heights.snowfield
+    east: moor.edge
+shrine:
+  name: The Travellers' Shrine
+  description: >-
+    Three walls, half a roof and a stone bench. On the bench are the things people leave when they have got this far: a button, a
+    coin, a baby's shoe. There is a hollow with a little ice in it that was a candle.
+  details:
+    things, bench: Nobody has ever taken any of it.
+    hollow, candle: You could light it, if you had any to spare.
+  exits:
+    south: heights.ledge
+  actions:
+    light:
+      label: Light the candle
+      aliases: [light candle, light the candle]
+      when: {left: {of: ember, at_least: 20}}
+      do:
+        - spend: {of: ember, by: 20}
+        - if:
+            when: {flag: lit_candle}
+            then: [{tell: It catches at once. It remembers you.}]
+            else: [{tell: "It catches, and the three walls are a room. For a minute you could be anybody who ever stopped here."}, {set: lit_candle}, {practise: {skill: ways.warding, amount: 20}}]
+forecourt:
+  name: The Cold House
+  description: >-
+    It has corners after all. It is a big square house with a deep porch, and every window has a lamp in it, and every lamp is
+    out. The door is open. It has been open for a long time. There is a drift in the hall.
+  details:
+    lamps: Forty windows, forty lamps. Somebody still cleans the glass.
+    porch: "Two long benches, and hooks for a hundred coats."
+  exits:
+    south: heights.snowfield
+    north: heights.hall
+hall:
+  name: The Hall of Coats
+  description: >-
+    Coats hang down both sides, stiff with frost. They belonged to guests. Some of the guests are still in them.
+  details:
+    coats: "Each has a name sewn in the collar. You know some of the names. They are the names of streets."
+    guests: They came up to ask her to wait a little longer. She let them stay until they were warm.
+  exits:
+    south: heights.forecourt
+    up:
+      to: heights.stair
+      when: {any: [{not: {present: heights.guest}}, {unseen: {}}, {quest: {quest: hold.song, stage: sing}}, {quest_done: hold.song}]}
+      blocked: Two of them step across the foot of the stair with their hands out. They are listening for something, and you haven't got it. You could end it, or slip by, or learn the song they are waiting to hear the rest of.
+  residents:
+    - {npc: heights.guest, count: 2, every: 40}
+  actions:
+    sing:
+      label: Sing them the song
+      aliases: [sing, sing song, sing the song, sing to guests, sing to the guests, sing to them, sing to guest, hum, recite]
+      show: {quest: hold.song}
+      when: {any: [{quest: {quest: hold.song, stage: sing}}, {quest_done: hold.song}]}
+      do:
+        - tell: >-
+            You sing it, all three verses, not very well. Along both walls the coats go still. When you come to the part where nobody comes
+            back, somebody says “no,” quite gently, as if you had asked. They hang up their hands. The way to the stair is clear.
+        - soothe: {seconds: 300}
+      otherwise:
+        - tell: You sing what you have of it. They lean in, and when it stops they are still leaning. They want to hear the rest.
+  stock:
+    - {item: craft.heart, every: 720}
+stair:
+  name: The Turning Stair
+  description: >-
+    Up, and round, and up. There is a dead lamp at every turn. At the top there is a line of orange under a door, about as bright as
+    a coal that you had thought was out.
+  details:
+    lamps: The wicks are trimmed. She must do it every day.
+    line: It moves. Somebody has walked in front of it.
+  exits:
+    down: heights.hall
+    up: heights.lantern
+lantern:
+  name: The Lantern Room
+  description:
+    - Glass on every side, and the whole valley under it.
+    - when: {not: {quest_done: hold.lamp}}
+      text: In the middle stands a lamp as tall as you are, with a flame in it the size of a thumbnail.
+    - when: {quest: {quest: hold.lamp, ending: the lamp broken}}
+      text: In the middle is a ring of bright glass on the floor. Nobody has swept it up. There is nobody to.
+    - when: {quest: {quest: hold.lamp, ending: two lamps lit}}
+      text: In the middle stands a lamp as tall as you are, burning, and it is too bright to look at for long.
+    - when: {quest: {quest: hold.lamp, ending: the light brought home}}
+      text: In the middle stands a lamp as tall as you are, clean and dark. A shawl is folded on top of it.
+  details:
+    lamp, flame: It leans towards you.
+    valley: "You can see the tower, and the light in it. From here they look like a pair, or like half of one."
+    glass: Not one smear.
+  exits:
+    down: heights.stair
+  actions:
+    break:
+      label: Break the lamp
+      aliases: [break lamp, break the lamp, smash lamp, smash the lamp]
+      when: [{quest: {quest: hold.lamp, stage: meet}}, {bested: heights.warden}, {flag: chose_break}]
+      do:
+        - tell: >-
+            It takes one blow. The light doesn't go out. It goes past you, through the glass, and down the valley like something let off a
+            string. Hallin watches it go the whole way. Then she says “oh, look at that,” quite happily, and there is only a shawl.
+        - set: lamp_broken
+    feed:
+      label: Feed the lamp
+      aliases: [feed lamp, feed the lamp, light lamp, light the lamp]
+      when:
+        - {quest: {quest: hold.lamp, stage: meet}}
+        - any: [{skill: {skill: ways.flame, at_least: 32}}, {skill: {skill: ways.warding, at_least: 32}}]
+      do:
+        - if:
+            when: {left: {of: ember, at_least: 130}}
+            then:
+              - spend: {of: ember, by: 130}
+              - tell: >-
+                  You put both hands on the glass and give it everything. It takes it, and takes it, and just as you think it
+                  will take the rest of you as well, it is full. Below, one after another, forty windows light. Hallin has
+                  covered her face.
+              - set: lamp_fed
+            else: [{tell: "It would take 130 Ember, and all of it at once. You haven't that much in you just now."}]

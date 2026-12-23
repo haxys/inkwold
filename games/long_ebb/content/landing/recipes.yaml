@@ -1,0 +1,8 @@
+exchange:
+  title: loading salt for flour
+  shop: landing.weighhouse
+  worker: landing.oda
+  uses: {common.salt: 6}
+  makes: {common.flour: 2, common.tea: 1}
+  every: 60
+  lack: the cart can't get down the road

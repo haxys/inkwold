@@ -1,0 +1,123 @@
+shift:
+  name: The Overnight
+  summary: Ten to midnight until six. Don't let it go quiet.
+  tutorial: true
+  begin: {any: [{at: station.lot}, {at: station.lobby}, {on_shift: {}}]}
+  stages:
+    arrive:
+      journal: "You have the overnight. Go in out of the rain, and sign the log on the lobby desk."
+      hint: "Type “in”, then “sign in”."
+      advance: [{when: {on_shift: {}}, to: records}]
+    records:
+      journal: "You're on. The air is empty and it is yours. Get some records from the library and put one on."
+      hint:
+        - when: {not: {has_tagged: sleeve}}
+          text: "From the lobby go “north”, then “east”. “Take blue hour” and “take eighteen wheels”. Then go “west” twice to the studio, and “air blue hour”. Cue another behind it."
+        - when: {has_tagged: sleeve}
+          text: "You have something to play. In the studio, across the hall from the library, “air” it by name. Then “cue” another behind it."
+      advance:
+        - {when: {any: [{on_air: {mood: slow}}, {on_air: {mood: loud}}, {on_air: {mood: gentle}}, {on_air: {mood: river}}, {on_air: {mood: bright}}, {on_air: {mood: strange}}]}, to: phone}
+        - {when: {night_ended: signed off}, to: signed_off}
+        - {when: {night_ended: handed over}, to: handed_over}
+        - {when: {night_ended: held}, to: held}
+        - {when: {night_ended: cut}, to: cut}
+        - {when: {night_ended: dead air}, to: dead_air}
+    phone:
+      journal: "There. That's radio. When the square button lights, somebody wants something."
+      hint: "In the studio, type “phone” when it lights, then “talk”. Play something that suits what they ask for. “Board” shows what's playing."
+      advance:
+        - {when: {any: [{flag: met_dolores}, {on_shift: {after: 60}}]}, to: night}
+        - {when: {night_ended: signed off}, to: signed_off}
+        - {when: {night_ended: handed over}, to: handed_over}
+        - {when: {night_ended: held}, to: held}
+        - {when: {night_ended: cut}, to: cut}
+        - {when: {night_ended: dead air}, to: dead_air}
+    night:
+      journal: "Records, the telephone, the wire upstairs, and coffee in the kitchen. Silence lets something in. It seems to know what it wants to say."
+      hint:
+        - "Always have a record cued."
+        - when: {not: {flag: knows_lou}}
+          text: "Lou Bascom, in the hut behind the kitchen, was here when it happened. Ask him who's on the signal."
+        - when: [{not: {has: station.vault_key}}, {not: {flag: heard_tape}}]
+          text: "The vault has old tapes in it. Ozzie has the key and no coffee."
+        - when: [{has: station.vault_key}, {not: {has: station.reel}}, {not: {flag: heard_tape}}]
+          text: "You have the vault key. It's down from the hall."
+        - when: [{has: station.reel}, {not: {flag: heard_tape}}]
+          text: "You have a tape that nobody's played since 1961. “Air” it, in the studio."
+        - when: [{not: {flag: knows_out}}, {not: {on_shift: {after: 200}}}]
+          text: "Somebody rings at about ten past three on nights like this. Be in the studio for it."
+        - when: [{flag: knows_lou}, {flag: heard_tape}, {flag: knows_out}]
+          text: "You know what there is to know. The yellow strip comes in at a quarter to three: “wire”, up in the newsroom. Then be in the studio from half past five."
+      advance:
+        - {when: {on_shift: {after: 340}}, to: dawn}
+        - {when: {night_ended: signed off}, to: signed_off}
+        - {when: {night_ended: handed over}, to: handed_over}
+        - {when: {night_ended: held}, to: held}
+        - {when: {night_ended: cut}, to: cut}
+        - {when: {night_ended: dead air}, to: dead_air}
+    dawn:
+      journal: "Half past five. She's in the studio, looking at the clock. Whatever you're going to do about it, do it before six."
+      at: station.studio
+      hint: "“Talk to the voice” in the studio. What you can offer her depends on what you've found out: the tape, the yellow strip on the wire, and what Ruth said. Or there's the breaker. Or there's just getting to six."
+      advance:
+        - {when: {night_ended: signed off}, to: signed_off}
+        - {when: {night_ended: handed over}, to: handed_over}
+        - {when: {night_ended: held}, to: held}
+        - {when: {night_ended: cut}, to: cut}
+        - {when: {night_ended: dead air}, to: dead_air}
+    signed_off:
+      journal: "At six she gave the time, and her name, and signed off. The needle lay down flat, and it was only quiet. Outside it had stopped raining. In the lobby, on every page back to 1961, someone had filled in the OUT box."
+      ending: signed off
+      hint: "“Sign in” at the lobby desk for another night. It won't go the same way unless you make it."
+    handed_over:
+      journal: "She's on every night now. She's very good. People say they've never slept so well. You drove home without the radio on. When you tried to say good morning to the man at the gas station, it took you a moment to find what to say it with."
+      ending: handed over
+      hint: "“Sign in” at the lobby desk for another night. It won't go the same way unless you make it."
+    held:
+      journal: "Six o'clock. The day man came in shaking his umbrella, and asked if it had been quiet. You signed OUT. When you looked back from the car there was a coat over the chair. She'll be here tomorrow. So, you suppose, will you."
+      ending: held
+      hint: "“Sign in” at the lobby desk for another night. It won't go the same way unless you make it."
+    cut:
+      journal: "It's very quiet. Lou looks at your hand on the red handle and then at his own. “That's twice,” he says. There's no Station Eleven-Ninety now. On wet nights people in Harrow wake at nine minutes to five and lie there, sure that someone was about to tell them something."
+      ending: cut
+      hint: "“Sign in” at the lobby desk for another night. It won't go the same way unless you make it."
+    dead_air:
+      journal: "You don't remember stopping. The needle's hard over, and she's reading, and reading, and the chair has you in it. Down in Harrow they are putting on their shoes. At six the day man found the mic open and the log signed IN, twice, in two different hands."
+      ending: dead air
+      hint: "“Sign in” at the lobby desk for another night. It won't go the same way unless you make it."
+who:
+  name: Nights, 1954 to
+  summary: Somebody had this job before you, and hasn't stopped.
+  begin: [{on_shift: {}}, {any: [{signal: 26}, {flag: knows_lou}, {flag: heard_tape}, {flag: knows_out}]}]
+  stages:
+    asking:
+      journal: "There's a woman on the signal. She was cut off in the middle of a sentence once, and she's been in the middle of it ever since."
+      hint:
+        - when: {not: {on_shift: {}}}
+          text: "The night's over. “Sign in” at the lobby desk for another night."
+        - "Three people know a third of it each."
+        - when: {not: {flag: knows_lou}}
+          text: "Lou Bascom, in the hut behind the kitchen, knows how it stopped."
+        - when: [{not: {flag: heard_tape}}, {not: {has: station.reel}}]
+          text: "The tin in the vault has her last night on it. Ozzie has the key, and wants a coffee from the kitchen."
+        - when: [{not: {flag: heard_tape}}, {has: station.reel}]
+          text: "You have her last tape. “Air” it, in the studio."
+        - when: {not: {flag: knows_out}}
+          text: "And Ruth, who rings at about ten past three, knows how it ended. Let her talk."
+      advance:
+        - {when: [{flag: knows_lou}, {flag: heard_tape}, {flag: knows_out}], to: known}
+    known:
+      journal: "Lou threw the breaker. The tape runs out at “until I'm”. And two hundred and six people walked up a hill. She has never been told. Someone would have to read the warning through with her, off the strip, right to the end."
+      hint:
+        - when: {not: {flag: read_harrow_dam}}
+          text: "The yellow strip comes in on the wire at a quarter to three. “Wire”, in the newsroom, lets you read it."
+        - when: {flag: read_harrow_dam}
+          text: "You've read the yellow strip."
+        - "Don't broadcast it. It's for her. Be in the studio from half past five, and talk to the voice."
+      advance: [{when: {night_ended: signed off}, to: told}, {when: {any: [{night_ended: held}, {night_ended: cut}, {night_ended: handed over}, {night_ended: dead air}]}, to: untold}]
+    told:
+      journal: "Now she knows."
+      ending: told
+    untold:
+      journal: "You know, now. She doesn't. There are other nights."
+      ending: untold

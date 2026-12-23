@@ -1,0 +1,114 @@
+dolores:
+  start: hello
+  nodes:
+    hello:
+      say: Oh, there's a person! I'm on nights at the County. Would you put on something slow, sweetheart? I've got eleven of them that can't get off to sleep.
+      options:
+        - {text: "Something slow. I'll find it.", do: [{set: met_dolores}], go: thanks}
+        - {text: "Who had this job before me?", do: [{set: met_dolores}], go: before}
+    thanks: {say: "You're a love. The last fellow only ever talked. He had a nice voice. It got so tired."}
+    before:
+      say: Mr. Voss. Talked all night, every night. We thought it was his style. Then one night he stopped, in the middle of the weather, and there was a lady on. She was very good. They never said her name.
+  topics: [{words: [lady, voice, woman], say: "She wanted us all to go up the hill. The old ones on my ward got up and stood by their beds with their shoes on."}]
+  unknown: I wouldn't know, dear, I only do nights.
+walt:
+  start: hello
+  nodes:
+    hello:
+      say: Walt. I haul gravel. I'm at the box by the mill, and I'm asleep, buddy, I'm talking to you asleep. Play me something loud.
+      options:
+        - {text: "There's rock down at Miller Cut. Take the old mill road.", when: {flag: read_route_nine}, do: [{set: {name: tonight_walt_warned, on: world}}], go: warned}
+        - {text: "Something loud, coming up.", go: loud}
+    warned: {say: "Miller Cut? I'd have been through there in ten minutes. ...Well, I'm awake now. Play it anyhow."}
+    loud: {say: "Good man, or whatever you are. I'll give you the horn when I'm over the hill."}
+  topics:
+    - {words: [voice, lady, woman, midge], say: "Under the music? I figured that was me falling asleep. I've been answering her."}
+    - {words: [dam, flood, mill], say: "The old mill? Went in '61. My dad was below it. He said a voice got him up. He'd never say whose."}
+  unknown: Couldn't tell you. I just drive past it.
+teddy:
+  start: hello
+  nodes:
+    hello:
+      say: Is this the radio? I'm not allowed to be up. The lady said to get up, so I got up. But everyone else is asleep.
+      options:
+        - {text: "What lady, Teddy?", go: lady}
+        - {text: "It's all right. You can go back to bed.", go: bed}
+        - {text: "Is Captain your dog?", when: {flag: {name: tonight_dog, on: world}}, go: dog}
+    lady:
+      say: She's under the songs. She says go up the hill. I've got my boots on. Is it today?
+      options: [{text: "No. It was a long time ago, and it's finished.", go: bed}, {text: "She's only making sure you're all right.", go: bed}]
+    bed: {say: "Okay. Can you put on one for small people? I'm not small. It's for my bear."}
+    dog: {say: "He came home! A man in a truck heard you and he had him in his truck! He's in my bed. Don't say that part on the radio."}
+  topics:
+    - {words: [voice, lady, woman], say: "She's nice. She sounds like when somebody's telling you to put your shoes on."}
+  unknown: I don't know. I'm six.
+ruth:
+  start:
+    - {when: {flag: knows_out}, go: again}
+    - {go: hello}
+  nodes:
+    hello:
+      say: You won't know me. I ring every year, on the wet nights. Usually nobody picks up. I wondered if you'd play "River, Carry Me." I'm on it.
+      options:
+        - {text: "You're Ruth. You sang with Midge.", go: midge}
+        - {text: "I'll play it. What happened to her?", go: midge}
+        - {text: "I'll find it for you.", go: find}
+    again:
+      say: I've said my piece, dear. I'm only listening now. It's nice to have somebody on the other end.
+      options:
+        - {text: "What would you want her told?", when: {not: {flag: ruths_coat}}, go: chance}
+        - {text: "Tell me about the hill again.", go: heard}
+        - {text: "I'll put your record on."}
+    find: {say: "Thank you, dear. Second from the left's my sister."}
+    midge:
+      say: >-
+        My sister. She read it off the wire, and she'd got as far as don't take the bridge, and then the
+        radio went dead, and I sat there and shook it. They found the studio with the door shut and the
+        chair pulled in. She'd have kept on. She wouldn't have known it was only her.
+      options: [{text: "Did anybody hear it?", go: heard}]
+    heard:
+      say: >-
+        Hear it? Two hundred and six people. Everyone below the mill. We were on that hill in our nightclothes
+        when the water came, all of us, and not one on the bridge. Nobody ever told her. How would you?
+      do: [{set: knows_out}]
+      options: [{text: "I might get the chance.", go: chance}, {text: "I'm so sorry, Ruth."}]
+    chance:
+      say: Then tell her it was enough. And tell her I kept the coat.
+      do: [{set: ruths_coat}]
+  topics:
+    - {words: [voice, midge, sister, woman], say: "She was always the one who talked. I did the harmonies. You can't do harmonies on your own, you know, you only sound as if you're waiting."}
+    - {words: [lou, engineer], say: "Lou Bascom was sweet on her. He's never been in to see me. I've never been out to see him. We're neither of us getting younger."}
+  unknown: It's a long time ago, dear.
+calloway:
+  start: hello
+  nodes:
+    hello:
+      say: Calloway. I ran that station for twenty years. There's a woman on your air. I want her off it.
+      options:
+        - {text: "Why was Midge Tansey cut off, Mr. Calloway?", go: why}
+        - {text: "Who told Lou to throw the breaker?", when: {flag: knows_lou}, go: why}
+        - {text: "I'll look into it."}
+    why:
+      say: The mill rang. They said the dam was sound. They said, do you want to be the man who emptied Harrow over a crack? I had a licence to think of. It was eleven minutes. I'd have put her back on in eleven minutes.
+      do: [{set: knows_calloway}]
+      options:
+        - {text: "Would you say that on the air?", go: air}
+        - {text: "Good night, Mr. Calloway."}
+    air:
+      say: No. ...Is it on now? Am I on? ...I told him to do it. It was me that told him. There. I've had that in my mouth for eighteen years.
+      do: [{set: {name: tonight_calloway, on: world}}, {push: -6}]
+  topics:
+    - {words: [voice, woman, midge, tansey], say: "I hired her. I'd know her anywhere. That's what I'm complaining of."}
+  unknown: That was all in the report.
+nobody:
+  start: hello
+  nodes:
+    hello:
+      say: ...hello? I can hear you. Can you hear me? I've been talking and talking. Could you just tell me if it's going out?
+      options:
+        - {text: "It went out, Midge.", go: went}
+        - {text: "Come to the studio. I'll be here at six.", go: come}
+    went:
+      say: You're kind. They're always kind. I'd need somebody to read me it back.
+    come: {say: "All right. All right. I know the way."}
+  unknown: ...is it going out?

@@ -1,0 +1,23 @@
+square:
+  name: Square
+  description: A square.
+  exits: {north: quay.hall, south: quay.flat, east: quay.mill}
+hall:
+  name: Hall
+  description: A hall.
+  exits: {south: quay.square}
+  tags: [moot]
+mill:
+  name: Mill
+  description: A mill.
+  exits: {west: quay.square}
+flat:
+  name: Flat
+  description: Wet sand.
+  exits: {north: quay.shore, south: quay.square}
+  tags: [low]
+shore:
+  name: Wrack Line
+  description: Weed.
+  exits: {south: quay.flat, west: quay.square}
+  tags: [wrackline]

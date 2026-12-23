@@ -1,0 +1,117 @@
+mouth:
+  name: The Mine Mouth
+  description:
+    - when: {not: {quest: {quest: mine.dace, ending: the mine opened}}}
+      text: Timbers, rails and a board nailed across at chest height, which anyone can duck.
+    - when: {quest: {quest: mine.dace, ending: the mine opened}}
+      text: Timbers, rails and new rope. The board has been taken down and laid across two barrels for a table, and there are nine tin cups on it.
+    - Warm air comes out, and goes back in again, slowly.
+  details:
+    board: "KEEP OUT. Under it: BRAND I MEAN IT. EDDA."
+    cups:
+      - {when: {quest: {quest: mine.dace, ending: the mine opened}}, text: Each has a name scratched in it. Edda has a list.}
+    rails: Rust on the sides and none on the top. Something has been along them.
+  exits:
+    east: pass.scree
+    west: mine.gallery
+gallery:
+  name: The Long Gallery
+  description:
+    - when: {quest: {quest: mine.dace, ending: the mine opened}}
+      text: There is a white line painted along the floor, and the sound of picks from behind it.
+    - >-
+      Your steps go ahead of you and come back changed. Pick marks run along the walls at the height of people who have been dead
+      for a hundred years. A shaft drops away to one side with a winch over it. Farther in, there is a glint. To the north there is lamplight, and somebody saying “no, longer”.
+  details:
+    marks: Every one of them was somebody's breath.
+    winch: It works. The rope is another matter.
+  exits:
+    east: mine.mouth
+    west: mine.seam
+    down: mine.winch
+    north: delve.hall
+  actions:
+    prop:
+      label: Set two props
+      aliases: [set props, set prop, set two props, prop roof, prop the roof, put up props, set poles]
+      show: [{quest: {quest: delve.props, stage: set}}, {not: {flag: prop_gallery}}]
+      when: {has: {item: craft.ash_pole, count: 2}}
+      do: [{take: {item: craft.ash_pole, count: 2}}, {set: prop_gallery}, {tell: "You knock them in, tight under the beam. The gallery makes a small sound, like somebody sitting down."}]
+      otherwise: [{tell: "It takes two ash poles. There are ash trees in the high meadow, and at the wood's edge."}]
+seam:
+  name: The Bright Seam
+  description: >-
+    A thread of silver as wide as your wrist runs up the wall and into the roof. There is a blanket here, a tin cup, and a
+    great many candle ends.
+  details:
+    silver, thread: It would make somebody rich. It wouldn't take long to find out who.
+    blanket, cup: Somebody lives here. Neatly.
+  exits:
+    east: mine.gallery
+winch:
+  name: The Winch Bottom
+  description: >-
+    A round floor, a round of grey light a long way up, and three ways cut in the rock. One of them drips, and one of them
+    glows. Nobody would choose the third.
+  details:
+    light: It is a very small coin.
+    third: It is only a crack. Air comes through it, thin and cold and clean.
+  exits:
+    up: mine.gallery
+    south: mine.flooded
+    west: mine.glow
+    north: mine.crack
+flooded:
+  name: The Flooded Level
+  description: >-
+    Black water to the knee, and rails going down into it. Things have been left here on a ledge, above the
+    waterline, by someone who meant to come back.
+  details:
+    water: It doesn't reflect you quickly enough.
+    rails: They go down, and so do some steps beside them, a little to the left. It looks like a long way, and what lives at the bottom has had a long time to grow.
+    ledge: A lunch, once. A lamp. A neat pile of folded clothes.
+  exits:
+    north: mine.winch
+    down: deep.steps
+  actions:
+    prop:
+      label: Set two props
+      aliases: [set props, set prop, set two props, prop roof, prop the roof, put up props, set poles]
+      show: [{quest: {quest: delve.props, stage: set}}, {not: {flag: prop_flooded}}]
+      when: {has: {item: craft.ash_pole, count: 2}}
+      do: [{take: {item: craft.ash_pole, count: 2}}, {set: prop_flooded}, {tell: "You stand in black water to the knee, and knock them in by feel. Something brushes past your leg, going the other way."}]
+      otherwise: [{tell: "It takes two ash poles. There are ash trees in the high meadow, and at the wood's edge."}]
+  residents:
+    - {npc: fen.adder, count: 2, every: 30}
+  stock:
+    - {item: craft.chip, every: 120}
+glow:
+  name: The Glow
+  description: >-
+    A cave like the inside of a coal. The walls are veined with orange, and big slow moths move over them, drinking. It is warm for the first
+    time since you left the Hearth.
+  details:
+    veins, walls: Ember, in the rock. It was here before anybody.
+    moths: Their wings are the colour of paper just before it catches.
+  exits:
+    east: mine.winch
+  actions:
+    prop:
+      label: Set two props
+      aliases: [set props, set prop, set two props, prop roof, prop the roof, put up props, set poles]
+      show: [{quest: {quest: delve.props, stage: set}}, {not: {flag: prop_glow}}]
+      when: {has: {item: craft.ash_pole, count: 2}}
+      do: [{take: {item: craft.ash_pole, count: 2}}, {set: prop_glow}, {tell: "You knock them in. The orange in the walls dims for a moment, and comes back, as if it had been told that it could."}]
+      otherwise: [{tell: "It takes two ash poles. There are ash trees in the high meadow, and at the wood's edge."}]
+  residents:
+    - {npc: mine.moth, count: 2, every: 25}
+crack:
+  name: The Crack
+  description: >-
+    You go sideways, with one arm ahead and one behind, and try not to think about breakfast. Then there is snow on
+    your face.
+  details:
+    snow: Blown in from above. There is a way up.
+  exits:
+    south: mine.winch
+    up: heights.ledge

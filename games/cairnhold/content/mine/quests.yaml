@@ -1,0 +1,28 @@
+dace:
+  name: The Man Who Won't Go In
+  summary: Brand's partner went into the old mine in the autumn, and Brand hasn't been able to follow.
+  lead: Brand Oakes drinks alone in the Long Hearth, and sits so that he can't see the door.
+  stages:
+    find:
+      journal: Dace Orrin went into the Old Mine in the autumn. Brand has got as far as the board across the entrance eleven times. He wants to know, whatever it is.
+      hint: North to the scree and west into the mine. Somebody has been burning candles in the long gallery.
+      at: mine.seam
+      advance:
+        - {when: {flag: found_dace}, to: say}
+    say:
+      shared: true
+      do: [{set: found_dace}]
+      journal: Dace is alive, well, and sitting on enough silver to open the mine again. They would like it not to be. The last time, it was thirty-one people.
+      hint: Go and talk to Brand. Decide first what you will tell him.
+      at: hold.hearth
+      advance:
+        - {when: {flag: brand_silver}, to: opened}
+        - {when: {flag: brand_quiet}, to: quiet}
+    opened:
+      journal: You told Brand about the silver. There are nine people at the mine mouth already, with picks. Dace is showing them where not to stand.
+      ending: the mine opened
+      do: [{pay: 100}]
+    quiet:
+      journal: You told Brand that Dace was alive, and that there was nothing down there but Dace. He laughed until he had to put his cup down. He takes up a basket every seventh day.
+      ending: a quiet seam
+      do: [{pay: 30}, {give: craft.silver_ore}, {give: craft.silver_ore}, {give: craft.silver_ore}, {warm: {npc: mine.dace, by: 30}}]

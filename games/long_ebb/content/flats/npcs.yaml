@@ -1,0 +1,42 @@
+edda:
+  name: Edda Thorn
+  nouns: [lampkeeper, keeper]
+  role: keeps the lamp on the flats
+  description: Tiny, weathered and entirely at home. She talks the way people do who mostly talk to weather, and leaves gaps for its side.
+  pronouns: she
+  home: flats.stilt_house
+  traits: [voice, seawise, poor, discreet]
+  bonds: {lowtown.sunniva: 50, hill.fenn: 45, wreck.kit: 20, works.ivo: 15, hill.crane: -15}
+  dialogue: flats.edda
+  parting:
+    - "Something's come in on the wrack. I can feel it in the floor. You stay, if you like."
+    - "That's me, then. Mind the third rung."
+  idle: [counts under her breath and nods at a window, {does: "takes a jar down, holds it to the light, and puts it back", at: flats.stilt_house}]
+  routine:
+    - {from: "05:30", at: flats.stilt_house, doing: watching all the windows at once}
+ruan:
+  name: Ruan Vey
+  nouns: [picker, mussel-picker]
+  role: picks mussels
+  description: Bent at the waist, even standing. He has a sack on his back that's bigger than he is, and it drips.
+  pronouns: he
+  home: wreck.hold
+  traits: [voice, poor, seawise, exact]
+  bonds: {lowtown.hob: 10, lowtown.sunniva: 30, wreck.maar: 25, works.wren: 10}
+  dialogue: flats.ruan
+  parting:
+    - "Water won't wait. Another time."
+    - "Back to it. Step where I stepped."
+  idle: [{does: stops and looks at his own footprints, at: flats.mussel_beds}, opens a mussel with a thumbnail and lets it go again]
+  needs:
+    hunger: {per_hour: 8, go: lowtown.kettle, when: {stocks: {shop: lowtown.kettle, item: common.broth}}, doing: eating his own mussels at Hob's price, do: [{consume: {shop: lowtown.kettle, item: common.broth}}]}
+  routine:
+    - {from: "04:30", at: flats.mussel_beds, doing: picking}
+    - {from: "07:00", at: flats.sand_ribs, doing: filling a sack with white sand}
+    - {from: "08:30", at: lowtown.kettle, doing: selling mussels}
+    - {from: "09:30", at: works.glasshouse, doing: emptying his sack}
+    - {from: "11:00", at: wreck.hold, asleep: true, doing: asleep in a net}
+    - {from: "16:30", at: flats.mussel_beds, doing: picking}
+    - {from: "19:00", at: lowtown.kettle, doing: selling mussels}
+    - {from: "20:00", at: works.glasshouse, doing: emptying his sack}
+    - {from: "21:00", at: wreck.hold, asleep: true, doing: asleep in a net}

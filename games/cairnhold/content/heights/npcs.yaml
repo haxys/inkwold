@@ -1,0 +1,45 @@
+brute:
+  name: bridge-keeper
+  nouns: [brute, statue, stone, gatepost]
+  description: Nine feet of worked stone with moss in the joints. It was made to stop people. It has forgotten which.
+  pronouns: it
+  many: true
+  home: heights.bridge
+hound:
+  name: snow hound
+  nouns: [dog]
+  description: You can see the snow through its ribs, and you can see that it is hungry. You can't see how those go together.
+  pronouns: it
+  many: true
+  home: heights.snowfield
+guest:
+  name: frozen guest
+  nouns: [ghost]
+  description: A good coat, a name in the collar, and a face like a window in January.
+  pronouns: it
+  many: true
+  home: heights.hall
+warden:
+  name: warden of the lamp
+  nouns: [warden, guardian]
+  description: It is all the cold in the house, standing up. It wears what the cold has found lying about, armour and icicles and a bell.
+  pronouns: it
+  many: true
+  home: heights.lantern
+hallin:
+  name: Hallin
+  description:
+    - "An old woman in a grey shawl, with a cloth in her hand."
+    - when: {not: {quest_done: hold.lamp}}
+      text: You can see the lamp through her. It doesn't seem to trouble her.
+    - when: {quest: {quest: hold.lamp, ending: two lamps lit}}
+      text: You can't see the lamp through her at all.
+  pronouns: she
+  role: keeper of the upper house
+  nouns: [woman, keeper]
+  home: heights.lantern
+  dialogue: heights.hallin
+  visible: [{not: {quest: {quest: hold.lamp, ending: the lamp broken}}}, {not: {quest: {quest: hold.lamp, ending: the light brought home}}}, {not: {flag: lamp_broken}}, {not: {flag: lamp_brought}}]
+  idle:
+    - wipes a pane that was already clean
+    - looks down at the valley and counts under her breath

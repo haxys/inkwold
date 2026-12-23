@@ -1,0 +1,96 @@
+owed:
+  name: What the Water Is Owed
+  summary: The tide tables are wrong, somebody knows it, and the sea is not where people think it is.
+  lead: "The schoolroom in Lowtown has been measuring the sea. Mistress Lune will tell you what it found, if you ask what the children are learning."
+  stages:
+    asked:
+      journal: "Mistress Lune's pupils have measured the sea for four years. It is coming back, and the tables on the Low Gate say it isn't. She sent her figures to the Tide Office."
+      hint: "The Tide Office is in Highwall: up the two hundred steps from Stairfoot, then west twice. Talk to Aldous Venn."
+      at: hill.tide_office
+      advance: [{when: {present: hill.venn}, to: tables}]
+    tables:
+      journal: "Aldous Venn prints the tide tables. Ask him what he measures."
+      hint: "Talk to Aldous Venn in the Tide Office. He is there from six in the morning until four, and again from five."
+      at: hill.tide_office
+    proof:
+      journal: "The board says eight safe hours and the truth is six and three quarters. Venn won't say who ordered it. He did mention that in thirty years he has never washed the walls."
+      hint: "“recall” in the Tide Office. Bring a glass blank if you want to be able to prove it to anyone."
+      at: hill.tide_office
+      advance: [{when: {watched: hill.the_order}, to: crane}]
+    crane:
+      journal: "Isaura Crane ordered the tables held at eight. Tobias Reck walked out on that number."
+      hint: "She is in the Moot Hall in the morning and evening, and at home north of the terrace in the afternoon and at night. Talk to her."
+      at: hill.moot_hall
+    sill:
+      journal: "The sea was shut out, not lost. Under the flats, past the third marker, is the Sill. You have the key to its stair."
+      hint:
+        - when: {not: {any: [{at: deep.stair}, {at: deep.pump_gallery}, {at: deep.gauge_room}, {at: deep.gate_floor}, {at: deep.sea_door}]}}
+          text: "Go at falling water: Low Gate, shell road, and keep south past the markers to the channel's edge. Then down. If the flats are flooded, wait at the Low Gate or the stilt house."
+        - when: {not: {has_tagged: light}}
+          text: "You'll want a lamp. Dov Kessler, west of the market, sells lanterns."
+        - when: {any: [{at: deep.stair}, {at: deep.pump_gallery}, {at: deep.gauge_room}, {at: deep.sea_door}]}
+          text: "You're down. The oldest salt will be right at the bottom, on the gate floor."
+        - when: {at: deep.gate_floor}
+          text: "This is the bottom. There's salt on the gate itself: “recall”, then the number of the moment you want."
+      at: deep.gate_floor
+      advance: [{when: {watched: deep.last_night}, to: town, do: [{set: knows_the_sill}]}]
+    town:
+      journal:
+        - "You know what holds the sea back and that it is failing. Take it to the moot. Hold the Sill, open the door, or take the road: someone has to propose one."
+        - when: [{flag: crane_exposed}, {not: {flag: told_the_moot}}]
+          text: "You said you'd tell them all of it, the Warden's part too."
+      at: hill.moot_hall
+      hint: "In the Moot Hall, “compact” shows the three courses. “ask” people about each to learn which way they lean, and change their minds: with a cast, with what you have done for them, or by “tell the moot” if you said you would, or by letting Isaura Crane speak for herself. Then “propose” one. If the town has already chosen, talk to Fenn."
+      do: [{set: knows_the_sill}]
+      advance:
+        - {when: {in_force: {clause: common.hold_the_sill, mine: true}}, to: held}
+        - {when: {in_force: {clause: common.open_the_door, mine: true}}, to: opened}
+        - {when: {in_force: {clause: common.take_the_road, mine: true}}, to: left}
+    held:
+      journal: "The town voted to hold. There are lamps under the flats now, and people down there with spanners who used to rake salt. It costs more than anyone said. The line stays where it is, this year."
+      ending: the Sill holds
+      do: [{add: {name: spoke_hold, on: world}}, {give: common.company_token}, {tell: {text: "What you do next is up to you, and so is what the town does. Compacts can be changed. So can seas.", tone: notice}}]
+    opened:
+      journal: "The town voted to open the door, a hand's breadth a season. Everything in Lowtown is being tied to something that floats. On the Constance they have started, very quietly, to pump her bilges."
+      ending: the door is open
+      do: [{add: {name: spoke_open, on: world}}, {give: common.sea_glass}, {tell: {text: "What you do next is up to you, and so is what the town does. Compacts can be changed. So can seas.", tone: notice}}]
+    left:
+      journal: "The town voted for the road. Oda writes the same word in the last column for everyone, and it isn't “family”. She asked you to spell it. “Together”, you said."
+      ending: the town takes the road
+      do: [{add: {name: spoke_road, on: world}}, {give: common.tea}, {tell: {text: "What you do next is up to you, and so is what the town does. Compacts can be changed. So can seas.", tone: notice}}]
+fever:
+  name: Pan Fever
+  summary: Two patients, and medicine for one.
+  lead: "Somebody is ill in Workers' Row, and somebody else in Back Lane. Dr. Pike, up in Highwall, is short of a pair of legs."
+  stages:
+    gather:
+      journal: "Dr. Pike needs red samphire for two people with pan fever. It grows in the eelgrass, and one bunch makes one bottle."
+      hint: "Low water: Low Gate, south to the shell road, south to the first marker, then east. There may be a second bunch somewhere trees once grew. If somebody has been there before you, it grows back within the day."
+      at: flats.eelgrass
+    more:
+      journal: "Dr. Pike has split one dose between two people to give you time. She said a day."
+      hint: "Trees used to grow along the ditch below the works' sluice. The orchard drowned, but things still root there."
+      at: flats.drowned_orchard
+      do:
+        - after:
+            minutes: 1440
+            do:
+              - if:
+                  when: {quest: {quest: hill.fever, stage: more}}
+                  then: [{advance: {quest: hill.fever, stage: late}}]
+    child:
+      journal: "Jory's girl is sitting up and asking for chalk. Gar told Dr. Pike a joke about a seagull, and died a little before four in the morning."
+      ending: the child
+      do: [{warm: {by: 40, npc: lowtown.jory}}, {warm: {by: -5, npc: works.bettany}}]
+    gar:
+      journal: "Gar will live. Nobody in Back Lane has blamed you to your face. Somebody has gone on drawing the tide line, in a shakier hand."
+      ending: the old man
+      do: [{warm: {by: -50, npc: lowtown.jory}}, {warm: {by: 30, npc: works.bettany}}]
+    both:
+      journal: "Two bottles, two people. Dr. Pike slept for eleven hours. Jory left a coil of rope outside your bunk with a knot in it like a flower."
+      ending: both
+      do: [{warm: {by: 40, npc: lowtown.jory}}, {warm: {by: 30, npc: works.bettany}}, {warm: {by: 25, npc: hill.pike}}, {give: common.rope}]
+    late:
+      journal: "The day ran out. Half a dose was enough for a child and not for an old man. Dr. Pike says it was a fair gamble, and she says it as if she has said it before."
+      ending: too late
+      do: [{warm: {by: 10, npc: lowtown.jory}}]

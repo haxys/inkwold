@@ -1,0 +1,90 @@
+teal:
+  start:
+    - {when: {quest: {quest: fen.ring, stage: tell}}, go: done}
+    - {when: {quest: {quest: fen.ring, ending: what he had he keeps}}, go: after}
+    - {when: {quest: {quest: fen.ring, ending: a cold bargain}}, go: angry}
+    - {when: {quest: fen.ring}, go: waiting}
+    - {go: hello}
+  nodes:
+    hello:
+      say: Boots! Off, or out. ...You've got the sort of face people tell things to. I'm going to tell you a thing.
+      options:
+        - text: Go on.
+          go: barrow
+        - text: Lio says you know a song.
+          about: [song, lio]
+          when: [{quest: {quest: hold.song, stage: gather}}, {not: {flag: verse_teal}}]
+          go: verse
+        - text: Another time.
+    barrow:
+      say: >-
+        There's a man in that mound. He's been in it nine hundred years, and he's been no trouble. I said good morning, he said nothing, it was very civil. Then somebody
+        had his door off and a ring off his finger, and now he walks. And do they listen, up in the town? I sent a letter! I sent TWO!
+      options:
+        - text: I'll find the ring.
+          do: [{begin: fen.ring}]
+          go: find
+        - text: What do you want me to do, fight him?
+          go: fight
+        - text: I'm sorry. I can't, just now.
+    fight:
+      say: You can if you like. He'll get up again. He's in the right, you see, and it's very hard to keep a man down who's in the right. Put it back on his finger. That's all.
+      options:
+        - text: I'll find the ring.
+          do: [{begin: fen.ring}]
+          go: find
+        - text: Not just now.
+    find:
+      say: Cold hands, a new spade, or a boy. You find me one and I'll find you the other two. Ask the old woman in the lane. Things end up with her.
+      options:
+        - text: I will.
+    waiting:
+      say: Have you put it back? No. He'd have stopped by now.
+      options:
+        - text: Lio says you know a song.
+          about: [song, lio]
+          when: [{quest: {quest: hold.song, stage: gather}}, {not: {flag: verse_teal}}]
+          go: verse
+        - text: I'm working on it.
+    verse:
+      say: >-
+        I know the end of it. That's why I throw things. “She keeps the half they left to her. It's little, and it's low. She trims it every
+        night for them, and wonders if they know.” There. It isn't an end, is it? That's what's wrong with it.
+      do: [{set: verse_teal}]
+      options:
+        - text: No. It isn't.
+    done:
+      say: You needn't tell me. It went through the floor like a cat lying down. ...You may tell me.
+      options:
+        - text: He has his ring. He's lying down.
+          do: [{set: told_teal}]
+          go: thanks
+    thanks:
+      say: And did I say so? I said so! In a letter! Here. It isn't much. Some of it's him.
+      options:
+        - text: You were right all along.
+        - text: Thank you.
+    after:
+      say: He said good morning. Nine hundred years! I didn't know where to look.
+      options:
+        - text: Lio says you know a song.
+          about: [song, lio]
+          when: [{quest: {quest: hold.song, stage: gather}}, {not: {flag: verse_teal}}]
+          go: verse
+        - text: I'm glad.
+    angry:
+      say: It's pointing SOUTH. I won't ask. I'll only say that I wouldn't be south.
+      options:
+        - text: Lio says you know a song.
+          about: [song, lio]
+          when: [{quest: {quest: hold.song, stage: gather}}, {not: {flag: verse_teal}}]
+          go: verse
+        - text: I'll go.
+  topics:
+    - words: [ring, barrow, wight, mound]
+      say: Nine hundred years he's had it. It goes on the finger. Walk in, put it back, walk out. You needn't fight him first, and he won't thank you.
+    - words: [song, lamp]
+      say: I know how it goes. I know how it stops, too. You tell that fiddler to mind their own business.
+    - words: [adder, snakes]
+      say: They shouldn't be able to live in this. Something's keeping them cold.
+  unknown: I could tell you, but you'd need to sit down, and there's nowhere to sit.

@@ -1,0 +1,27 @@
+# Decisions
+
+Short records of choices that would be hard to guess from the code.
+
+1. [Python, one process, one thread](01-python-one-process-one-thread.md)
+2. [All change goes through inputs](02-all-change-goes-through-inputs.md)
+3. [Events first, words last](03-events-first-words-last.md)
+4. [Content is YAML, and rules are data](04-content-is-yaml-and-rules-are-data.md)
+5. [Files are the source of truth for content](05-files-are-the-source-of-truth-for-content.md)
+6. [The browser client has no build step](06-the-browser-client-has-no-build-step.md)
+7. [A name is enough to start](07-a-name-is-enough-to-start.md)
+8. [No fighting in either game](08-no-fighting-in-either-game.md)
+9. [Rumors fade and truth holds](09-rumors-fade-and-truth-holds.md)
+10. [The town's economy is closed for goods and open for money](10-the-town-s-economy-is-closed-for-goods-and-open-for-money.md)
+11. [The clock can be turned forward](11-the-clock-can-be-turned-forward.md)
+12. [No language model in dialogue](12-no-language-model-in-dialogue.md)
+13. [An area's builder is held to that area](13-an-area-s-builder-is-held-to-that-area.md)
+14. [The order of things in content counts](14-the-order-of-things-in-content-counts.md)
+15. [Bags, and not strength, decide what can be carried](15-bags-and-not-strength-decide-what-can-be-carried.md)
+16. [The engine has bodies, and the game has fights](16-the-engine-has-bodies-and-the-game-has-fights.md)
+17. [Work that repeats is a pattern, and not a quest](17-work-that-repeats-is-a-pattern-and-not-a-quest.md)
+18. [A world is a folder of its own](18-a-world-is-a-folder-of-its-own.md)
+19. [One person has one password, and plays one character at a time](19-one-person-one-password-several-characters.md)
+20. [People who are away are dealt with by post](20-people-who-are-away-are-dealt-with-by-post.md)
+21. [A faction is a number and a name, and rules do the rest](21-a-faction-is-a-standing-and-a-rank.md)
+22. [Anyone can be good at everything, and great at three things](22-good-at-everything-and-great-at-three-things.md)
+23. [What factions fight over belongs to the world, and rank to the person](23-what-factions-fight-over-belongs-to-the-world.md)

@@ -1,0 +1,20 @@
+wren:
+  start:
+    - {when: {quest_done: yard.errand}, go: thanks}
+    - {go: hello}
+  nodes:
+    hello:
+      say: Morning, {name}.
+      options:
+        - text: Need any help?
+          do: [{begin: yard.errand}]
+          go: job
+        - text: Not today.
+    job:
+      say: Bring me a red apple.
+    thanks:
+      say: Good apple, that.
+  topics:
+    - words: [nails, nail]
+      say: Four hundred and six.
+  unknown: Couldn't say.

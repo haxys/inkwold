@@ -1,0 +1,193 @@
+stroud:
+  start:
+    - {when: [{quest: {quest: pasts.colours, stage: choose}}, {has: pasts.colours}], go: colours}
+    - {when: {quest: {quest: watch.irons, stage: report}}, go: irons}
+    - {when: {any: [{quest: {quest: watch.relief, stage: off_duty}}, {quest: {quest: watch.relief, stage: fallen}}]}, go: relief}
+    - {when: {member: watch.watch}, go: ours}
+    - {when: [{quest_done: watch.irons}, {standing: {faction: watch.watch, at_least: 30}}], go: offer}
+    - {when: {not: {standing: {faction: watch.watch, at_least: -40}}}, go: cold}
+    - {when: {quest: watch.irons}, go: during}
+    - {go: hello}
+  nodes:
+    colours:
+      say: What have you got there? No. Unroll it. ...Averil's. I was on the other side of that hill. You were good. You were all so much better than you needed to be.
+      options:
+        - text: They want somewhere to be.
+          do: [{take: pasts.colours}, {set: colours_hung}]
+          go: colours_up
+        - text: Is there any work going?
+          do: [{offer_work: {}}]
+        - text: I haven't decided.
+    colours_up:
+      say: Between the clock and the horse. Hob! Hob, get the steps. And take your hat off.
+    hello:
+      say: Stroud. Captain. I came up the road the day after you did. I have orders to hold this pass with forty, and I have been given Hob. Did you want something, or are you something?
+      options:
+        - text: What does the Watch do?
+          go: what
+        - text: What would you want from me?
+          go: irons_ask
+        - text: Is there any work going?
+          do: [{offer_work: {}}]
+        - text: Just looking for the stairs.
+    what:
+      say: We stand between things. It's mostly standing. A town like this can do without a great many people, but it can't do without the ones who are awake at four in the morning.
+      options:
+        - text: What would you want from me?
+          go: irons_ask
+        - text: I see.
+    irons_ask:
+      say: >-
+        A walk. There are three irons on the old patrol. One's at the lookout, one's at the edge of the wood, and one's on the causeway. You strike it, and it means that somebody was there, and that they're all right. I'd like this town to hear that again. It might sleep.
+      options:
+        - text: I'll walk it.
+          when: {not: {quest: watch.irons}}
+          do: [{begin: watch.irons}]
+          go: go
+        - text: Not tonight.
+    go:
+      say: One stroke each. Two means help. Three means shut the gate and don't wait for me.
+    during:
+      say: I've had the window open. I haven't heard all three.
+      options:
+        - text: Where are they?
+          go: irons_ask
+        - text: Is there any work going?
+          do: [{offer_work: {}}]
+        - text: You will.
+    irons:
+      say: I heard them. I was on the wall. I had a speech ready about discipline, and I find that I've lost it.
+      options:
+        - text: All's well, Captain.
+          do: [{set: irons_told}]
+          go: offer
+    offer:
+      say: There's a roll. It's a very good roll, vellum, room for forty. I should like to put you on it. You'd have a bunk and the worst hours in the world. You can't be an Owl as well. I'd have to arrest you, and I've only the one form.
+      options:
+        - text: Put me down.
+          do: [{join_faction: watch.watch}]
+          go: welcome
+        - text: Is there any work going?
+          do: [{offer_work: {}}]
+        - text: Let me think about it.
+    welcome:
+      say: Recruit. That's five. Five is a watch, a relief, and somebody to make the tea. Well done. You're on at four.
+    cold:
+      say: I know who you've been drinking with. I'm not going to make a speech. There's a list. If you were to do something about the list, I would notice it.
+      options:
+        - text: Give me the list.
+          do: [{offer_work: {}}]
+        - text: Good night, Captain.
+    ours:
+      say:
+        - {when: {member: {faction: watch.watch, rank: 5}}, text: "Captain. No, sit, sit. I've put you above me on the list, and I've never been so comfortable."}
+        - {when: {member: {faction: watch.watch, rank: 3}}, text: "Ah. Good. Shut the door. I'd like to ask somebody something, and you're somebody."}
+        - {when: {not: {member: {faction: watch.watch, rank: 3}}}, text: "At ease. That is at ease. You look very well at it."}
+      options:
+        - text: Is there any work going?
+          do: [{offer_work: {}}]
+        - text: Who is that at the bottom of the roll?
+          about: [roll, marrow, name, tower, north]
+          when: {not: {quest: watch.relief}}
+          go: roll
+        - text: Where do I find the north tower?
+          when: {quest: {quest: watch.relief, stage: tower}}
+          go: where
+        - text: I've found what the fire sits on.
+          about: [seat, fire, deep]
+          when: {quest: {quest: deep.seat, stage: choose}}
+          go: seat
+        - text: Nothing to report.
+    roll:
+      say: >-
+        Private E. Marrow. North tower, to be relieved. Then there's a line, where it ought to say when. I asked Ide. It's her great-uncle. The family says that he deserted. I don't think so. I think that he was told to wait, and that somebody lost a piece of paper.
+      options:
+        - text: I'll find him.
+          do: [{begin: watch.relief}]
+          go: paper
+        - text: It's seventy years ago.
+          go: seventy
+    seventy:
+      say: Yes. And he's still on my roll. If I leave one person out there because it's awkward, I'm not running a watch. I'm running a list.
+      options:
+        - text: I'll find him.
+          do: [{begin: watch.relief}]
+          go: paper
+        - text: Another day.
+    paper:
+      say: Find the order first. Edda will have it, and won't know. He won't come down for a kind word. He'll want it in writing.
+    where:
+      say: Past the big house, and out on to the moor. There was a fold, on the old maps. The fort was west of it. Take something warm.
+    relief:
+      say: You've a look about you. Sit. Did you find him?
+      options:
+        - text: He was still at his post. I read him the order, and he went off duty.
+          when: {flag: watch_relieved}
+          do: [{set: relief_told}]
+          go: relieved
+        - text: He was still at his post. He wouldn't leave it.
+          when: {not: {flag: watch_relieved}}
+          do: [{set: relief_told}]
+          go: felled
+    relieved:
+      say: “Nothing to report.” Seventy years, and nothing to report. That's the finest thing that I ever heard. Ide! Ide, come up here. Bring the ruler.
+    felled:
+      say: No. No, he wouldn't. I shouldn't, either. ...I'll tell Ide. It ought to be me. You did what you were sent to do, and I sent you. Remember that it goes in that order.
+    seat:
+      say:
+        - And there's a door? Then I know what I'd want. I'd want it shut, and I'd want somebody sitting in front of it who doesn't want anything. Not to use it, not to worship it, not to sell it. Everybody up there is warm because nobody's been clever yet.
+        - {when: {member: {faction: watch.watch, rank: 3}}, text: "You're a corporal. You can set a guard. You could set it tonight."}
+        - {when: {not: {member: {faction: watch.watch, rank: 3}}}, text: "It would want somebody with stripes to set a guard on that. Get some."}
+  topics:
+    - words: [road, night, lanterns, contest]
+      say:
+        - {when: {holds: {contest: hold.road, faction: watch.watch}}, text: "It's ours, for now. Take the stair from the wall. You'll be at the Cairn before your tea's cold, and nobody will have bitten you."}
+        - {when: {holds: {contest: hold.road, faction: owls.owls}}, text: "I had eleven lanterns on that road. I have eleven hooks. Do something from the list, and then something else from the list. That's how it's done."}
+        - {when: {not: {any: [{holds: {contest: hold.road, faction: watch.watch}}, {holds: {contest: hold.road, faction: owls.owls}}]}}, text: "It's nobody's, after dark. I want it to be somebody's. Every job on that list is another lantern."}
+    - words: [owls, wren, smugglers, reeds]
+      say: I know roughly where they are. I know that they carry needles, as well as brandy. I haven't found the time to look very hard. I'd be obliged if you didn't mention that.
+    - words: [great, big, monster, sow, team, horses, stoker, party]
+      say: "There are four things out there that I don't put on the list. The sow, south of the Wallow. The team on the coach road at Lorn Mere. Whatever is stoking that furnace under the mountain. And something on the Brow, on the moor. None of them starts anything. Take friends, and look before you hit it."
+    - words: [ide, sergeant]
+      say: She has held that gate for eleven years with two people and a brazier. I outrank her. We both find it funny.
+    - words: [hob]
+      say: He has a horn. I've asked him not to.
+    - words: [horse, biscuit, picture]
+      say: Next question.
+  unknown: I'd have to look into that. I'd have to find out who looks into that. It's me.
+nan:
+  start: hello
+  nodes:
+    hello:
+      say: Forty-two chest, and you favour the left. Behind the line, please. What are we short of?
+      options:
+        - text: Is there anything put by for me?
+          go: issue
+        - text: What happened to your arm?
+          go: arm
+        - text: What can I buy?
+          go: buy
+    issue:
+      say: If there is, it's got your name on it.
+      do:
+        - if:
+            when: [{member: {faction: watch.watch, rank: 2}}, {not: {flag: watch_badge}}]
+            then: [{set: watch_badge}, {give: watch.badge}, {say: "Pin, cloak, one. You lose it, you've lost my good opinion, and I've only got the one of those as well."}]
+        - if:
+            when: [{member: {faction: watch.watch, rank: 4}}, {not: {flag: watch_coat}}]
+            then: [{set: watch_coat}, {give: watch.coat}, {say: "Coat, great, serjeant's. I took it in. Don't thank me. Stand in it."}]
+            else:
+              - if:
+                  when: {flag: watch_coat}
+                  then: [{say: "That's you fitted out. I couldn't fit any more on you."}]
+                  else: [{say: "There's a coat back there for you as well. It's for when you're a serjeant. I've aired it."}]
+    arm:
+      say: I put it down somewhere. No. It was the bridge, thirty years back. That thing on it isn't so slow as it looks. I got the lad out. He's a baker now. He sends me a loaf.
+    buy:
+      say: “Wares.” It's all sound. If it weren't sound, it wouldn't be on my shelf.
+  topics:
+    - words: [stroud, captain]
+      say: Best one we've had. They fold their own blankets. Badly, but they do it.
+    - words: [medal]
+      say: It's a very good pin.
+  unknown: Not in stock.

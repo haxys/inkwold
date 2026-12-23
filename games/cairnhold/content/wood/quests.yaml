@@ -1,0 +1,31 @@
+strongbox:
+  name: A Box of Corvin's
+  summary: Something was taken from the trader's cart, and he won't say what.
+  lead: Corvin Hale, on the square, has been looking at the wood all morning.
+  stages:
+    find:
+      journal: Corvin has lost an iron-bound box to thieves in the Harrow Wood. He says that they camp somewhere past the Split Oak. He says that there is nothing in it.
+      hint: West from the meadow, then north past the Split Oak. “Sneak” in and lift it, or deal with the thieves first.
+      at: wood.camp
+      advance:
+        - {when: {has: wood.strongbox}, to: decide}
+    decide:
+      journal: You have the box. Corvin wants it back shut. It is a good lock, but it isn't that good.
+      hint: Take it to Corvin on the square. You could find out what is in it first, if you are strong or sly enough. You could also not take it to Corvin.
+      at: hold.square
+      advance:
+        - {when: [{flag: box_back}, {flag: opened_box}], to: opened}
+        - {when: {flag: box_back}, to: shut}
+        - {when: {flag: box_kept}, to: kept}
+    shut:
+      journal: You gave Corvin his box, with the lock as it was. He paid you more than he had said, which must have hurt.
+      ending: returned shut
+      do: [{pay: 80}, {give: craft.factors_cap}]
+    opened:
+      journal: Corvin has forgiven everybody in town, one at a time, in private, and he would sooner be thought a miser than have it known. You have agreed to go on thinking so.
+      ending: a secret kept
+      do: [{pay: 60}, {give: craft.factors_cap}, {warm: {npc: hold.corvin, by: 25}}, {practise: {skill: craft.trade, amount: 20}}]
+    kept:
+      journal: You told Corvin that the camp was empty. He nodded. He knows what an empty camp costs, to the penny.
+      ending: kept
+      do: [{pay: 130}, {warm: {npc: hold.corvin, by: -40}}]

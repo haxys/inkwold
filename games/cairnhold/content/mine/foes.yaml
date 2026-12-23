@@ -1,0 +1,1 @@
+moth: {npc: mine.moth, health: 90, armour: 0, burns: 0.2, blows: [mine.scorch, mine.scorch, mine.dustfall, mine.blaze], pause: 6, wary: 10, notices: "turns both of its painted eyes on you", spoils: [{item: craft.chip, chance: 70}, {item: craft.shard, chance: 20}, {item: craft.cinder_knife, chance: 15}]}

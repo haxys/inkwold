@@ -1,0 +1,1 @@
+thyme: {name: some moor thyme, room: moor.track, item: craft.moor_thyme, verb: pick, holds: 3, every: 25, seconds: 2}

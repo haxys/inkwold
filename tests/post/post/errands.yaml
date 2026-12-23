@@ -1,0 +1,34 @@
+round:
+  name: The second post
+  giver: post.clerk
+  goal: deliver
+  asks: ["{what} for {whom}.", "{whom} is waiting for this."]
+  thanks: ["{whom} takes it."]
+  tasks:
+    - {item: post.letter, npc: post.hermit, at: post.hill}
+    - {item: post.letter, npc: post.aunt, at: post.lane}
+  do: [{give: post.stamp}]
+fruit:
+  name: Something for the counter
+  giver: post.clerk
+  goal: bring
+  asks: ["I could eat {what}."]
+  thanks: ["Crunch."]
+  lead: The clerk is always hungry.
+  tasks: [{item: post.apple, fewest: 1, most: 3, each: [{add: {name: crunched, by: 1}}]}]
+view:
+  name: Is it still there?
+  giver: post.clerk
+  goal: visit
+  asks: ["Go to {what} and tell me about the sea."]
+  thanks: ["Good. One worries."]
+  tasks: [{room: post.hill}]
+  rest: 60
+census:
+  name: A count of dogs
+  giver: post.clerk
+  goal: greeted
+  asks: ["Say hello to {what}."]
+  thanks: ["Noted."]
+  tasks: [{npc: post.dog, fewest: 2, most: 2}]
+  when: {flag: likes_dogs}

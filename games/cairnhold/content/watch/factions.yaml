@@ -1,0 +1,12 @@
+watch:
+  name: the Watch
+  summary: They keep the gate, the road and the peace. They would like there to be forty of them again.
+  lead: The new captain has opened the Watch House, on the wall above the gate.
+  order: 10
+  ranks:
+    - {name: Recruit, at: 0, says: "Your name is on the roll.", lends: {health: 5}}
+    - {name: Guard, at: 60, says: "You can draw what you need from the store.", lends: {health: 10, armour: 2}}
+    - {name: Corporal, at: 150, says: "They will listen to you about what matters.", lends: {health: 15, armour: 4}}
+    - {name: Serjeant, at: 300, says: "Nan has a proper coat for you.", lends: {health: 25, armour: 6, shove_ease: 3}}
+    - {name: Captain of the Road, at: 500, says: "Ide stands up when you come in. She has never done that for anybody.", lends: {health: 35, armour: 8, shove_ease: 4, block_ease: 2}}
+  rivals: {owls.owls: 40}

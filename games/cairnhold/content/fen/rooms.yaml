@@ -1,0 +1,93 @@
+causeway:
+  name: The Fen Causeway
+  description: >-
+    Split logs laid end to end across ground that hasn't decided what it is. White tufts nod on both sides. A house on
+    long legs stands to the north, with a light in it.
+  details:
+    logs: Every third one is sound. You find out which.
+    tufts: Bog cotton. It grows where you shouldn't walk.
+  exits:
+    west: pass.thicket
+    north: fen.stilts
+    east: fen.pool
+  actions:
+    iron:
+      label: Strike the iron
+      aliases: [strike iron, strike the iron, hit iron, ring iron, hit the iron]
+      show: [{quest: {quest: watch.irons, stage: walk}}, {not: {flag: iron_fen}}]
+      do: [{set: iron_fen}, {tell: "There is an iron bar on a chain, hung from a post, and it has been there so long that you took it for part of the post. You strike it once. It rings, and the fen rings back, a little flat. To the north, Mother Teal shuts a window."}]
+stilts:
+  name: The Stilt House
+  description: >-
+    Nets, bones, bottles and a stove. The floor moves very slightly, like something asleep. Every window looks towards the
+    barrow.
+  details:
+    bones: Birds, mostly. They are sorted by song.
+    windows: She has moved the walls to do it.
+  exits:
+    south: fen.causeway
+pool:
+  name: The Still Pool
+  description: >-
+    Water like a black plate, and the sky lying in it. A green mound rises on the far side, too round to be a hill. The reeds
+    are moving in one place, and then in another. A path goes on round the water to the east.
+  details:
+    mound: "A barrow. There is a door in it, and the door is open, and it was opened from outside."
+    reeds: Thin and pale things, going between them.
+  exits:
+    west: fen.causeway
+    south: fen.barrow
+    east: mere.shore
+  residents:
+    - {npc: fen.adder, count: 2, every: 25}
+barrow:
+  name: The Barrow Mouth
+  description: >-
+    Two stones and a lintel. Grass grows up to the door and no farther. Someone has dropped a spade here, and has not come
+    back for it.
+  details:
+    spade: Good quality. Hardly used.
+    door: A slab. It has been levered aside. The marks are new.
+  exits:
+    north: fen.pool
+    in: fen.chamber
+  actions:
+    lamp:
+      label: Light the wayside lamp
+      aliases: [light lamp, light the lamp, light wayside lamp]
+      show: [{quest: {quest: lamps.wayside, stage: light}}, {not: {flag: lamp_barrow}}]
+      when: {left: {of: ember, at_least: 15}}
+      do: [{spend: {of: ember, by: 15}}, {set: lamp_barrow}, {tell: "There is a lamp on a leaning post, with a wasps' nest in it. You move the nest, and put your hand round the wick, and think about somebody being late. It catches. In the barrow something that was about to sit up lies down again, and turns to face the wall."}]
+      otherwise: [{tell: It would take 15 Ember. You haven't that much in you just now.}]
+chamber:
+  name: The Barrow
+  description:
+    - Low, dry and colder than the snow. A long shape lies on a stone shelf with its hands crossed.
+    - when: {not: {flag: ring_returned}}
+      text: One of its fingers is missing a ring. You can tell, because it is pointing with it.
+    - when: {flag: ring_returned}
+      text: There is a gold ring on one of them, and no frost on it.
+  details:
+    shape, hands: He has been very patient.
+    finger:
+      - {when: {not: {flag: ring_returned}}, text: "Pointing at the door. Pointing, as it happens, west. At the town."}
+      - {when: {flag: ring_returned}, text: "Not pointing at anything."}
+    shelf: "Cut into the edge: WHAT I HAVE I KEEP."
+  exits:
+    out: fen.barrow
+  residents:
+    - {npc: fen.wight, every: 40}
+  stock:
+    - {item: craft.stout_belt, every: 720}
+  actions:
+    restore:
+      label: Put the ring back
+      aliases: [return ring, return the ring, put ring back, put the ring back, put back ring, put back the ring, give ring back, give the ring back, give ring to wight, give the ring to the wight, give ring to the wight, give wight ring, put ring on shelf, put the ring on the shelf, put ring on the shelf, put ring on finger, put the ring on the finger, put the ring on his finger, put ring on his finger, put ring on hand, put ring on wight, place ring, drop ring, drop the ring]
+      when: {has: fen.ring}
+      do:
+        - tell: >-
+            You slide it on to the finger. It fits. The hand, which was pointing, lies down with the other one. It is no warmer
+            in here, but it is a great deal quieter.
+        - soothe: {seconds: 120}
+        - take: fen.ring
+        - set: ring_returned

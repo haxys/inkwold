@@ -1,0 +1,18 @@
+stage:
+  name: A Stage
+  summary: Nobody can see the pigs from the back.
+  asks:
+    - {money: 60}
+    - {item: fair.apple, count: 3}
+    - {goal: visit, room: fair.pen, count: 4}
+  done: You can see the pigs from the back.
+  brings: You can carry more.
+  lends: {capacity: 7}
+  fame: built the stage
+  order: 1
+band:
+  name: A Band
+  summary: The stage is quiet.
+  after: fair.stage
+  asks: [{money: 5}]
+sign: {name: A Sign, summary: Where is everyone?, asks: [{money: 30}], order: 2}

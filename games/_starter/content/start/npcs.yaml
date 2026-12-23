@@ -1,0 +1,10 @@
+wren:
+  name: Wren Hollis
+  short: Wren
+  description: Boots, a big coat, and the look of someone who has just put something down.
+  pronouns: they
+  home: start.clearing
+  dialogue: start.wren
+  routine:
+    - {from: "06:00", at: start.clearing, doing: patting their pockets}
+    - {from: "21:00", at: start.cabin, doing: asleep by the wall, asleep: true}

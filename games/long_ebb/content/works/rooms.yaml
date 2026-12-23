@@ -1,0 +1,202 @@
+workers_row:
+  name: Workers' Row
+  description:
+    - >-
+      Two rows of cabins cut from the same hull and set down facing each other, so that number
+      four has a porthole and number five has the hole. Washing hangs across. The wind here
+      tastes of iron.
+    - when: {time: {after: "21:00", before: "05:00"}}
+      text: One window is lit, in number seven, and somebody in it is adding something up.
+  exits:
+    east: {to: lowtown.kettle, label: the Kettle}
+    north: works.smithy
+    west: works.panside
+    south: works.cullet_yard
+  details:
+    number seven, window, lit window: The Roes'. There's a slate propped inside with a sum on it. It has been rubbed out and done again, and it has come out the same.
+    washing: Grey, all of it, by now. Salt gets in.
+cullet_yard:
+  name: Cullet Yard
+  description:
+    - >-
+      Broken glass in heaps, sorted by colour and higher than your head: green, brown, blue, and one
+      small white pile with a fence round it. There's a lean-to out of the wind where carriers
+      rest their loads. The brickwork is furred with salt.
+    - when: {sense: hand}
+      text: There is dust on the lean-to's bench. You know the feel. It isn't salt and it isn't flour.
+  exits:
+    north: works.workers_row
+    west: works.glasshouse
+  details:
+    lean-to, bench: A barrel, a stick, a sieve. White dust in the cracks.
+    heaps, broken glass, white pile: "Bottles, mostly. Company gin. They got through a lot of it, the last year."
+    brickwork, salt: Thick enough to read. Type “recall”.
+  actions:
+    sift:
+      label: Look in the barrel
+      aliases: [search]
+      do: [{tell: "Chalk, three parts gone. The sieve has been washed, and not well."}, {set: found_chalk}]
+panside:
+  name: Panside
+  description:
+    - >-
+      The yard between the pans and the sheds, white underfoot and squeaking. Barrows wait in line.
+      On the wall a painted hand points three ways: PANS, FIRE, GLASS. Someone has added a fourth,
+      pointing down, and no word.
+    - when: {flag: {name: course, is: hold, on: world}}
+      text: Crates stencilled FOR THE PUMPS are stacked by the gate, and more come every day.
+  exits:
+    east: works.workers_row
+    north: works.boiling_shed
+    west: works.pans
+    south: works.glasshouse
+  details:
+    painted hand, hand, wall: The fourth finger was painted last winter. It is about where a cellar would flood from.
+    barrows, barrow: Each has a name burnt on the handle. One says GAR and has been turned to the wall.
+pans:
+  name: The Great Pans
+  description:
+    - >-
+      Forty shallow squares, each a different stage of drying: green, then rose, then a white so hard
+      you hear it. Women with long rakes walk the banks between them. Far off the sky does the same
+      thing the other way up.
+    - when: {time: {after: "18:00", before: "20:30"}}
+      text: The whole field has caught the sunset and will not give it back.
+  exits:
+    east: works.panside
+    north: works.brine_house
+    south: works.sluice
+    west: {to: flats.wrack_line, label: along the shingle ridge}
+  details:
+    sound: Rakes on iron, all at one pace, because it's easier to be tired together.
+    rakes, rake: Eleven feet long. You learn to turn round very slowly.
+    squares, pans: The nearest rows used to be first to dry. Now they're last. Water is coming up under them.
+brine_house:
+  name: Brine House
+  description: >-
+    A round brick room full of the sound of dripping. Brine comes up a pipe from under the seabed
+    into a tank, and a float on a chain shows how strong it is by how high it rides. A row of old
+    float marks goes down the wall like a child shrinking.
+  exits: {south: works.pans}
+  details:
+    float, chain: Riding low. The brine is weaker. It's being thinned with something, from below.
+    float marks, marks, row of old float marks: Dated. The drop starts six years ago.
+    tank: You can see the bottom. Bettany says you never used to.
+  tags: [indoors]
+sluice:
+  name: Main Sluice
+  description:
+    - >-
+      Where the works drains out on to the flats, through a gate the size of a barn door. It has a
+      wheel to lift it and a chalk board to say who last did. Below, a ditch goes away south between
+      walls of blue clay.
+    - when: {flooded: mid}
+      text: The ditch is full. It is running in, not out.
+  exits:
+    north: works.pans
+    south: {to: flats.drowned_orchard, label: along the ditch}
+  details:
+    wheel: Cast with the closed gate. Same foundry as the ones at the Low Gate, half the size.
+    board, chalk board: "B. ROE, B. ROE, B. ROE, B. ROE. At the bottom: gate won't seat. Told M.H. Told M.H. again."
+    clay: There are oyster shells in it, both halves shut. They went to sleep and it became Tuesday for forty years.
+  tags: [mid]
+boiling_shed:
+  name: Boiling Shed
+  description:
+    - >-
+      Six iron pans over six fires, and a fog of steam with people in it. Salt crusts everything: the
+      beams, the rakes, the eyelashes of the crew. You breathe through your mouth and lick your lips and
+      are immediately thirsty.
+    - when: {not: {stocks: {shop: works.boiling, item: common.wood}}}
+      text: The fires are down to ash. There's no wood, and nobody is making any steam.
+  exits:
+    south: works.panside
+    east: works.smithy
+    up: {to: works.counting_room, label: a ladder to the office}
+  details:
+    fires, fire, wood: Driftwood. It spits blue and green. Kit Marrow brings it up off the wrack line, so when the tide's wrong the fires are too.
+    crew, eyelashes: You can tell how long somebody's shift has been by how old they look.
+  tags: [indoors]
+counting_room:
+  name: Counting Room
+  description:
+    - >-
+      Marn Holloway's office sits above the boiling shed on stilts, warm as a bed and full of paper.
+      The window looks down on the crew. The shutters are the sort that close from the inside.
+    - when: {sense: eye}
+      text: One ledger on the shelf has been taken down more often than the rest. Its spine is clean.
+  exits: {down: works.boiling_shed}
+  details:
+    paper, papers: "Orders for salt. Every inland town that has ever cured a ham. The dates run four years ahead."
+    ledger, clean spine, shelf: >-
+      LOANS TO HANDS. Roe, C.: eleven tallies, for a doctor. Then interest. Then the interest on it. He
+      has paid back forty and owes sixteen.
+    shutters, window: He can see everybody from here. That's most of the job.
+  tags: [indoors]
+  actions:
+    copy:
+      label: Copy the Roe page
+      aliases: ["copy the ledger"]
+      show: [{not: {has: works.roe_page}}]
+      when: [{not: {present: works.marn}}]
+      do: [{give: works.roe_page}, {tell: "You copy the page while the pans hiss below. It doesn't take long. It's mostly one number."}]
+      otherwise: [{tell: {text: "Marn Holloway is watching you with interest, the way he does everything.", tone: warning}}]
+glasshouse:
+  name: Glasshouse
+  description:
+    - >-
+      Orange light, and a roar you stop hearing after a minute and then can't stop hearing. Shelves of
+      finished ware along the back wall shiver whenever the draught changes.
+    - when: {present: works.ivo}
+      text: Ivo Sand works at the mouth of the furnace, turning something that is not yet anything.
+    - when: {quest: {quest: works.clear_glass, ending: wren's mark}}
+      text: The new lens stands in the window with a W cut in its rim.
+  exits:
+    north: works.panside
+    east: works.cullet_yard
+    south: works.cooling_room
+    up: {to: works.kiln_roof, label: an iron ladder}
+  details:
+    shelves, finished ware, ware: "Lamp chimneys, jars, floats for nobody's nets, and a tray of glass blanks for the salt."
+    furnace, mouth: Built from a ship's bow. It looks as though something is sailing into the wall, on fire.
+  tags: [indoors]
+cooling_room:
+  name: Cooling Room
+  description: >-
+    Long brick tunnels where glass comes back down to the world slowly, over two days, so that it
+    won't remember it was ever hot and break. It is dim and quiet here. Wren Abbot has a table in the
+    corner with her own things on it, under a cloth.
+  exits: {north: works.glasshouse}
+  details:
+    tunnels, tunnel: Warm as an animal. There's a ticking from inside.
+    table, cloth, things: >-
+      Little discs, each clearer than the last, and a notebook. The final disc you don't see at all until you
+      put your finger on it.
+  tags: [indoors]
+kiln_roof:
+  name: Kiln Roof
+  description:
+    - >-
+      Warm slates, a chimney, and the best view in Lowtown. People come up here in pairs. The pans lie
+      below like a tray of paints, and out beyond them is the stilt house on its thin legs.
+    - when: {time: {after: "20:00", before: "05:00"}}
+      text: Edda's lamp is lit. It looks further away than it is.
+    - when: [{flag: {name: lamp_low, on: world}}]
+      text: It has been trimmed low. You would have to know it was there.
+  exits: {down: works.glasshouse}
+  details:
+    stilt house: One room on eleven legs, a mile out. In a fog she rings a pan.
+    slates: Initials, dozens. W.A. + nobody, dated last week.
+smithy:
+  name: Smithy
+  description: >-
+    Sef Dunmore's forge is a mooring anchor laid on its side, and the anvil is the other one. Ship's plate
+    leans in stacks by thickness. Every hinge, hoop and hook in Sill began as part of something that
+    floated.
+  exits:
+    south: works.workers_row
+    west: works.boiling_shed
+  details:
+    plate, ship's plate, stacks: "You can read bits of names. ...TANCE. ...OF LEITH. ...ERCY."
+    anvil, anchor: The ring's still on it. Sef hangs their coat there.
+  tags: [indoors]

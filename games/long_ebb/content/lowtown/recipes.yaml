@@ -1,0 +1,40 @@
+baking:
+  title: baking
+  shop: lowtown.bakery
+  worker: lowtown.grete
+  uses: {common.flour: 1}
+  makes: {common.bread: 8}
+  every: 60
+  wage: 4
+broth:
+  title: topping up the pot
+  shop: lowtown.kettle
+  worker: lowtown.hob
+  uses: {common.mussels: 1}
+  makes: {common.broth: 5}
+  every: 60
+  wage: 2
+chandling:
+  title: trimming and bottling
+  shop: lowtown.chandlery
+  worker: lowtown.dov
+  makes: {common.twine: 1, common.nails: 1, common.lamp_oil: 1, common.lantern: 1}
+  every: 240
+rope:
+  title: laying rope
+  shop: lowtown.chandlery
+  worker: lowtown.dov
+  makes: {common.rope: 1, common.boots: 1}
+  every: 480
+satchels:
+  title: stitching a satchel
+  shop: lowtown.chandlery
+  worker: lowtown.dov
+  makes: {common.satchel: 1}
+  every: 480
+frames:
+  title: lashing a frame together
+  shop: lowtown.chandlery
+  worker: lowtown.dov
+  makes: {common.carrying_frame: 1}
+  every: 960

@@ -1,0 +1,26 @@
+clear_glass:
+  name: Clear Glass
+  summary: Edda's lamp needs a new lens. Whose name goes on it is another question.
+  lead: "Ivo Sand is making something in the glasshouse, out at the works, and hasn't what he needs to finish it."
+  stages:
+    gather:
+      journal: "Ivo needs two scoops of white sand from the outer ribs, and a jar of kelp ash, to make a lens for the stilt house."
+      hint: "The Sand Ribs are south along the shell road and out past the anchor field, at low water only. “Gather white sand” there, not grey. Ash is on the shelf in the glasshouse itself, or Wren can burn some."
+      at: flats.sand_ribs
+      advance: []
+    credit:
+      journal: "The lens is made. Ivo wants to put his mark on it. Wren Abbot's table in the cooling room might have something to say about that."
+      hint: "Talk to Wren, or “recall” in the cooling room. Then talk to Ivo and settle it."
+      at: works.cooling_room
+    ivo:
+      journal: "It went out with Ivo's mark. It's a beautiful lens. Wren packed it herself, and hasn't said anything."
+      ending: ivo's mark
+      do: [{pay: 12}, {give: works.tide_lens}, {warm: {by: 15, npc: works.ivo}}, {warm: {by: -15, npc: works.wren}}, {tell: {text: "Somebody still has to carry the lens out to Edda, on the stilts.", tone: notice}}]
+    wren:
+      journal: "There's a W in the rim. Ivo cut the first stroke, to show her how, and then went and stood outside."
+      ending: wren's mark
+      do: [{pay: 8}, {give: works.tide_lens}, {warm: {by: 30, npc: works.wren}}, {give: works.clear_disc}, {tell: {text: "Somebody still has to carry the lens out to Edda, on the stilts.", tone: notice}}]
+    both:
+      journal: "Two marks, side by side, his square and hers quick. They argued about the spacing for an hour. It was the happiest either of them has sounded."
+      ending: both marks
+      do: [{pay: 10}, {give: works.tide_lens}, {warm: {by: 15, npc: works.wren}}, {warm: {by: 10, npc: works.ivo}}, {tell: {text: "Somebody still has to carry the lens out to Edda, on the stilts.", tone: notice}}]

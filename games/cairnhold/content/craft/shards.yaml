@@ -1,0 +1,3 @@
+chip: {item: craft.chip, strength: 0.6}
+shard: {item: craft.shard, strength: 0.85}
+heart: {item: craft.heart, strength: 1.15}

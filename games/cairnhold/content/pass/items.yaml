@@ -1,0 +1,7 @@
+pelt:
+  name: wolf pelt
+  nouns: [fur, skin]
+  description: Thick and grey, with a winter's burrs in it. Somebody could make something of this.
+  bulk: 5
+  worth: 9
+  tags: [material, hide]

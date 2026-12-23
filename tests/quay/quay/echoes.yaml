@@ -1,0 +1,15 @@
+theft:
+  room: quay.mill
+  title: Hands in the flour
+  when: last winter
+  scene: [Bo lifts a sack onto a shoulder., Bo looks round and goes.]
+  act: common.stole
+  who: quay.bo
+  what: common.flour
+  refutes: [quay.blamed]
+faint:
+  room: quay.mill
+  title: Something older
+  when: long ago
+  scene: [A door shuts.]
+  needs: [{sense: {sense: eye}}]

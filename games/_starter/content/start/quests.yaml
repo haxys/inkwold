@@ -1,0 +1,14 @@
+lantern:
+  name: Wren's Lantern
+  summary: Wren has put a lantern down somewhere.
+  lead: Wren, in the clearing, has lost something.
+  stages:
+    begin:
+      journal: Wren's lantern can't be far. There are only two places to look.
+      hint: Go in, and have a look round the cabin.
+      advance: [{when: {has: start.lantern}, to: found}]
+    found:
+      journal: You have a tin lantern with a W on it.
+      hint: Talk to Wren.
+    returned: {journal: Wren has their lantern back., ending: returned}
+    kept: {journal: You have a lantern. Wren has the dark., ending: kept}

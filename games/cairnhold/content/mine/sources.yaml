@@ -1,0 +1,3 @@
+iron: {name: an iron face, room: mine.gallery, item: craft.iron_ore, verb: mine, holds: 8, every: 10}
+silver: {name: a silver seam, room: mine.seam, item: craft.silver_ore, verb: mine, holds: 3, every: 45, seconds: 6}
+ember: {name: a vein of Ember, room: mine.glow, item: craft.chip, verb: mine, holds: 2, every: 75, seconds: 8}

@@ -1,0 +1,29 @@
+adder:
+  name: ice adder
+  nouns: [snake]
+  description: White, thin and as long as you are. It should be too cold for it. It isn't.
+  pronouns: it
+  many: true
+  home: fen.pool
+wight:
+  name: barrow wight
+  nouns: [ghost, dead]
+  description: A tall man made of mail and dust. There's nobody in the helmet. It looks at you anyway.
+  pronouns: it
+  many: true
+  home: fen.chamber
+teal:
+  name: Mother Teal
+  short: Teal
+  description: "Nobody's mother. A wide hat, a wide stance, and the look of someone who has been right about something for years and got nothing for it."
+  pronouns: she
+  role: fen-wife
+  nouns: [mother, wife]
+  home: fen.stilts
+  dialogue: fen.teal
+  routine:
+    - {from: "06:00", at: fen.causeway, doing: "setting traps, and talking to the reeds"}
+    - {from: "10:00", at: fen.stilts, doing: watching the barrow from three windows}
+    - {from: "23:00", at: fen.stilts, doing: asleep facing the barrow, asleep: true}
+  idle:
+    - says “not yet” to somebody who isn't there

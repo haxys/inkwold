@@ -1,0 +1,33 @@
+first_well:
+  room: lowtown.pump_court
+  title: The first well
+  when: thirty-nine years ago
+  scene:
+    - Eleven people stand round a hole in grey mud. They are thin, and all of them are looking down it.
+    - "A girl of about nine, with a rope round her, calls up from the bottom: “It's wet.”"
+    - "“It's always wet,” says a man. “Is it salt?”"
+    - There is a long pause while she tastes it.
+    - "Then she laughs, and the sound comes up the hole before she does. A young woman with ink on her fingers writes something in a book."
+last_words:
+  room: lowtown.low_gate
+  title: A quarrel at the gate
+  when: three years ago
+  scene:
+    - "Tobias Reck, in good boots, holds a printed sheet up in the lamplight. “Eight hours, Sunny. It says eight.”"
+    - "Sunniva Arden doesn't look at the sheet. She is looking at the ground. “It's wrong. It's been wrong since spring. Give me till tomorrow and I'll take you myself.”"
+    - "“She's waiting on that sand tonight,” he says, and goes down the step whistling."
+    - Sunniva stands there. Then she takes a pole from beside the gate and runs after him.
+  act: common.warned
+  who: lowtown.sunniva
+  what: Tobias Reck
+  refutes: [lowtown.sunniva_hob, lowtown.sunniva_nessa, lowtown.sunniva_magda, lowtown.sunniva_marn]
+gate_closing:
+  room: lowtown.low_gate
+  title: Two men and a wheel
+  when: forty years ago
+  needs: [{sense: eye}]
+  scene:
+    - Night, and black water almost to the top of the wall. The lock gates are open, with a ship's lights coming through them.
+    - "A young man in a cap with a badge spins an iron wheel. “An hour,” somebody says behind him. “Clear the sill and we open up again.”"
+    - Past the gates, the sea floor hums.
+    - The wheel jumps out of his hands. He grabs it, and shouts, and holds up both palms.

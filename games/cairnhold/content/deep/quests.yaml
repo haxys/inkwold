@@ -1,0 +1,87 @@
+knocking:
+  name: Something Is Knocking
+  summary: Under the mountain something knocks three times, and waits, and knocks again.
+  lead: A gardener called Moss lives on the old road under the mine, below the flooded level, and has been listening to it for years.
+  stages:
+    go:
+      journal: >-
+        Something is digging, down past the Four Ways. It knocks three times and waits for an answer. Moss says that it is very old and very tired, and that when it broke through into the lake bed this winter it didn't even
+        look round. It is going the wrong way now. It is going towards the warm.
+      hint: North to the Four Ways, and east. You could break it. You could also give it a new order, if you know enough about smithing, binding or warding.
+      at: deep.works
+      advance:
+        - {when: {flag: digger_told}, to: told}
+        - {when: {flag: digger_broken}, to: broke}
+    told:
+      do: [{set: digger_told}]
+      shared: true
+      journal: The knocking has stopped. It was so regular that you keep hearing where it isn't.
+      hint: Tell Moss, in the Pale Garden, off the Under-Road to the west.
+      at: deep.garden
+      advance:
+        - {when: {flag: told_moss}, to: order}
+    broke:
+      do: [{set: digger_broken}]
+      shared: true
+      journal: The knocking has stopped. It was so regular that you keep hearing where it isn't.
+      hint: Tell Moss, in the Pale Garden, off the Under-Road to the west.
+      at: deep.garden
+      advance:
+        - {when: {flag: told_moss}, to: stopped}
+    stopped:
+      journal: You stopped the Digger. Moss boiled the kettle, and forgot, and boiled it again. They say that it is what they wanted. They say that it's just that nobody else ever knocked.
+      ending: the knocking stopped
+      do: [{pay: 100}, {give: deep.hammer}]
+    order:
+      journal: The Digger has a new order. It is putting a handrail on the long stair. Moss takes it a cup of tea every afternoon, and brings the cup back full, and says that isn't the point.
+      ending: a new order
+      do: [{pay: 60}, {give: deep.hammer}, {practise: {skill: craft.binding, amount: 40}}]
+seat:
+  name: What the Fire Sits On
+  summary: The Long Hearth has never gone out. Under the mountain there is a reason.
+  lead: Moss, who gardens under the mine, knows where the warm comes from. They won't say until the knocking stops.
+  stages:
+    find:
+      journal: East of the Digger's workings there is one more room. Moss has been as far as the door. They could feel it on their face. “It isn't a fire,” they said. “It's what fires are for.”
+      hint: Go north to the Four Ways, east through the workings, and east again. If the Digger is still at work, it won't mind you, unless you mind it.
+      at: deep.seat
+      advance:
+        - {when: {at: deep.seat}, to: choose}
+    choose:
+      journal: >-
+        There is a light in a hole in the floor, right under the Long Hearth. Everything warm in Cairnhold comes from it, and nobody up there knows. The Watch, the Lamplighters, the Delvers and the Owls would each
+        want something done about it. So would you, perhaps.
+      hint: You can go back to the Seat of the Fire and cover it over, and tell nobody. If you belong to a faction, ask whoever leads it about the fire. If you are of the third rank or higher there, you can then do what they would do.
+      at: deep.seat
+      advance:
+        - {when: {flag: seat_guarded}, to: guarded}
+        - {when: {flag: seat_carried}, to: carried}
+        - {when: {flag: seat_worked}, to: worked}
+        - {when: {flag: seat_secret}, to: secret}
+        - {when: {flag: seat_left}, to: left}
+    guarded:
+      journal: >-
+        You hung the old iron door, and barred it from this side, and sat down in front of it until somebody came to relieve you. The Watch was made to keep things out. It turns out that it was made to keep one thing in, and safe. There is
+        a list now. Your name is at the top.
+      ending: a door with a guard on it
+      do: [{pay: 100}, {give: watch.horn}, {standing: {faction: watch.watch, by: 120}}]
+    carried:
+      journal: >-
+        You held a wick to it, and it leaned over and took it, like someone taking your arm. You carried it up four hundred steps and out on to the moor with your coat round it. From every beacon on the hill you can see the next one.
+      ending: carried on
+      do: [{pay: 100}, {give: lamps.glass}, {standing: {faction: lamps.lamps, by: 120}}]
+    worked:
+      journal: >-
+        One tray a week, from the outside edge, and nobody steps over the line. Gudrun wrote it in the front of the book, and made every Delver sign it. When it was done she put your name down as the one who gets to say stop.
+      ending: a careful working
+      do: [{pay: 100}, {give: delve.hammer}, {standing: {faction: delve.delvers, by: 120}}]
+    secret:
+      journal: >-
+        You walked it six times with your eyes shut. Then you swept up after yourself. There is a warm road from the mine to the moor, and you know it, and now and then in the worst of the winter somebody will be brought along it, blindfold, and
+        not told.
+      ending: a thing worth knowing
+      do: [{pay: 100}, {give: owls.feather}, {standing: {faction: owls.owls, by: 120}}]
+    left:
+      journal: You put the stone back. It took you most of an hour, because it kept being warm on your hands and you kept stopping. You haven't told anybody. When people say that the Hearth has never gone out, you nod.
+      ending: left sleeping
+      do: [{pay: 100}, {give: craft.heart}, {give: craft.heart}, {practise: {skill: ways.warding, amount: 60}}]

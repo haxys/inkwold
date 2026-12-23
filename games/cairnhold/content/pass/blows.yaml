@@ -1,0 +1,17 @@
+bite:
+  name: bite
+  tell: bares its teeth and comes in low
+  hit: bite
+  force: 28
+leap:
+  name: leap
+  tell: sinks back on its haunches, all its weight behind it
+  hit: slam into
+  force: 38
+  block: false
+howl:
+  name: mauling
+  tell: plants its feet and draws a long breath, gathering itself
+  hit: maul
+  force: 50
+  shove: true

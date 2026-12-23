@@ -1,0 +1,24 @@
+patrol:
+  name: The Captain's List
+  giver: watch.stroud
+  goal: felled
+  lead: Captain Stroud, in the Watch House on the wall, has a list of what is wrong with the road, and it is in order.
+  asks:
+    - "Next on the list. {what}. Initial it when it's done."
+    - "{what}. I'd go myself. I've gone myself three nights running."
+    - "I've had a report of {what}. I've had it from someone at a run."
+  thanks:
+    - Thank you. That's crossed out. I do enjoy crossing out.
+    - Any injuries? Any that you're going to tell me about? No. Well done.
+    - Good. Sit for five minutes. That's an order. I don't get to give many nice ones.
+  tasks:
+    - {npc: pass.wolf, fewest: 1, most: 3, at: pass.thicket, each: [{pay: 11}]}
+    - {npc: fen.adder, fewest: 2, most: 4, at: fen.pool, each: [{pay: 7}]}
+    - {npc: wood.thief, fewest: 1, most: 3, at: wood.camp, each: [{pay: 16}]}
+    - {npc: mere.reedling, fewest: 1, most: 3, at: mere.reeds, each: [{pay: 14}]}
+    - {npc: mere.pike, fewest: 1, most: 2, at: mere.mill, when: {bested: mere.reedling}, each: [{pay: 24}]}
+    - {npc: heights.hound, fewest: 1, most: 3, at: heights.snowfield, when: {visited: heights.snowfield}, each: [{pay: 26}]}
+    - {npc: moor.reaver, fewest: 1, most: 3, at: moor.camp, when: {visited: moor.camp}, each: [{pay: 36}]}
+    - {npc: moor.ram, fewest: 1, most: 2, at: moor.stones, when: {visited: moor.stones}, each: [{pay: 34}]}
+    - {npc: deep.louse, fewest: 1, most: 3, at: deep.sump, when: {visited: deep.sump}, each: [{pay: 28}]}
+  do: [{standing: {faction: watch.watch, by: 9}}]

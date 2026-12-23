@@ -1,0 +1,39 @@
+ozzie:
+  name: Ozzie Tull
+  nouns: [watchman, janitor]
+  role: night watchman
+  description: Seventy, with a flashlight as long as his forearm. He sweeps where he's going and then walks on it.
+  pronouns: he
+  home: station.lobby
+  dialogue: station.ozzie
+  parting:
+    - "I'll get on. If I stop too long, something starts."
+    - "Well. That floor won't be frightened of itself."
+  idle: [shines his flashlight at a light, "says “Evening” to an empty chair, and waits a polite moment"]
+  routine:
+    - {from: "23:00", at: station.lobby, doing: sweeping round the desk}
+    - {from: "01:30", at: station.kitchen, doing: looking into the coffee pot}
+    - {from: "02:30", at: station.hall, doing: trying each door once}
+    - {from: "04:00", at: station.lobby, asleep: true, doing: asleep with his eyes open}
+lou:
+  name: Lou Bascom
+  nouns: [engineer]
+  role: engineer
+  description: A big man folded into an armchair. He has slept out here since the spring of 1961. His hand hangs down beside the breaker, a few inches off it, and never touches it.
+  pronouns: he
+  home: station.transmitter
+  dialogue: station.lou
+  idle: [hums along with the transmitter and stops when he notices, says a time in his sleep]
+midge:
+  name: the voice
+  nouns: [midge, tansey, woman, host, voice]
+  role: nights, 1954 to
+  description:
+    - You can't look at her. You can look at the chair, and she's where you aren't looking. There's a pencil in her hair.
+    - when: {on_shift: {after: 340}}
+      text: She keeps glancing at the clock. She has something to finish and she's running out of night.
+  pronouns: she
+  home: station.studio
+  dialogue: station.midge
+  visible: [{on_shift: {}}, {any: [{signal: 40}, {on_shift: {after: 340}}]}]
+  idle: [turns over a sheet of paper that isn't there, leans to the microphone and takes a breath]

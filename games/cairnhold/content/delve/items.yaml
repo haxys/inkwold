@@ -1,0 +1,8 @@
+board:
+  name: tally board
+  nouns: [board, tags]
+  description: Thirty-one brass tags, and some writing in chalk on the back. You have been carrying it with the writing against your chest, so that it doesn't rub off.
+  bulk: 5
+apron: {name: delver's apron, nouns: [apron], description: "Leather to the knee, with a pocket for everything and a bigger one for lunch. It has been burned in all the right places.", bulk: 6, worth: 90, tags: [armour], wear: body, lends: {armour: 14, capacity: 20, craft: 2}}
+pick: {name: overman's pick, nouns: [pick, weapon], description: "Steel, and balanced by somebody who thought about your wrists.", bulk: 5, worth: 160, tags: [weapon], wear: main hand, lends: {power: 17, craft: 3}}
+hammer: {name: careful hammer, nouns: [hammer, weapon], description: "The head is warm. It has a white line painted round it, and it doesn't like to go past where you meant.", bulk: 5, worth: 320, tags: [weapon], wear: main hand, lends: {power: 19, craft: 8, fire: 4}}

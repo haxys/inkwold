@@ -1,0 +1,21 @@
+lockbox: {name: The Iron Locker, at: hold.hearth, chest: hold.lockbox, summary: By the benches., price: 15, days: 30, holds: 20}
+loft: {name: The Loft, at: hold.hearth, rooms: [hold.loft], summary: One warm room over the fire., price: 40, days: 30, holds: 40}
+weavers:
+  name: The Weaver's House
+  at: hold.lane
+  rooms: [hold.weavers, hold.weavers_cellar]
+  summary: Two rooms and a great many shelves.
+  price: 90
+  days: 30
+  holds: 100
+muster:
+  name: The Muster Hall
+  at: hold.yard
+  rooms: [hold.muster, hold.armoury]
+  summary: Room for a whole guild.
+  price: 200
+  days: 30
+  holds: 200
+red: {name: The Red Stall, at: hold.row, chest: hold.red_stall, summary: "To sell from, whether you are there or not.", price: 60, days: 30, holds: 30}
+blue: {name: The Blue Stall, at: hold.row, chest: hold.blue_stall, summary: "To sell from, whether you are there or not.", price: 60, days: 30, holds: 30}
+green: {name: The Green Stall, at: hold.row, chest: hold.green_stall, summary: "To sell from, whether you are there or not.", price: 60, days: 30, holds: 30}

@@ -1,0 +1,13 @@
+packet:
+  name: sealed packet
+  nouns: [packet, parcel]
+  description: Flat, light, and wrapped in a page of somebody's sheet music. There is no name on it. You are supposed to remember.
+  bulk: 1
+case:
+  name: tin case
+  nouns: [case, tin, box]
+  description: Thin tin with an owl scratched in the lid. Inside, in straw, are twelve small bottles. The label is in a southern hand. “For the lung-fever. One spoon. Forbidden to be carried north without a stamp.” There is no stamp.
+  bulk: 3
+mask: {name: owl mask, nouns: [mask], description: "Grey felt, two holes, and a great many real feathers. With it on, you are nobody that anyone could describe.", bulk: 0, worth: 70, tags: [armour], wear: head, lends: {stealth: 22, armour: 2}}
+hook: {name: bale hook, nouns: [hook, knife, weapon], description: "For moving sacks in the dark. It has moved other things. The grip is worn to the shape of a small hand.", bulk: 1, worth: 150, tags: [weapon], wear: main hand, lends: {power: 14, stealth: 14}}
+feather: {name: great owl's feather, nouns: [feather, necklace], description: "One long flight feather on a black cord. You can't hear it when you wave it. You can't hear yourself, either.", bulk: 0, worth: 320, tags: [armour], wear: neck, lends: {stealth: 25, ambush: 0.5, haggle: 6}}

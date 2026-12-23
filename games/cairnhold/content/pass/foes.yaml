@@ -1,0 +1,9 @@
+wolf:
+  npc: pass.wolf
+  health: 95
+  armour: 2
+  blows: [pass.bite, pass.bite, pass.leap, pass.howl]
+  pause: 6
+  wary: 12
+  notices: lifts its head and looks straight at you
+  spoils: [{item: pass.pelt}]

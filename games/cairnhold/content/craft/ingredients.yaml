@@ -1,0 +1,15 @@
+frostwort: {item: craft.frostwort, traits: [craft.mending, craft.breath, craft.bane]}
+redcap: {item: craft.redcap, traits: [craft.bane, craft.heavy_hand, craft.slow_rot]}
+hearthmoss: {item: craft.hearthmoss, traits: [craft.mending, craft.kindling, craft.deft_hands]}
+silverleaf: {item: craft.silverleaf, traits: [craft.quiet, craft.silver_tongue, craft.breath]}
+wolfs_tongue: {item: craft.wolfs_tongue, traits: [craft.quiet, craft.stoneskin, craft.slow_rot]}
+emberroot: {item: craft.emberroot, traits: [craft.kindling, craft.heavy_hand, craft.broad_back]}
+cragmint: {item: craft.cragmint, traits: [craft.breath, craft.deft_hands, craft.silver_tongue]}
+bog_cotton: {item: craft.bog_cotton, traits: [craft.mending, craft.quiet, craft.broad_back]}
+stonecrop: {item: craft.stonecrop, traits: [craft.stoneskin, craft.broad_back, craft.breath]}
+grave_dust: {item: craft.grave_dust, traits: [craft.slow_rot, craft.kindling, craft.stoneskin]}
+venom_sac: {item: craft.venom_sac, traits: [craft.bane, craft.slow_rot, craft.deft_hands]}
+comb: {item: craft.comb, traits: [craft.mending, craft.silver_tongue, craft.heavy_hand]}
+marshlight: {item: craft.marshlight, traits: [craft.kindling, craft.quiet, craft.bane]}
+pale_cap: {item: craft.pale_cap, traits: [craft.stoneskin, craft.deft_hands, craft.mending]}
+moor_thyme: {item: craft.moor_thyme, traits: [craft.breath, craft.heavy_hand, craft.silver_tongue]}

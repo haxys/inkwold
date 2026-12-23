@@ -1,0 +1,53 @@
+scorch:
+  name: scorch
+  skill: ways.flame
+  summary: It burns one thing, whatever it is wearing.
+  gesture: cup a light in both hands
+  cost: 20
+  harm: 15
+  verb: scorch
+  known: true
+mend:
+  name: mend
+  skill: ways.warding
+  summary: It gives back Health and clears venom.
+  gesture: press a glowing palm to the hurt
+  cost: 25
+  seconds: 2
+  mends: 25
+  known: true
+flare:
+  name: flare
+  skill: ways.flame
+  summary: It burns everything here that means you harm.
+  gesture: throw both arms wide
+  cost: 40
+  seconds: 3
+  harm: 20
+  verb: sear
+  everyone: true
+snap:
+  name: snap
+  skill: ways.flame
+  summary: It takes all the heat out of something at once, and stops any blow it was about to throw.
+  gesture: close a fist on the air
+  cost: 25
+  seconds: 1
+  harm: 6
+  verb: chill
+  breaks: true
+shell:
+  name: shell
+  skill: ways.warding
+  summary: Ember settles over you like a second coat.
+  gesture: draw a slow circle in the air
+  cost: 30
+  lends: {armour: 20, warmth: 20}
+  minutes: 24
+hush:
+  name: hush
+  skill: ways.warding
+  summary: It makes a creature forget why it was angry.
+  gesture: hold out an open hand
+  cost: 35
+  calms: true

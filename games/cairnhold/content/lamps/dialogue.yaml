@@ -1,0 +1,190 @@
+perrin:
+  start:
+    - {when: {quest: {quest: lamps.wayside, stage: say}}, go: lit}
+    - {when: {quest: {quest: lamps.beacons, stage: turn}}, go: turn}
+    - {when: {member: lamps.lamps}, go: ours}
+    - {when: [{quest_done: lamps.wayside}, {standing: {faction: lamps.lamps, at_least: 30}}], go: offer}
+    - {when: {not: {standing: {faction: lamps.lamps, at_least: -40}}}, go: cold}
+    - {when: {quest: lamps.wayside}, go: during}
+    - {go: hello}
+  nodes:
+    hello:
+      say: Oh! You came up the ladder! Nobody comes up the ladder. Mind the hole. Do you want to see a map? It's a very sad map.
+      options:
+        - text: What do you do up here?
+          go: what
+        - text: Why is it sad?
+          go: map
+        - text: Is there any work going?
+          do: [{offer_work: {}}]
+        - text: I took a wrong turning.
+    what:
+      say: >-
+        Lamplighters! There was one of us for every mile. You'd be out in the snow, and you'd be done for, and then there would be a light, and you'd think “well, I'll get to that one.” And then there'd be another. That's all it ever was. Wenna keeps the big lamp. We do the
+        little ones. By “we” I mean me and Tib.
+      options:
+        - text: Where do I start?
+          go: map
+        - text: The Delvers want to dig it out of the rock.
+          go: delvers
+        - text: That's kind.
+    delvers:
+      say: I know. And they're not bad people, and they are cold. But it isn't coal. It leans. Have you ever had coal lean on you?
+      options:
+        - text: Where do I start?
+          go: map
+        - text: I'll think about that.
+    map:
+      say: Because it's black. These three. The switchbacks, the wood path, the old barrow. If those three were lit you could walk home from anywhere in this valley, in the dark, and never once be out of sight of one. It wouldn't take much. It would take a bit of you, that's all. It grows back.
+      options:
+        - text: I'll light them.
+          when: {not: {quest: lamps.wayside}}
+          do: [{begin: lamps.wayside}]
+          go: go
+        - text: Perhaps another time.
+    go:
+      say: Hold your hand round the wick, and think about somebody being late. That's how I do it. Tib thinks about soup.
+    during:
+      say: I keep looking out of the window. I can see where they'd be.
+      options:
+        - text: Remind me where they are.
+          go: map
+        - text: Is there any work going?
+          do: [{offer_work: {}}]
+        - text: Keep looking.
+    lit:
+      say: I saw them. One, two, and then I couldn't look, and then Tib said “three”. Here. You do the pins. I'm not crying, I've got wax in my eye.
+      options:
+        - text: You do one.
+          do: [{set: lamps_told}]
+          go: offer
+        - text: (Put in the pins.)
+          acts: puts three white pins in the map
+          do: [{set: lamps_told}]
+          go: offer
+    offer:
+      say: Would you like to be one of us? There's no hall, and no money, and the hat's awful. But you'd have your name on a taper. You couldn't be a Delver as well. I wouldn't mind. I think that the lamps would.
+      options:
+        - text: Yes, please.
+          do: [{join_faction: lamps.lamps}]
+          go: welcome
+        - text: Is there any work going?
+          do: [{offer_work: {}}]
+        - text: Not just now.
+    welcome:
+      say: That's three of us! That's a third more! No, it's half as many again. Tib! We're half as many again!
+    cold:
+      say: Hello. I heard that you've been helping them dig. I'm not angry. It's only that it's gone a bit dim in here since you came up. You could do the rounds for me. It might come back.
+      options:
+        - text: I'll do the rounds.
+          do: [{offer_work: {}}]
+        - text: I'll go down.
+    ours:
+      say:
+        - {when: {member: {faction: lamps.lamps, rank: 5}}, text: "It leaned before you were up the ladder. It always does, now. I put the kettle on when it leans."}
+        - {when: {member: {faction: lamps.lamps, rank: 3}}, text: "Come and see! There's a grey one by the lake, and I didn't put it there. Somebody just went."}
+        - {when: {not: {member: {faction: lamps.lamps, rank: 3}}}, text: "Hello, hello. Mind the hole. You're doing so well with the hole."}
+      options:
+        - text: Is there any work going?
+          do: [{offer_work: {}}]
+        - text: What are the pins in the wall, off the edge of the map?
+          about: [beacons, beacon, moor, edge, pins]
+          when: {not: {quest: lamps.beacons}}
+          go: beacons
+        - text: I've found what the fire sits on.
+          about: [seat, fire, deep]
+          when: {quest: {quest: deep.seat, stage: choose}}
+          go: seat
+        - text: I only came up to be warm.
+    beacons:
+      say: The First, the Second and the Last. They're on the moor. There's another side to the hill, you know, and there were people on it, and in the bad winter somebody here worked out how much it cost to keep those three going. So we stopped. I've got the piece of paper. It's a very good sum. It's all correct.
+      options:
+        - text: I'll light them again.
+          do: [{begin: lamps.beacons}]
+          go: beacons2
+        - text: That was a long time ago.
+    beacons2:
+      say: Would you? They're big. Thirty apiece, at least. Take something blue to drink. And the last one turns. It'll want to know which way to look. You can tell me, when you've seen what's out there.
+    turn:
+      say: There's a glow on the ceiling that wasn't there. That's them. That's all three. So which way is it facing?
+      options:
+        - text: North. For whoever is still out there.
+          do: [{set: beacon_north}]
+          go: north
+        - text: South. This town has been dark long enough.
+          do: [{set: beacon_south}]
+          go: south
+        - text: What would you do?
+          go: would
+    would:
+      say: North. But I'm an idiot. Ask anybody. If it brings trouble, it won't be me who has to stand in the gate. That's a real thing, and I don't like to forget it.
+      options:
+        - text: North, then.
+          do: [{set: beacon_north}]
+          go: north
+        - text: South.
+          do: [{set: beacon_south}]
+          go: south
+        - text: I need to think.
+    north:
+      say: North. Oh, good. Oh dear. We'll need more beds.
+    south:
+      say: South. No, that's fair. They've earned it. They'll be so pleased. I'll just leave the other pin in, though. If you don't mind. In case.
+    seat:
+      say:
+        - Under the Hearth? All this time? And there are hands on the walls, held open? Then it was meant to be carried. You don't hold your hand out like that to keep something. One wick, and then the next, and then the next, right up on to the moor. It wouldn't be any smaller. That's the thing about fire. You can give it away and still have it.
+        - {when: {member: {faction: lamps.lamps, rank: 3}}, text: "You'd know how. You've the hands for it. Would you?"}
+        - {when: {not: {member: {faction: lamps.lamps, rank: 3}}}, text: "I'd be frightened for you, though, if you tried it now. Once you're a Trimmer, you'd know how to hold it."}
+  topics:
+    - words: [path, way, across, contest]
+      say:
+        - {when: {holds: {contest: hold.lines, faction: lamps.lamps}}, text: "Have you seen it? From the Cairn, up, and up, and over! There's a scarf on the last one. That's mine. I'm cold, and I don't care!"}
+        - {when: {holds: {contest: hold.lines, faction: delve.delvers}}, text: "They've got their hoist going. It's very clever. It's a box. In the dark. I'm told that you ring a bell."}
+        - {when: {not: {any: [{holds: {contest: hold.lines, faction: lamps.lamps}}, {holds: {contest: hold.lines, faction: delve.delvers}}]}}, text: "There was a path once, over the top, with a lamp at every turn. I've got the lamps! I've only got two hands. If enough people helped, we could light it in a week."}
+    - words: [wenna, lamp]
+      say: She taught me. She says that I burn too fast. She's right! It's lovely!
+    - words: [delvers, gudrun, mine]
+      say: I took them a cake. We had a very nice argument.
+    - words: [hallin, house, coldhouse]
+      say:
+        - {when: {quest_done: hold.lamp}, text: "I took the question mark off that pin. Wenna told me about it. I had to go and sit with the tomatoes."}
+        - {when: {not: {quest_done: hold.lamp}}, text: "There's something up there. It isn't on the list. On a clear night I can nearly see it, and it can nearly see me."}
+    - words: [eyebrows]
+      say: They come back.
+  unknown: I don't know! Isn't that nice?
+tib:
+  start: hello
+  nodes:
+    hello:
+      say: Don't touch Gerald, he's nearly ripe. What do you need?
+      options:
+        - text: Is there anything put by for me?
+          go: issue
+        - text: Are those tomatoes?
+          go: tomatoes
+        - text: What's on the bench?
+          go: bench
+    issue:
+      say: Perrin wraps them. It takes for ever. There's always a bow.
+      do:
+        - if:
+            when: [{member: {faction: lamps.lamps, rank: 2}}, {not: {flag: lamps_taper}}]
+            then: [{set: lamps_taper}, {give: lamps.taper}, {say: "That's your taper. It's got your name on. I did the writing, with a pin, so if it's spelled wrong, it isn't."}]
+        - if:
+            when: [{member: {faction: lamps.lamps, rank: 4}}, {not: {flag: lamps_robe}}]
+            then: [{set: lamps_robe}, {give: lamps.robe}, {say: "And that's a Keeper's robe. It's yellow. I'm sorry. It's traditional."}]
+            else:
+              - if:
+                  when: {flag: lamps_robe}
+                  then: [{say: "That's the lot. Would you like a tomato? You can't have one. But would you?"}]
+                  else: [{say: "There's a robe that comes with being a Keeper. I'd enjoy the time before that, if I were you."}]
+    tomatoes:
+      say: Gerald, Little Gerald, and Moira. It's warm up here, with the lamp under. Perrin says it's a waste. Then Perrin eats one.
+    bench:
+      say: Have a look. “Wares.” You can use the still, too, and the table. Just move the vine. Say sorry to the vine.
+  topics:
+    - words: [perrin, ash]
+      say: They'd give you their own coat. Then I have to find them another coat.
+    - words: [lamps, mend]
+      say: They're all mended. They just need somewhere to be.
+  unknown: Ask Moira.

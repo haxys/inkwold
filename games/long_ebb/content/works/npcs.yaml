@@ -1,0 +1,137 @@
+marn:
+  name: Marn Holloway
+  nouns: [overseer, manager]
+  role: runs the Works
+  description:
+    - Broad and well-pressed, with small tidy hands. He asks after your family, and writes it down.
+    - when: {time: {after: "20:00", before: "23:59"}}
+      text: He looks tired, and older, and annoyed that you can tell.
+  pronouns: he
+  home: works.counting_room
+  traits: [voice, trader, exact, panhand]
+  bonds: {works.cal: -20, hill.crane: 35, lowtown.dov: 20, works.ivo: 15, works.bettany: -10, works.sef: -15}
+  dialogue: works.marn
+  parting:
+    - "You'll forgive me. Somebody has stopped raking, and I can hear it."
+    - "Well, this has been splendid. I really must."
+  idle: [sharpens a pencil that is already sharp, {does: looks down through the window and moves his lips as he counts, at: works.counting_room}]
+  needs:
+    hunger: {per_hour: 8, go: lowtown.kettle, when: {stocks: {shop: lowtown.kettle, item: common.broth}}, doing: eating alone at a table for six, do: [{consume: {shop: lowtown.kettle, item: common.broth}}]}
+  routine:
+    - {from: "06:30", at: works.counting_room, doing: going over the orders}
+    - {from: "11:00", at: works.panside, doing: walking the line with his hands behind him}
+    - {from: "13:00", at: works.counting_room, doing: going over the orders again}
+    - {from: "19:00", at: hill.moot_hall, doing: sitting where he can see who else comes}
+    - {from: "21:30", at: works.counting_room, asleep: true, doing: asleep at the desk}
+ivo:
+  name: Ivo Sand
+  nouns: [glassblower, glassmaker]
+  role: glassblower
+  description: Barrel-chested, no eyebrows. He speaks in short bursts, from a life spent saving breath.
+  pronouns: he
+  home: works.glasshouse
+  traits: [voice, trader, panhand]
+  bonds: {works.wren: 40, works.marn: 5, works.sef: 30, flats.edda: 20}
+  dialogue: works.ivo
+  parting:
+    - "Glass is ready. Won't wait. Off."
+    - "Got to go. Heat."
+  idle: [{does: turns the pipe and watches the glow sag and recover, at: works.glasshouse}, {does: spits on the floor to hear it hiss, at: works.glasshouse}]
+  needs:
+    hunger: {per_hour: 9, go: lowtown.kettle, when: {stocks: {shop: lowtown.kettle, item: common.broth}}, doing: drinking broth without blowing on it, do: [{consume: {shop: lowtown.kettle, item: common.broth}}]}
+  routine:
+    - {from: "05:00", at: works.glasshouse, doing: gathering glass on the end of a pipe}
+    - {from: "19:30", at: lowtown.kettle, doing: humming with his eyes shut}
+    - {from: "22:00", at: works.glasshouse, asleep: true, doing: asleep in the warm}
+wren:
+  name: Wren Abbot
+  nouns: [apprentice]
+  role: apprentice glassblower
+  description: Nineteen, burnt fingertips, a notebook in every pocket. She looks through things before she looks at them.
+  pronouns: she
+  home: works.cooling_room
+  traits: [voice, poor, panhand, exact]
+  bonds: {works.ivo: 25, works.bettany: 20, lowtown.lune: 40, hill.venn: 15}
+  dialogue: works.wren
+  parting:
+    - "Oh, no, what time is it? I left something hot."
+    - "I've got to go, it's nearly the right temperature. Tell me later?"
+  idle: [holds something up to the light that you can't see, writes down a number and underlines it twice]
+  needs:
+    hunger: {per_hour: 9, go: lowtown.bakery, when: {stocks: {shop: lowtown.bakery, item: common.bread}}, doing: eating bread and reading, do: [{consume: {shop: lowtown.bakery, item: common.bread}}]}
+  routine:
+    - {from: "06:00", at: works.glasshouse, doing: feeding the furnace}
+    - {from: "14:00", at: works.cooling_room, doing: working at something of her own}
+    - {from: "20:00", at: works.kiln_roof, doing: looking at the lamp out on the flats}
+    - {from: "22:30", at: works.cooling_room, asleep: true, doing: asleep beside the tunnels}
+bettany:
+  name: Bettany Roe
+  nouns: [panswoman, boiler]
+  role: boils the salt
+  description: Strong and short, with eyes red from steam. She talks to you with her back turned, because the pans won't wait.
+  pronouns: she
+  home: works.workers_row
+  traits: [voice, poor, panhand, parent]
+  bonds: {works.cal: 70, works.marn: -35, lowtown.grete: 10, lowtown.nessa: -10, hill.pike: 30}
+  dialogue: works.bettany
+  parting:
+    - "That's my pan. I've got to go."
+    - "I can't stand here. I'd like to, but I can't."
+  idle: [{does: draws a rake through the pan and leaves a clean black line, at: works.pans}, wipes her eyes and makes it worse]
+  needs:
+    hunger: {per_hour: 10, go: lowtown.bakery, when: {stocks: {shop: lowtown.bakery, item: common.bread}}, doing: buying bread and counting what's left, do: [{consume: {shop: lowtown.bakery, item: common.bread}}]}
+  routine:
+    - {from: "05:00", at: works.boiling_shed, doing: raking salt out of the steam}
+    - {from: "17:00", at: works.sluice, doing: leaning on a wheel that won't turn}
+    - {from: "18:30", at: works.workers_row, doing: sitting on the step}
+cal:
+  name: Cal Roe
+  nouns: [hauler, carrier]
+  role: carries for the Works
+  description:
+    - A big gentle man with a yoke mark across his shoulders. He gets out of the way of people half his size.
+    - when: {not: {flag: cal_swore}}
+      text: His cuffs are white at the seams.
+  pronouns: he
+  home: works.workers_row
+  traits: [voice, poor, panhand, parent, discreet]
+  bonds: {works.bettany: 80, works.marn: -30, lowtown.grete: 35, lowtown.jory: 25, landing.oda: 10}
+  dialogue: works.cal
+  parting:
+    - "Well, I'd better be off. I'll be out of your way."
+    - "Sorry. It gets heavier if I stand still. I'll see you about."
+  idle: [shifts his load from one shoulder to the other, rubs at his cuffs with a thumb]
+  needs:
+    hunger: {per_hour: 9, go: lowtown.kettle, when: {stocks: {shop: lowtown.kettle, item: common.broth}}, doing: eating quickly, do: [{consume: {shop: lowtown.kettle, item: common.broth}}]}
+  routine:
+    - {from: "05:30", at: works.boiling_shed, doing: loading salt}
+    - {from: "07:00", at: landing.weighhouse, doing: waiting to be weighed}
+    - {from: "09:00", at: works.cullet_yard, doing: resting his load}
+    - {from: "09:45", at: lowtown.bakery, doing: stacking sacks}
+    - {from: "11:00", at: works.boiling_shed, doing: loading salt}
+    - {from: "12:30", at: landing.weighhouse, doing: waiting to be weighed}
+    - {from: "14:30", at: works.cullet_yard, doing: resting his load}
+    - {from: "15:15", at: lowtown.bakery, doing: stacking sacks}
+    - {from: "16:30", at: works.boiling_shed, doing: loading salt}
+    - {from: "18:00", at: landing.weighhouse, doing: waiting to be weighed}
+    - {from: "19:30", at: works.workers_row, doing: doing a sum on a slate}
+sef:
+  name: Sef Dunmore
+  nouns: [smith, blacksmith]
+  role: smith
+  description: Built like a door. Sef has burned off their own sleeves so often they've stopped sewing them on.
+  pronouns: they
+  home: works.smithy
+  traits: [voice, trader, seawise]
+  bonds: {works.ivo: 30, works.marn: -20, wreck.maar: 35, hill.fenn: 20}
+  dialogue: works.sef
+  parting:
+    - "Right. Iron's cooling."
+    - "That's me. If it breaks, bring it."
+  idle: [{does: strikes the anvil once for the sound of it, at: works.smithy}, {does: reads a bit of a name off a plate and puts it back, at: works.smithy}]
+  needs:
+    hunger: {per_hour: 10, go: lowtown.kettle, when: {stocks: {shop: lowtown.kettle, item: common.broth}}, doing: on a second bowl, do: [{consume: {shop: lowtown.kettle, item: common.broth, count: 2}}]}
+  routine:
+    - {from: "06:30", at: works.smithy, doing: beating a hatch cover into a door}
+    - {from: "19:00", at: wreck.galley, doing: eating with the Captain}
+    - {from: "21:30", at: works.smithy, doing: banking the fire}

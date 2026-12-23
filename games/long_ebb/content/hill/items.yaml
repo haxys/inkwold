@@ -1,0 +1,32 @@
+true_table:
+  name: true tide table
+  nouns: [table, true table]
+  description: Handwritten, folded small. Aldous Venn's figures, not the ones he prints.
+  text: "SAFE HOURS, SIX AND THREE QUARTERS, and falling. At the foot: I am sorry. A.V."
+  bulk: 0
+  tags: [keepsake]
+false_table:
+  name: printed tide table
+  nouns: [table]
+  description: Crisp and official. You could cut yourself on it.
+  text: "SAFE HOURS, EIGHT. By order of the Tide Office."
+  bulk: 0
+stair_key:
+  name: iron stair key
+  nouns: [key]
+  description: As long as your forearm, with the closed gate on the bow. Isaura Crane wore it under her coat for six years.
+  tags: [keepsake]
+samphire_tonic:
+  name: bottle of tonic
+  nouns: [tonic, medicine]
+  description: Green, bitter, and by Dr. Pike's account mostly hope.
+harbour_works:
+  name: Harbour Works, volume three
+  nouns: [book, volume]
+  description: The missing book. It falls open by itself at a plate of a wall under the sea, with gates in it.
+  text: "“The Sill shall exclude the tide for so long as the pumps be kept, and no longer.”"
+  bulk: 3
+  tags: [keepsake]
+brass_sextant:
+  name: brass sextant
+  description: The real thing, and somebody has used it for its purpose.

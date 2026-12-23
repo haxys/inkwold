@@ -1,0 +1,4 @@
+# Callers wait here when nobody has them on the line. No player can walk to it.
+exchange:
+  name: The Exchange
+  description: Wires, in the rain, between here and everybody.

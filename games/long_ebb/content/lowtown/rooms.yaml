@@ -1,0 +1,244 @@
+market:
+  name: Market
+  description:
+    - >-
+      Stalls stand in the ribs of a barge turned upside down, so that trading happens inside
+      something like a whale. The paving is ballast stone from nine countries. Everyone
+      passes through here twice a day, and says so.
+    - when: {time: {after: "20:00", before: "05:30"}}
+      text: The stalls are sheeted. A cat has the place to itself.
+    - when: {flag: {name: course, is: open, on: world}}
+      text: Half the stalls have been lashed to empty casks. Nobody mentions it. They just step up.
+    - when: {in_force: common.quiet_market}
+      text: A board says QUIET MARKET, and people are managing it by raising their eyebrows.
+  exits:
+    north: {to: landing.causeway, label: the causeway}
+    east: {to: lowtown.bakery, label: the bakery}
+    west: {to: lowtown.kettle, label: the Kettle}
+    south: lowtown.net_lane
+  details:
+    sound: Six people telling each other prices, and under them the boards, which creak in the order people walk on them.
+    ribs, barge: Oak, black with age. Somebody has painted a constellation between two of them, upside down.
+    paving, ballast stone, stone: >-
+      Pink granite, green slate, one square of marble. Ships carried it to be heavy, and threw
+      it out to be light.
+  stock: [lowtown.notice_board]
+bakery:
+  name: Moll's Bakery
+  description:
+    - >-
+      The oven was a ship's boiler, and the whole room leans towards its warmth. Loaves cool on
+      the rungs of a ladder laid flat. A set of scales stands in the window where anybody
+      passing can see it.
+    - when: {not: {stocks: {shop: lowtown.bakery, item: common.bread}}}
+      text: The ladder is empty. A few people are standing about as if it might not stay that way.
+    - when: {sense: hand}
+      text: You put a hand flat on the flour bin without thinking. It is too cool, and it drags. Flour shouldn't drag.
+  exits:
+    west: lowtown.market
+    east: lowtown.back_lane
+  details:
+    oven, boiler: CONSTANCE No. 2, says the plate. Grete says No. 1 blew up, so she got the good one.
+    scales, set of scales: New, and polished. You don't put scales in a window unless someone has said something.
+    flour bin, bin: >-
+      Rub the flour between finger and thumb. Most of it is silk. Some of it is not flour.
+  tags: [indoors]
+kettle:
+  name: The Kettle
+  description:
+    - >-
+      A low room built round a steamship's funnel, which now draws the smoke from one enormous
+      pot. Benches curve round it. Nobody comes in here to be alone, and Hob Tarrant sees to it
+      that nobody is.
+    - when: {time: {after: "18:00", before: "23:00"}}
+      text: It is full, and everybody in it is explaining something.
+    - when: {sense: ear}
+      text: The funnel carries voices. Stand on this side and you can hear the far bench perfectly.
+  exits:
+    east: lowtown.market
+    south: lowtown.pump_court
+    west: works.workers_row
+  details:
+    sound: Spoons, and somebody not quite lowering their voice. It stops when you turn your head and starts again when you turn it back.
+    funnel: Three bands of red paint, and a dent where a gull is said to have hit it in a gale.
+    pot, enormous pot: It has not been empty since the town had a name. Hob adds to it. He does not subtract.
+    benches, bench: Lifeboat thwarts. The numbers are still on them.
+  tags: [indoors]
+pump_court:
+  name: Pump Court
+  description:
+    - >-
+      Six doors face an iron pump in a square of worn flags. The walls here are crusted white
+      from knee height to the eaves, and nobody has ever scrubbed them, because this is where
+      people come to remember.
+    - when: {time: {after: "06:00", before: "09:00"}}
+      text: Buckets are queueing. Their owners have gone to talk.
+  exits:
+    north: lowtown.kettle
+    east: lowtown.net_lane
+    south: lowtown.washhouse
+    west: lowtown.chapel
+  details:
+    walls, crusted walls, white crust, crust, salt: >-
+      Memory salt. Touch it and wait. Type “recall” to see what it has kept, and “recall” with a
+      number to watch.
+    pump, iron pump: The handle is brass from being held. The water is sweet, which still surprises the older people.
+    doors, door: All painted different blues, the colour nobody had to buy.
+  actions:
+    pump:
+      label: Work the pump
+      aliases: [drink]
+      do: [{tell: "Three dry gasps, then water, cold enough to feel in your teeth. There is a faint taste behind the sweetness."}, {set: tasted_the_pump}]
+net_lane:
+  name: Net Lane
+  description: >-
+    Nets hang across the lane from one side to the other, so that you walk in a green moving
+    shade. There are no fish to catch. The nets are for gardens, hammocks, shopping, and holding
+    roofs on, and because Perrin cannot stop making them.
+  exits:
+    north: lowtown.market
+    west: lowtown.pump_court
+    east: lowtown.chandlery
+    south: lowtown.ropewalk
+  details:
+    nets, net: Each has one mesh that is a different size. Perrin says it's so the luck can get out. It's so he can tell whose work it is.
+    roofs: Pegged down like tents. The wind comes over the flats with nothing to slow it.
+chandlery:
+  name: Kessler's Chandlery
+  description:
+    - >-
+      Everything a ship would want, arranged for people who haven't one: sextants for
+      straightening shelves, signal flags as curtains, a figurehead with hats on.
+    - when: {present: lowtown.dov}
+      text: Dov Kessler sits where he can see all of it, and you.
+  exits: {west: lowtown.net_lane}
+  details:
+    figurehead: A woman with an expression of enormous patience, wearing four hats.
+    flags, signal flags: "If you read them in order the curtains say I AM ALTERING MY COURSE TO PORT."
+    sextants, sextant: Three tallies each, or five if you know what they're for.
+  tags: [indoors]
+ropewalk:
+  name: Ropewalk
+  description:
+    - >-
+      A shed a quarter of a mile long and twelve feet wide. Jory Flint walks backwards down it
+      all day, paying out hemp, and forwards up it again, and has been to the far end more often
+      than most people have been anywhere.
+    - when: {time: {after: "19:00", before: "06:00"}}
+      text: The far end is out of sight. Something there ticks as the rope cools.
+  exits:
+    north: lowtown.net_lane
+    west: lowtown.washhouse
+    south: lowtown.low_gate
+  details:
+    hemp, rope: Three strands, each going its own way as hard as it can. That's what makes it hold.
+low_gate:
+  name: Low Gate
+  description:
+    - >-
+      The last dry step. Two lock gates stand open on the flats, tall as houses, too heavy to
+      have been closed by anyone still able to say so. A tide board hangs on one of them.
+    - when: flooded
+      text: Water is standing at the sill, brown and patient, with the sky in it.
+    - when: {not: flooded}
+      text: Below the step a road of crushed shell goes straight out between marker posts.
+    - when: {in_force: common.night_gate}
+      text: A notice gives the hours of the Night Gate, nine till five, and the word COMPACT underlined.
+  exits:
+    north: lowtown.ropewalk
+    south: {to: flats.shell_road, label: onto the flats}
+    east: {to: wreck.shadow, label: towards the Constance}
+  details:
+    sound: Nothing, for a long way. Then, at the far end of the nothing, something being poured.
+    lock gates, gates, gate: >-
+      The Company's closed gate is cast into each. On the wet side the iron is bright from the
+      water line down. Rust would have had it if it were ever left dry.
+    step, sill: Grooved by rope, by boots, and lately by something smoother.
+  stock: [lowtown.tide_board]
+  tags: [gate]
+washhouse:
+  name: Washhouse
+  description: >-
+    Steam, and sheets on lines like a fleet at anchor. Nessa Quill washes for half the town and
+    could tell you what the other half are hiding. Warm water runs away down a slot in the
+    floor, and lately some of it runs back.
+  exits:
+    north: lowtown.pump_court
+    east: lowtown.ropewalk
+  details:
+    slot, slot in the floor, floor: You kneel and listen. A long way down it is breathing in.
+    sheets: The hems are weighted with Company tokens. Somebody found a use for them.
+  tags: [indoors]
+chapel:
+  name: The Dry Chapel
+  description:
+    - >-
+      They built it to give thanks when the sea went, and forty years later people come to ask it
+      not to come back, or to say sorry, or to sit. A model ship hangs from the roof with her
+      keel towards you, so that you are always looking up at her from below.
+    - when: {time: {after: "20:00", before: "06:00"}}
+      text: One lamp is lit in front of a list of names.
+  exits: {east: lowtown.pump_court}
+  details:
+    sound: It was a ship, and still talks like one. It complains about the weather an hour before anyone else does.
+    model ship, ship, keel: She turns a little when the wind changes, and points at where it is going.
+    list of names, names, list: >-
+      Those the flats have taken. Nineteen, over forty years. The last is TOBIAS RECK, three
+      years ago, and the paint is newer than that. Someone keeps going over it.
+  tags: [indoors]
+back_lane:
+  name: Back Lane
+  description: >-
+    The backs of things: ash bins, a blue bicycle with no wheels, somebody's beans going up
+    strings. Children have chalked a tide line along the wall and written a date by it, every
+    week, all the way from the school. The newest marks are at the height of your knee.
+  exits:
+    west: lowtown.bakery
+    north: lowtown.school
+    east: lowtown.stairfoot
+    south: lowtown.arden_house
+  details:
+    tide line, marks, date, dates: The early ones are at your ankle. Nobody seems to have told the children to stop.
+    beans: Doing well. Grete's ash, somebody's bucket.
+    bicycle, blue bicycle: Its owner is waiting for a road.
+school:
+  name: Schoolroom
+  description:
+    - >-
+      A ship's chapel, pews and all, with a chart of the harbour painted across the whole of
+      one wall. Every desk has a depth written on it in fathoms, so that each child knows how
+      far down they are sitting.
+    - when: {time: {after: "08:00", before: "14:00"}}
+      text: Nineteen children are pretending not to look at you.
+  exits: {south: lowtown.back_lane}
+  details:
+    chart, harbour, wall: >-
+      Old soundings in blue. Over them in pencil, in Mistress Lune's hand, are new ones, going
+      out past the third marker. The pencil numbers get bigger every term.
+    desks, desk: NINE FATHOMS, says the nearest, and below it, carved, SO WHAT.
+  tags: [indoors]
+arden_house:
+  name: The Ardens' House
+  description:
+    - >-
+      Two rooms made from a pilot boat's cabin. A pair of long poles stand by the door with their
+      ends still sharp and the grips gone dusty. The place set by the window has a chair that
+      faces out over the flats.
+    - when: {quest: {quest: lowtown.good_name, ending: cleared}}
+      text: The poles have been greased, and somebody has mended the grips.
+  exits: {north: lowtown.back_lane}
+  details:
+    poles, long poles: For testing the ground ahead. Notches up one side, one for each season as a guide. They stop at eighteen.
+    chair: The arms are worn where someone grips them.
+  tags: [indoors]
+stairfoot:
+  name: Stairfoot
+  description: >-
+    Two hundred steps go up the harbour wall to Highwall, where the ground was always dry. The
+    bottom third were cut for people getting out of boats, and are the wrong height for
+    walking. You can tell who lives up there by who has stopped to breathe.
+  exits:
+    west: lowtown.back_lane
+    up: {to: hill.stairhead, label: two hundred steps}
+  details:
+    steps, step: Weed stains to the sixtieth. Somebody has counted, and chalked the number.

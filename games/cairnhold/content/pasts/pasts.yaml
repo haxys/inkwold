@@ -1,0 +1,43 @@
+# Each is a head start and a story. The numbers are small: about a perk's worth, and never something that a perk can't match.
+soldier:
+  name: soldier
+  says: I carried a spear for a lord who lost.
+  summary: You are ahead in Arms and Guard, and you get your breath back sooner.
+  skills: {ways.arms: 6, ways.guard: 6}
+  lends: {breath: 1}
+  order: 1
+keeper:
+  name: lamp-keeper
+  says: I kept the lamps in a house of learning, until there was no house.
+  summary: You are ahead in Flame and Warding, and there is a little more Ember in you.
+  skills: {ways.flame: 6, ways.warding: 6}
+  lends: {ember: 15}
+  order: 2
+poacher:
+  name: poacher
+  says: I ate what I could catch, on land that wasn't mine.
+  summary: You are ahead in Shadow and Arms, and you are harder to notice.
+  skills: {ways.shadow: 8, ways.arms: 4}
+  lends: {stealth: 8}
+  order: 3
+forgehand:
+  name: forge hand
+  says: I worked another man's forge, and he signed what I made.
+  summary: You are ahead in Smithing and Binding, and your work comes out a little better.
+  skills: {craft.smithing: 8, craft.binding: 4}
+  lends: {craft: 3}
+  order: 4
+healer:
+  name: hedge healer
+  says: People came to me when they couldn't pay anybody else.
+  summary: You are ahead in Brewing and Warding, and what you brew is a little stronger.
+  skills: {craft.brewing: 8, ways.warding: 4}
+  lends: {brewing: 10}
+  order: 5
+peddler:
+  name: peddler
+  says: I sold things. Some of them were mine.
+  summary: You are ahead in Trade and Shadow, and you can carry more.
+  skills: {craft.trade: 8, ways.shadow: 4}
+  lends: {capacity: 15}
+  order: 6

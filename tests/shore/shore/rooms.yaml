@@ -1,0 +1,25 @@
+# A cold beach, for testing what a body can do. Not a game.
+hut:
+  name: Hut
+  description: A stove and a row of pegs.
+  exits: {out: shore.sand}
+  stock:
+    - {item: shore.coat, count: 2}
+    - shore.jumper
+    - shore.oars
+    - shore.torch
+    - shore.anchor
+  actions:
+    warm:
+      label: Warm your hands
+      do: [{lend: {number: warmth, by: 3, minutes: 10, kind: stove}}]
+sand:
+  name: Sand
+  description:
+    - Wind off the water.
+    - when: {number: {name: warmth, at_least: 5}}
+      text: You hardly feel it.
+    - when: {present: shore.gull}
+      text: Something is watching your lunch.
+  exits: {in: shore.hut}
+  residents: [{npc: shore.gull, count: 2, every: 30}]

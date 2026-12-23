@@ -1,0 +1,13 @@
+office:
+  name: The Post Office
+  description: A counter, a bell and a wall of small doors.
+  exits: {out: post.lane}
+lane:
+  name: The Lane
+  description: Four gates and a dog.
+  exits: {in: post.office, up: post.hill}
+  stock: [{item: post.apple, count: 5, always: true}]
+hill:
+  name: The Hill
+  description: You can see the sea.
+  exits: {down: post.lane}

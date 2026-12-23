@@ -1,0 +1,95 @@
+una:
+  start:
+    - {when: {any: [{quest: {quest: mere.bell, stage: rang}}, {quest: {quest: mere.bell, stage: stilled}}]}, go: told}
+    - {when: {quest: {quest: mere.bell, ending: rung at last}}, go: rung}
+    - {when: {quest: {quest: mere.bell, ending: let lie}}, go: silent}
+    - {when: {quest: mere.bell}, go: during}
+    - {go: hello}
+  nodes:
+    hello:
+      say: If you want to cross, you can walk. I'd start soon. I don't believe that it will last.
+      options:
+        - text: Where did the water go?
+          go: water
+        - text: You look tired.
+          about: [sleep, bell, night]
+          go: bell
+        - text: Who else comes down here?
+          go: others
+        - text: I like your boat.
+          go: boat
+    water:
+      say: Down. Somebody pulled the plug, somewhere under the mountain. It went a foot a night, and on the ninth night I could see our chimney.
+      options:
+        - text: Your chimney?
+          go: bell
+        - text: I'll have a look at it.
+    boat:
+      say: She's called the Patience. My father called her that, and then he hadn't any. I keep her painted. When the water comes back, somebody will want to be on it.
+      options:
+        - text: Come back?
+          go: bell
+        - text: I hope so.
+    others:
+      say: >-
+        Two sorts. There's things that walk about in the reeds, and there's people who walk about in the reeds. The people cut an eye in a post, and think
+        that I'm blind. I don't mind them. They bring me lamp oil and don't say where it was.
+      options:
+        - text: You look tired.
+          go: bell
+        - text: I'll keep an eye open.
+    bell:
+      say: >-
+        That's Nethercote. I was nine. I'd been told not to go up the hill, so I was up the hill. The water came down the valley at ten past two in the
+        morning, and Tam Reck went up the tower to ring the bell, and it never rang. Not once. He was my brother. Now it's dry, and I hear him every night, trying.
+      options:
+        - text: I'll go up and see to it.
+          do: [{begin: mere.bell}]
+          go: go
+        - text: What would you want done?
+          go: want
+        - text: I'm sorry.
+    want:
+      say: I've gone back and forth. Some nights I want him to have rung it, just the once. Other nights I want somebody to tell him that he can stop. I couldn't do either. I'd want to stay.
+      options:
+        - text: I'll go up and see to it.
+          do: [{begin: mere.bell}]
+          go: go
+        - text: Let me think about it.
+    go:
+      say: Down the road, and left at the end house. It was ours. Mind the pool by the mill. Mind him, too. He won't know you. He was always polite, before.
+    during:
+      say: He was at it again last night. One, and then the rope goes slack, and then nothing.
+      options:
+        - text: What would you want done?
+          go: want2
+        - text: I'm on my way.
+    want2:
+      say: You're the one who'll be standing there. You'll know. I'd sooner it was somebody who knew than somebody who asked me.
+    told:
+      say:
+        - when: {flag: bell_rung}
+          text: I heard it. I was in the hut, and I heard it, and I got up and I ran up the hill. At my age. I was at the top before I knew.
+        - when: {not: {flag: bell_rung}}
+          text: It's stopped. I sat up all night for it, and it's stopped. What did you do?
+      options:
+        - text: Every door in the street shut.
+          when: {flag: bell_rung}
+          do: [{set: told_una}]
+          go: rung
+        - text: I took the clapper out. He can stop now.
+          when: {not: {flag: bell_rung}}
+          do: [{set: told_una}]
+          go: silent
+    rung:
+      say: That's them gone in, then. That's them all gone in. Here. My father made these for the regulars. You've been, and you've come back. That's a crossing.
+    silent:
+      say: Good lad, Tam. That's what I'd have said. Sit down, there's no hurry. Here, you have this. It's good for one crossing, and I think that you have made it.
+  topics:
+    - words: [owl, owls, smugglers, reeds, eye]
+      say: South, in the reeds. You look for the eye. If you're the law, I never said so. If you're not, wipe your feet.
+    - words: [nethercote, village, water, flood, lake, mere]
+      say: It was a dry valley, once. The old folk said that something under the mountain held the water up, and one night it let go.
+    - words: [pike, fish]
+      say: They were this long, when I was a girl. They've had the place to themselves.
+  unknown: I row a boat. When there's anything to row it on.

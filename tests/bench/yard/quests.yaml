@@ -1,0 +1,14 @@
+errand:
+  name: An Apple for Wren
+  summary: Wren wants fruit.
+  stages:
+    fetch:
+      journal: Wren wants a red apple.
+      hint: Look in the shed.
+      advance:
+        - when: {flag: gave_red}
+          to: kind
+        - when: {flag: gave_green}
+          to: contrary
+    kind: {journal: Wren is pleased., ending: pleased}
+    contrary: {journal: Wren is not pleased., ending: displeased}

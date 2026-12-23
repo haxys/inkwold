@@ -1,0 +1,8 @@
+baking:
+  title: baking bread
+  shop: quay.bakery
+  worker: quay.anna
+  uses: {common.flour: 1}
+  makes: {common.bread: 3}
+  every: 30
+  wage: 4

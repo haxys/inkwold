@@ -1,0 +1,86 @@
+stair:
+  name: Under the Hatch
+  description:
+    - >-
+      Iron steps go down in a square shaft, ninety of them, slick and even. Everything you touch is
+      trembling slightly.
+    - when: [{not: flooded}, {time: {after: "06:00", before: "19:30"}}]
+      text: The hatch above you is a coin of daylight.
+    - when: [{not: flooded}, {not: {time: {after: "06:00", before: "19:30"}}}]
+      text: The hatch above you is a coin of dark, not quite as dark as this.
+    - when: flooded
+      text: The hatch above you has gone green, and then black. There's a sea on top of you. The hatch holds. It was built to.
+    - when: {not: {has_tagged: light}}
+      text: After the first turn there's no light at all.
+  exits:
+    up: {to: flats.channel_edge, label: the hatch}
+    down:
+      to: deep.pump_gallery
+      when: {has_tagged: light}
+      blocked: You go down until you can't see your hand, and then you think about there being ninety steps, and stop. You need a light.
+      label: ninety steps
+  details:
+    steps, iron steps: "Each one has the closed gate on it. You're wiping your feet on it all the way down."
+  tags: [indoors, unsalted]
+pump_gallery:
+  name: Pump Gallery
+  description:
+    - >-
+      Your light doesn't reach the end. Down the whole length of a tunnel as wide as a street stand the
+      pumps, each the size of a chapel, forty of them, painted green. Nineteen are turning. You count
+      again. Eighteen.
+    - when: {flag: {name: course, is: hold, on: world}}
+      text: There are ladders against the nearest two, and lamps, and somebody's lunch.
+  exits:
+    up: {to: deep.stair, label: ninety steps}
+    south: deep.gate_floor
+    east: deep.gauge_room
+  details:
+    sound: One pump in time, and one nearly. You find you're breathing with the one that's nearly.
+    pumps, pump: Nobody's oiled them. They were built so that nobody would have to, for thirty years. That was forty years ago.
+    lamps, lunch: Bread. Grete's.
+  tags: [indoors]
+gauge_room:
+  name: Gauge Room
+  description: >-
+    A small tiled room, dry and warm, with a desk and a chair pushed back as if someone had just got up. One
+    wall is all dials. The biggest is as wide as your arms, and marked in years.
+  exits: {west: deep.pump_gallery}
+  details:
+    biggest, dials, dial: "YEARS OF SERVICE REMAINING. The needle is hard against the pin at nought. Somebody has drawn more numbers on the wall past the end of it, in pencil, going round."
+    desk, chair: "A cup, a cap with no badge, and a card. IN THE EVENT OF FAILURE NOTIFY THE HARBOURMASTER. Under it, pencilled: he's gone home."
+  stock: [deep.service_card]
+  tags: [indoors]
+gate_floor:
+  name: The Gate Floor
+  description:
+    - >-
+      This is the bottom of the harbour's front door. Two iron leaves rise up out of your light, shut, with
+      a seam between them, and behind them is the sea. You can hear it lean. The walls are white with salt a
+      hand thick. It has only ever had one thing to remember.
+    - when: {flag: {name: course, is: open, on: world}}
+      text: The seam is open by the width of a hand. A blade of water stands out from it, quite silent, forty feet long.
+  exits:
+    north: deep.pump_gallery
+    west: deep.sea_door
+  details:
+    sound: The whole sea, leaning.
+    leaves, iron leaves, seam, gate: Sweating. You put a palm on it. Push. It pushes back, not hard. It's only letting you know.
+    walls, salt: Type “recall”.
+  tags: [indoors]
+sea_door:
+  name: The Inspector's Window
+  description: >-
+    At the end of a passage is a round window of glass a foot thick, green, with a brass rim. There's a
+    stool in front of it. On the other side, lit by nothing, going up and up, is what everybody in Sill has
+    been told went away.
+  exits: {east: deep.gate_floor}
+  details:
+    window, glass: Something large goes by, taking its time. It turns an eye the size of a plate. You both look for a while.
+    stool: Company issue. There's one just like it in Perrin's house. He sits in it to mend.
+  tags: [indoors, unsalted]
+  actions:
+    knock:
+      label: Knock on the glass
+      aliases: [tap]
+      do: [{tell: {text: "You knock, twice, because you'd feel foolish if you didn't. After a moment, from a very long way off, something does it back.", tone: story}}]

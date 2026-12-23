@@ -1,0 +1,165 @@
+colours:
+  name: Nobody's Colours
+  summary: Someone has been up the road, asking for whoever is left of your company.
+  begin: [{was: pasts.soldier}, {quest_done: hold.scratches}]
+  stages:
+    look:
+      journal: >-
+        Ide has just remembered something. The week before you came, a man on one leg was at the gate, asking for anybody out of Lord Averil's company. There wasn't anybody. He said that he'd leave it at the Cairn, then, under the stones, for whoever was left. You were in Lord Averil's company. You hadn't known that anybody else got out.
+      hint: The Cairn is north of the switchbacks. Look under the stones there.
+      at: pass.cairn
+      advance: [{when: {has: pasts.colours}, to: choose}]
+    choose:
+      journal: >-
+        The company's colours, rolled up small. Somebody carried them off that hill. They will want to be somewhere. Captain Stroud has a long bare wall and forty empty bunks, and would know what to do with a flag. Or there is the brazier in the gatehouse, and then nobody ever has to follow it again.
+      hint: Take them to Captain Stroud, in the Watch House. Or burn them in the brazier in the gatehouse.
+      advance:
+        - {when: {flag: colours_hung}, to: hung}
+        - {when: {flag: colours_burned}, to: burned}
+    hung:
+      journal: The colours hang in the Watch House, between the clock and the horse. Hob has asked what each of the names was like. You find that you know.
+      ending: hung on a wall
+      do: [{pay: 40}, {give: pasts.ribbon}, {practise: {skill: ways.guard, amount: 40}}]
+    burned:
+      journal: They burned blue, and then like anything else. You said the names. It took less time than you had thought.
+      ending: burned at the gate
+      do: [{pay: 40}, {give: pasts.ash_ring}, {practise: {skill: ways.arms, amount: 40}}]
+lamp:
+  name: The Tenth Lamp
+  summary: When they shut the house, you were told to put out ten lamps.
+  begin: [{was: pasts.keeper}, {quest_done: hold.scratches}]
+  stages:
+    tell:
+      journal: >-
+        There were ten lamps in the house of learning, and on the last night you were told to put them out. You put out nine, and said ten. You have been thinking about it since you saw the light in the tower here. Whoever keeps that one might understand.
+      hint: Talk to Wenna Loy, in the Lamp Tower.
+      at: hold.tower
+      advance: [{when: {has: pasts.lamp}, to: choose}]
+    choose:
+      journal: >-
+        Wenna listened to all of it, and then she lit a clay lamp from the big one and gave it to you. It wants to be left where it's needed, she says, and it is for you to say where that is. There is the lookout above the pass, where people used to wait for each other. There is the Quiet House, where two people have been awake every night since midwinter.
+      hint: Leave the lamp at the lookout, east of the Cairn. Or leave it in the Quiet House, off Back Lane.
+      advance:
+        - {when: {flag: tenth_lookout}, to: outside}
+        - {when: {flag: tenth_quiet}, to: inside}
+    outside:
+      journal: There is a light at the lookout. You can see it from the wall, if you know where to look. You always know where to look.
+      ending: left for strangers
+      do: [{pay: 40}, {give: pasts.wick}, {practise: {skill: ways.flame, amount: 40}}]
+    inside:
+      journal: They both slept, the first night. The one by the window has asked for it to be moved a little, so that the other can have more of it.
+      ending: left by a bed
+      do: [{pay: 40}, {give: pasts.thimble}, {practise: {skill: ways.warding, amount: 40}}]
+hart:
+  name: The One That Got Away
+  summary: There is a white hart in the Harrow Wood, and it has your arrow in it.
+  begin: [{was: pasts.poacher}, {quest_done: hold.scratches}]
+  stages:
+    ask:
+      journal: >-
+        Six winters ago you shot at a white hart, two valleys south of here, and it went off with the arrow. You followed it for four days. You never told anyone, because it was the best shot that you ever made and the worst thing that you ever did. There is a hunter in the Harrow Wood who might have seen it.
+      hint: Talk to Rusk Hollin. The hut is at the west end of the wood, past the charcoal clamp.
+      at: wood.hut
+      advance: [{when: {flag: hart_told}, to: wait}]
+    wait:
+      journal: Rusk has seen it. It comes through the Split Oak in the evenings, and it is lame. It has to be waited for, and it mustn't see you first.
+      hint: Go to the Split Oak, north of the wood path. “Sneak”, and then “wait for the hart”.
+      at: wood.oak
+      advance: [{when: {flag: hart_near}, to: choose}]
+    choose:
+      journal: >-
+        It came through the oak as if somebody had folded it out of paper. It is old now. It lay down in the leaves an arm's length from you, with its bad side up, and it hasn't got up again. You could draw out the arrow. You could also finish what you began.
+      hint: At the Split Oak, “draw the arrow” or “finish it”.
+      at: wood.oak
+      advance:
+        - {when: {flag: hart_freed}, to: freed}
+        - {when: {flag: hart_killed}, to: killed}
+    freed:
+      journal: It took a long time to come out. It got up, and looked at you for about as long as you had looked at it, and went north. It wasn't limping. You may have imagined that.
+      ending: let go
+      do: [{pay: 40}, {give: pasts.arrow}, {practise: {skill: ways.shadow, amount: 40}}]
+    killed:
+      journal: It was quick. You made sure that it was quick. Rusk did the skin for you, and didn't say anything, and wouldn't be paid.
+      ending: brought down
+      do: [{pay: 40}, {give: pasts.hide}, {practise: {skill: ways.arms, amount: 40}}]
+mark:
+  name: Another Man's Name
+  summary: There is a sword on the rack at the gate, and you know who made it.
+  begin: [{was: pasts.forgehand}, {quest_done: hold.scratches}]
+  stages:
+    look:
+      journal: >-
+        It had been bothering you. The weight was right. It was right in a way that you know in your wrists. You picked a sword off the rack at the gate, that first morning, and you think that you had held it before.
+      hint: Go back to the gatehouse, and look for the maker's mark on the swords there.
+      at: hold.gatehouse
+      advance: [{when: {flag: mark_seen}, to: choose}]
+    choose:
+      journal: >-
+        The mark says HALLORAN, and it is on every sword on the rack. He never made one of them. You did, every one, and he stood behind you with the punch. Bera Aske would let you use hers. You would have to have something to show her that you made here. Or you could let him have those, and leave it alone.
+      hint: Make a weapon that comes out plain or better, take it to Bera Aske at the smithy, and ask to strike your own mark. Or tell her that you mean to leave it.
+      at: hold.smithy
+      advance:
+        - {when: {flag: mark_struck}, to: struck}
+        - {when: {flag: mark_left}, to: left}
+    struck:
+      journal: You struck it a little crooked. Bera looked at it for some time, and said that she'd know it anywhere. It's the kindest thing that she has said to anybody this year.
+      ending: a mark of your own
+      do: [{pay: 40}, {give: pasts.punch}, {practise: {skill: craft.smithing, amount: 40}}]
+    left:
+      journal: They're good swords. They've kept this gate for ten years. It turns out that this was the part that you wanted to know.
+      ending: his name on it
+      do: [{pay: 40}, {give: pasts.apron}, {practise: {skill: craft.binding, amount: 40}}]
+cup:
+  name: What Was in the Cup
+  summary: Somebody drank what you gave them, and in the morning they were dead.
+  begin: [{was: pasts.healer}, {quest_done: hold.scratches}]
+  stages:
+    ask:
+      journal: >-
+        You gave Joan Pell a cup for her chest, four years ago, and in the morning she was dead. You have carried the cup ever since, with what was left in the bottom, sealed. There has never been anyone to ask. The herbalist here has a still, and labels on everything.
+      hint: Take the cup to Tamsin Rill, in the Still-Room, south of the square.
+      at: hold.stillroom
+      do: [{give: pasts.cup}]
+      advance: [{when: {flag: cup_shown}, to: fetch}]
+    fetch:
+      journal: Tamsin can find out. They need one fresh frostwort, and they need you to be quite sure that you want to know.
+      hint: Frostwort grows in the high meadow, west of the north road. “Gather” it, and take it to Tamsin.
+      at: pass.meadow
+      advance:
+        - {when: {flag: cup_known}, to: known}
+        - {when: {flag: cup_poured}, to: poured}
+    known:
+      journal: Silverleaf, honey and warm water. There was nothing else in it. It would have helped her chest. It was her heart. It was never going to be you, and you've carried it for four years.
+      ending: the answer
+      do: [{pay: 40}, {give: pasts.stopper}, {practise: {skill: craft.brewing, amount: 40}}]
+    poured:
+      journal: You poured it out on the step, and Tamsin washed the cup, and went on washing it for some time. You will never know. You notice that you have said so out loud, and that nothing happened.
+      ending: poured away
+      do: [{pay: 40}, {give: pasts.empty_cup}, {practise: {skill: ways.warding, amount: 40}}]
+brooch:
+  name: One of Them Was Mine
+  summary: There is a brooch on Corvin's table, and you have sold it before.
+  begin: [{was: pasts.peddler}, {quest_done: hold.scratches}]
+  stages:
+    see:
+      journal: >-
+        A silver leaf with a bent pin. You know that pin. You sold that brooch in a town three days south of here, and you said that it had been your mother's. It hadn't. It came out of a coat that you were minding. Now it is on Corvin Hale's table, between a hat and some spoons.
+      hint: Talk to Corvin Hale, on the square, and bring 20 silver.
+      at: hold.square
+      advance: [{when: {has: pasts.brooch}, to: choose}]
+    choose:
+      journal: >-
+        You turned it over, for once. “A. to B., so that you'll come home.” Bera Aske, at the smithy, wore her coat to a fair three days south of here, some years ago, and came home without it. You could put it in her hand and say so. You could also put it on her bench when nobody is looking, and say nothing at all.
+      hint: Talk to Bera Aske about it. Or “sneak” at the smithy, and then “leave the brooch”.
+      at: hold.smithy
+      advance:
+        - {when: {flag: brooch_owned}, to: owned}
+        - {when: {flag: brooch_left}, to: left}
+    owned:
+      journal: She was quiet for so long that Pell went outside. Then she asked how much you'd got for it. You told her. She said that you'd been robbed.
+      ending: owned up
+      do: [{pay: 40}, {give: pasts.leaf}, {practise: {skill: craft.trade, amount: 40}}]
+    left:
+      journal: You heard the hammering stop, from as far off as the square. It didn't start again for the rest of the day.
+      ending: put back
+      do: [{pay: 40}, {give: pasts.gloves}, {practise: {skill: ways.shadow, amount: 40}}]

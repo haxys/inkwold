@@ -1,0 +1,8 @@
+wolf:
+  name: grey wolf
+  plural: grey wolves
+  nouns: [beast, animal]
+  description: Long in the leg and thin from the winter. It does not look away first.
+  pronouns: it
+  many: true
+  home: pass.thicket

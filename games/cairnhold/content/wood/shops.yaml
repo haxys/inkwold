@@ -1,0 +1,2 @@
+clamp: {name: Sef's heap, keeper: wood.sef, sells: {craft.charcoal: 20}, buys: [wood], silver: 60}
+hut: {name: Rusk's wall, keeper: wood.rusk, sells: {pass.pelt: 4, craft.leather: 8, craft.jack: 1, craft.soft_shoes: 1, craft.fur_boots: 1, craft.porters_vest: 1}, buys: [hide, weapon, trinket, cloth], silver: 180}

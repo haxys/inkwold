@@ -1,0 +1,7 @@
+apple: {name: apple, description: Red., bulk: 1}
+crate: {name: crate, description: Slatted., container: true, bulk: 4}
+pig: {name: prize pig, nouns: [pig], description: Large and pleased., bulk: 9}
+rosette: {name: rosette, description: Blue., bulk: 0}
+locker: {name: locker, description: Dented., container: true, fixed: true, bulk: 40}
+lantern: {name: lantern, description: Tin., bulk: 2}
+sack: {name: sack, description: Jute., container: true, capacity: 30, bulk: 1}

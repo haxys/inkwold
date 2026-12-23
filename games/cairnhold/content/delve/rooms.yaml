@@ -1,0 +1,26 @@
+hall:
+  name: The Counting Room
+  description: >-
+    They counted people in and out of here, once. There is a counter, a grille and a long board of empty hooks. Somebody has
+    pushed the desks together and unrolled a map across them, and it is held down at the corners with four different lunches.
+  details:
+    map: Half of it is ink and half of it is pencil. The pencil goes a good deal farther down.
+    hooks, board: Somebody has been polishing them.
+    lunches: Turnip. Turnip. Cheese. Turnip.
+  exits:
+    south: mine.gallery
+    north:
+      to: delve.forge
+      when: {member: {faction: delve.delvers, rank: 2}}
+      blocked: “Mind out,” says Gudrun Holt. “There's hot metal through there, and I'd have to write it down. When you've set a few more props, you can burn yourself like the rest of us.”
+forge:
+  name: The Delvers' Forge
+  description: >-
+    A cave with a chimney. The anvil is bedrock, planed flat. A very large young man is making a very small hinge, and holding his breath.
+  tags: [forge, bench]
+  details:
+    anvil: When you hit it, you can feel it in the floor all the way back to the gallery.
+    chimney: A crack. It comes out in the middle of Edda Crane's weather.
+    hinge: It is for a doll's house. He would rather that you didn't mention it.
+  exits:
+    south: delve.hall

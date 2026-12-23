@@ -1,0 +1,19 @@
+skins:
+  name: Skins for Rusk
+  giver: wood.rusk
+  goal: bring
+  lead: Rusk Hollin, in the Harrow Wood, pays for skins, if they are whole.
+  asks:
+    - "{what}. Whole. No holes that weren't there when it was walking."
+    - I'm stretching a big one. I'm short by {what}.
+    - You're going out anyway. Bring back {what}.
+  thanks:
+    - Clean. Good. You're getting quieter, too.
+    - These'll do. That's praise.
+  tasks:
+    - {item: pass.pelt, fewest: 2, most: 4, at: pass.thicket, each: [{pay: 12}]}
+    - {item: wood.hide, fewest: 1, most: 3, at: wood.wallow, each: [{pay: 27}]}
+    - {item: wood.silk, fewest: 2, most: 5, at: wood.dell, each: [{pay: 18}]}
+    - {item: fen.skin, fewest: 2, most: 5, at: fen.pool, each: [{pay: 14}]}
+    - {item: heights.fang, fewest: 1, most: 3, at: heights.snowfield, when: {visited: heights.snowfield}, each: [{pay: 36}]}
+  do: [{practise: {skill: ways.shadow, amount: 6}}]

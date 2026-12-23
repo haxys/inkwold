@@ -1,0 +1,27 @@
+den:
+  name: The Boathouse
+  description: >-
+    A long low room on posts, and under it a boat with no name on it. Everything is in crates, and every crate says
+    “TURNIPS”. A thin man is reading a list by a lamp that has been painted black on three sides.
+  details:
+    crates, turnips: One of them really is turnips. It is there so that they can open it.
+    lamp: You can only see it from in here. From outside there is no here.
+    boat: Oars wrapped in sheepskin. She must be very quiet. She is also, at present, in a field.
+  exits:
+    out: mere.reeds
+    up:
+      to: owls.loft
+      when: {member: {faction: owls.owls, rank: 2}}
+      blocked: The ladder has been pulled up. A small voice from above says “Barn Owls and over. It's not me, it's the rules. I did write the rules.”
+loft:
+  name: The Owl Loft
+  description: >-
+    Nets, sacks, and one shelf that has been dusted. A girl of about eleven sits at a very large desk with her feet on a
+    box, doing somebody's accounts in red ink.
+  details:
+    desk: It has a brass plate on it. “THE COLLECTOR OF CUSTOMS.” She says that he wasn't using it.
+    shelf: Each thing on it has a ticket. No ticket says where it came from.
+  exits:
+    down: owls.den
+  stock:
+    - {item: craft.silverleaf, count: 2, every: 180}

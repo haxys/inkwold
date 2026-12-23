@@ -1,0 +1,106 @@
+# The compact. Everyday rules first, then the three courses the town can take.
+
+fair_price:
+  title: Fair Price
+  text: No ware is sold for more than {number} parts in a hundred of its common price.
+  measure: cap
+  low: 100
+  usual: 130
+  high: 180
+  interests: {poor: 35, trader: -40, hungry: 25}
+  steeper: {poor: -1, trader: 1}
+wall_levy:
+  title: Wall Levy
+  text: "{number} parts in a hundred on every sale, for the upkeep of the Sill."
+  measure: levy
+  low: 5
+  usual: 10
+  high: 40
+  interests: {hill: 30, poor: -20, trader: -30, seawise: 25}
+  steeper: {poor: -3, trader: -2, hill: 1}
+  sways:
+    - {act: common.falsified, weight: 25}
+    - {act: common.shut_out_the_sea, weight: 25}
+even_shares:
+  title: Even Shares
+  text: No one buys more than {number} of any staple in a day.
+  measure: ration
+  low: 1
+  usual: 2
+  high: 6
+  interests: {hungry: 60, poor: 20, trader: -15}
+quiet_market:
+  title: Quiet Market
+  text: No tales are to be carried in the market.
+  measure: hush
+  interests: {gossip: -50, exact: 30, discreet: 30, hill: 15}
+finders_keep_nothing:
+  title: Wrack Rights
+  text: What the sea leaves on the wrack line belongs to the town. Taking it is a breach.
+  interests: {hill: 25, scofflaw: -70, poor: -15, trader: 15}
+  breaches:
+    - on: taken
+      when: [{at: flats.wrack_line}]
+      deed: common.flouted
+night_gate:
+  title: Night Gate
+  text: Nobody goes out by the Low Gate between nine at night and five in the morning.
+  standing: true
+  interests: {hill: 30, exact: 15, seawise: -10, scofflaw: -60}
+  breaches:
+    - on: moved
+      when:
+        - {event: {field: origin, is: lowtown.low_gate}}
+        - {event: {field: place, is: flats.shell_road}}
+        - {time: {after: "21:00", before: "05:00"}}
+      deed: common.flouted
+
+# What the town does about the sea. Each strikes out the others.
+
+hold_the_sill:
+  title: Hold the Sill
+  text: The town pays for the pumps and keeps the sea out, for as long as that can be done.
+  interests: {trader: 30, hill: 20, panhand: 25, seawise: -25, scofflaw: -10}
+  voices: {works.marn: 30, hill.crane: 20, wreck.maar: -50, lowtown.perrin: -40}
+  sways:
+    - {act: common.falsified, about: hill.crane, weight: -10}
+    - {act: common.shut_out_the_sea, weight: -25}
+  replaces: [common.open_the_door, common.take_the_road]
+  needs: [{flag: knows_the_sill}]
+  unready: Say what holds the sea back, first, and how you know. You haven't seen it yourself.
+  passed:
+    - {raise_sea: -8}
+    - {set: {name: course, to: hold, on: world}}
+    - {announce: {text: "Far out, under the flats, something that had been slowing begins to turn faster.", everywhere: true}}
+  repealed: [{raise_sea: 8}, {set: {name: course, to: false, on: world}}]
+open_the_door:
+  title: Open the Door
+  text: The sea is let back in, by a hand's breadth a season, and the town learns to float.
+  interests: {seawise: 45, poor: 10, scofflaw: 20, trader: -20, panhand: -35, hill: -10}
+  voices: {wreck.maar: 60, lowtown.perrin: 50, works.marn: -60, lowtown.sunniva: 25}
+  sways:
+    - {act: common.shut_out_the_sea, weight: 40}
+    - {act: common.falsified, about: hill.crane, weight: 25}
+  replaces: [common.hold_the_sill, common.take_the_road]
+  needs: [{flag: knows_the_sill}]
+  unready: Say what holds the sea back, first, and how you know. You haven't seen it yourself.
+  passed:
+    - {raise_sea: 6}
+    - {set: {name: course, to: open, on: world}}
+    - {announce: {text: "A long way off, iron moves on iron. The air smells of the sea, and means it.", everywhere: true}}
+  repealed: [{raise_sea: -6}, {set: {name: course, to: false, on: world}}]
+take_the_road:
+  title: Take the Road
+  text: Before next winter everyone goes inland together, and nobody is left to be last.
+  interests: {parent: 35, poor: 15, exact: 15, trader: -10, seawise: -15, panhand: -10}
+  voices: {hill.pike: 40, lowtown.lune: 40, hill.reck: 50, wreck.maar: -60}
+  sways:
+    - {act: common.falsified, about: hill.crane, weight: 45}
+    - {act: common.shut_out_the_sea, weight: 10}
+  replaces: [common.hold_the_sill, common.open_the_door]
+  needs: [{flag: knows_the_sill}]
+  unready: Say what holds the sea back, first, and how you know. You haven't seen it yourself.
+  passed:
+    - {set: {name: course, to: road, on: world}}
+    - {announce: {text: "By evening there are carts in the lanes, and people standing beside them deciding what is worth the weight.", everywhere: true}}
+  repealed: [{set: {name: course, to: false, on: world}}]

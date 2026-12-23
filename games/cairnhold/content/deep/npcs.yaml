@@ -1,0 +1,46 @@
+moss:
+  name: Moss
+  description: "Small, pale and unhurried, in a coat with a great many labelled pockets. Their eyes are as white as the mushrooms. They turn an ear to you, and not a face."
+  pronouns: they
+  role: gardener
+  nouns: [gardener, hermit]
+  home: deep.garden
+  dialogue: deep.moss
+  routine:
+    - {from: "06:00", at: deep.garden, doing: "watering a shelf, and singing to it"}
+    - {from: "14:00", at: deep.road, doing: "walking down the exact middle of the road"}
+    - {from: "16:00", at: deep.garden, doing: having tea}
+    - {from: "23:00", at: deep.garden, doing: "asleep on the bottom shelf", asleep: true}
+  idle:
+    - knocks back, three times, on the kettle
+    - says “hush, you're lovely” to a tray
+louse:
+  name: rock louse
+  plural: rock lice
+  nouns: [lice, bug, insect]
+  description: A boulder with a great many legs folded under it. It doesn't want to hurt you. It wants to find out if you are limestone.
+  pronouns: it
+  many: true
+  home: deep.sump
+lampblack:
+  name: lampblack
+  plural: lampblacks
+  nouns: [soot, shadow]
+  description: Soot in the shape of the person who used to sweep it up. Where its heart should be there is one red spark, going in and out.
+  pronouns: it
+  many: true
+  home: deep.kiln
+digger:
+  name: Digger
+  nouns: [machine, giant]
+  description: Bronze, green at the joints, and shaped like a man by somebody who was told about one. One hand is a hammer. The other is open, and is held a little way out, as if there had been something in it.
+  pronouns: it
+  many: true
+  home: deep.works
+stoker:
+  name: Stoker
+  nouns: [machine, giant]
+  description: Iron, and red down the seams. It was built to keep a fire in, and then there was nowhere else to put the fire. It has a leather apron on, and somebody has mended the pocket.
+  pronouns: it
+  many: true
+  home: deep.furnace

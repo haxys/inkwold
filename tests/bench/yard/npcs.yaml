@@ -1,0 +1,23 @@
+wren:
+  name: Wren
+  description: Counting nails.
+  home: yard.shed
+  dialogue: yard.wren
+  triggers:
+    - on: given
+      when: {event: {field: item, is: yard.red_apple}}
+      do: [{set: gave_red}, {say: "Oh, lovely."}]
+    - on: given
+      when: {event: {field: item, is: yard.green_apple}}
+      do: [{set: gave_green}]
+  bonds: {yard.holt: 20}
+  routine:
+    - {from: "06:00", at: yard.shed, doing: counting nails}
+    - {from: "12:00", at: yard.lane, doing: eating lunch}
+holt:
+  name: Holt
+  description: Leaning.
+  pronouns: he
+  home: yard.lane
+  needs:
+    hunger: {per_hour: 60, urgent: 50, go: yard.shed, doing: after a bite, do: [{set: {name: fed, on: this}}]}

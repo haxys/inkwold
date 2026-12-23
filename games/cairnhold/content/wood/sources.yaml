@@ -1,0 +1,6 @@
+redcap: {name: some redcaps, room: wood.path, item: craft.redcap, verb: pick, holds: 3, every: 25, seconds: 2}
+silverleaf: {name: some silverleaf, room: wood.edge, item: craft.silverleaf, verb: pick, holds: 3, every: 25, seconds: 2}
+emberroot: {name: some emberroot, room: wood.wallow, item: craft.emberroot, verb: dig, holds: 3, every: 25, seconds: 3}
+tongue: {name: some wolf's tongue, room: wood.oak, item: craft.wolfs_tongue, verb: pick, holds: 3, every: 25, seconds: 2}
+wood: {name: a fallen ash, room: wood.edge, item: craft.ash_pole, verb: cut, holds: 6, every: 12}
+comb: {name: a wild hive, room: wood.oak, item: craft.comb, verb: gather, holds: 2, every: 45, seconds: 4}

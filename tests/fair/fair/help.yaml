@@ -1,0 +1,8 @@
+company:
+  title: Company
+  body: Go about with other people.
+  mechanics: [groups, group bank, projects]
+neighbours:
+  title: Neighbours
+  body: Write to them, trade with them, and shut your door on them.
+  mechanics: [mail, trades, property, factions, contests, errands]

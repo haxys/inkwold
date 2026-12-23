@@ -1,0 +1,5 @@
+fang: {name: hound's fang, nouns: [fang, tooth], description: Clear as an icicle. It is an icicle. It was also a tooth., bulk: 0, worth: 32, tags: [trinket, material]}
+stone_heart: {name: stone heart, nouns: [stone], description: "Round and heavy, with a crack in it, and a very slow tick.", bulk: 3, worth: 95, tags: [trinket, material]}
+glass_sword: {name: glass sword, nouns: [blade, weapon], description: "A long piece of her lamp, set in a plain hilt. It never cools.", bulk: 3, worth: 320, tags: [weapon], wear: main hand, lends: {power: 19, fire: 6}}
+lantern_staff: {name: lantern staff, nouns: [stick, weapon], description: "A little of the high lamp hangs from the end of it. It swings towards whoever needs it.", bulk: 3, worth: 320, tags: [weapon], wear: main hand, lends: {power: 9, spell_power: 40, ember_flow: 0.5}}
+shawl: {name: Hallin's shawl, nouns: [shawl, cloak], description: "Grey wool, darned so often that it is mostly darning. People tell you things when you have it on.", bulk: 1, worth: 320, tags: [armour], wear: neck, lends: {warmth: 25, stealth: 15, haggle: 8, health: 15}}

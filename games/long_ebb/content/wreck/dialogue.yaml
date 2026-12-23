@@ -1,0 +1,143 @@
+maar:
+  start:
+    - {when: [{has: lowtown.perrin_letter}, {quest: {quest: wreck.old_letter, stage: carry}}], go: letter}
+    - {when: [{has: wreck.log_whole}, {quest: {quest: wreck.last_log, stage: whole}}], go: log}
+    - {go: hello}
+  nodes:
+    hello:
+      say: Knee bent. Other one. There. Now you're aboard. What can I do for you?
+      options:
+        - {text: "Why did you never leave?", go: leave}
+        - {text: "Would she float?", go: float}
+        - {text: "What happened to your log?", when: {quest: wreck.last_log}, go: lost}
+        - {text: "Permission to look round?", go: round}
+    leave:
+      say: A captain's the last off. I'm waiting for the others to finish.
+    float:
+      say: Ask my granddaughter, she'll give you it in tons. I say, she's not a house. I've told her so every night for forty years, so that she'd remember.
+    lost:
+      say: Lost overboard. I threw it. The ground being what it was, it didn't go far enough.
+    round:
+      say: Granted. Don't dance in the saloon, it goes for the ankles.
+    letter:
+      say: That's Perrin's hand. I'd know it on a... no. How long's he had that?
+      options:
+        - {text: "Forty years. Here.", do: [{take: lowtown.perrin_letter}, {advance: {quest: wreck.old_letter, stage: delivered}}], go: read}
+        - {text: "He closed the gate. He wants you to know.", when: {flag: read_perrins_letter}, do: [{advance: {quest: wreck.old_letter, stage: told}}], go: told}
+        - {text: "It's nothing. I was mistaken.", do: [{advance: {quest: wreck.old_letter, stage: withheld}}], go: withheld}
+    read:
+      say: She reads it standing. Then she reads it at the window. "He was twenty," she says. "They put a boy on it." After a while she looks for her stick. "Which is the lane with the nets? I've only ever seen it from above."
+      do: [{send: {npc: wreck.maar, room: lowtown.net_lane}}]
+    told:
+      say: She doesn't sit down. "I see," she says. "I suppose I'd have liked to hear that from him. But he'd have had to come up the ladder." She holds out her hand for the envelope, and when you give it to her she puts it in the birdcage and shuts the door.
+      do: [{take: lowtown.perrin_letter}]
+    withheld:
+      say: Were you. I was thirty when I learned to tell when somebody'd decided a thing for me. It's quite all right. Mind the seventh batten.
+    log:
+      say: You've been picking up after me.
+      options:
+        - {text: "It's yours, Captain.", do: [{take: wreck.log_whole}, {advance: {quest: wreck.last_log, stage: returned}}, {warm: 20}], go: returned}
+        - {text: "Tobit wants it for the archive.", go: tobit}
+        - {text: "Not yet."}
+    tobit:
+      say: I daresay. He'd be kind to it. People would come and be sorry at me. ...It's a true record, all the same. I never could stand a gap in a true record. Do as you think right.
+      options:
+        - {text: "Then it should come home.", do: [{take: wreck.log_whole}, {advance: {quest: wreck.last_log, stage: returned}}, {warm: 20}], go: returned}
+        - {text: "Then people should read it."}
+        - {text: "Lisbet could copy it, and then there'd be two.", do: [{advance: {quest: wreck.last_log, stage: copied}}, {take: wreck.log_whole}, {warm: 25}, {warm: {by: 15, npc: hill.tobit}}], go: copied}
+    returned:
+      say: She opens it at the last page and takes the cap off a pen. She writes the date. Today's. Then the wind, and the glass, and that all's well.
+    copied:
+      say: Is that how it's done? You just have two? Well. I've been a fool for forty years over a matter of stationery.
+  topics:
+    - words: [log, page, pages]
+      say: I threw it away in pieces, so that nobody would do what you're doing.
+    - words: [sea, tide, water]
+      say: She's late. I've known her later.
+    - words: [perrin]
+      say: There's an old man in Net Lane who looks up every evening at nine. I look down. It isn't rude if neither of you waves.
+    - words: [sill, gate, company]
+      say: The signal said gate closing. I've had time to wonder what sort of gate. There's only one sort, isn't there.
+      do: [{set: maar_on_gate}]
+    - words: [lisbet]
+      say: Born on a slope. She thinks level ground is an affectation.
+  unknown: I can only speak for the ship.
+lisbet:
+  start: hello
+  nodes:
+    hello:
+      say: Hold this. No, tighter. Thanks. Who are you?
+      options:
+        - {text: "Pip sent me.", do: [{warm: 5}], go: pip}
+        - {text: "Would she really float?", go: float}
+        - {text: "Seen any loose pages down here?", when: {quest: wreck.last_log}, go: pages}
+        - {text: "Nobody. Here's your spanner."}
+    pip:
+      say: Did they? What for? What did they say, exactly? In what order?
+    float:
+      say: Four thousand tons, and she draws nineteen feet. She'd lift at sixteen, on a spring tide, with the bilges dry. I've done her stern gland, and I've done her shaft. I can't do the sixteen feet.
+      do: [{set: lisbet_float}]
+      options: [{text: "What if somebody let the water in?", when: {flag: knows_the_stair}, go: in}, {text: "Good luck."}]
+    in:
+      say: Slowly? ...If it was slow. A hand a month. She'd come up like somebody getting out of a chair. Don't say that to me if you don't mean it.
+    pages:
+      say: There's one stuck on the pump that I've been meaning to clean off. Ballast's got one, she won't move for me. I'd try her with mussels.
+  topics:
+    - words: [ballast, cat, page, log]
+      say: The cat's lying on something with writing on it. Try mussels. He has a price like anyone else.
+    - words: [pip]
+      say: Pip's all right. ...Is Pip outside?
+    - words: [captain, grandmother]
+      say: She taught me to steer in a dead calm, on a slope, in a field. I'm extremely good.
+  unknown: Is it mechanical? Then no.
+kit:
+  start:
+    - {when: {quest: {quest: wreck.clapper, stage: ask}}, go: bell}
+    - {go: hello}
+  nodes:
+    hello:
+      say: You've got something in your left pocket and nothing in your right. I'm only saying. Other people might not say.
+      options:
+        - {text: "What do you do here?", go: do}
+        - {text: "Who comes in over the flats at night?", go: night}
+        - {text: "I'll be careful."}
+    do:
+      say: Wood up to the works, twice a day, so that's honest. Then there's things that've been lost, and people who'd like to be. I'm good with both.
+    night:
+      say:
+        - when: {not: {regard: 10}}
+          text: Birds.
+        - when: {regard: 10}
+          text: >-
+            People who owe money inland, mostly, to people like Marn. They walk it, with children. They
+            steer on Edda's lamp because it's low and nobody else looks at it. Some of them pick mussels
+            for you now. You've probably said good morning.
+      do: [{warm: 1}, {set: knows_night_walkers}]
+    bell:
+      say: Fenn sent you, or Dov did. If it was Dov, I've never seen a bell in my life.
+      options:
+        - {text: "Fenn. They'd like to know why.", go: why}
+        - {text: "I saw you take it. In the salt.", when: {watched: wreck.unhooked}, do: [{warm: 5}], go: why}
+        - {text: "Dov says you stole it.", do: [{warm: -5}], go: dov}
+    dov:
+      say: Dov would know the price of it.
+      options: [{text: "Why did you take it, Kit?", go: why}, {text: "Never mind."}]
+    why:
+      say: >-
+        It rang all clear and Tobias Reck went out on it. He used to give me his crusts. It isn't that
+        Fenn lied, Fenn can't hear themself think. They rang what the board said. So I thought, let's have
+        one thing up there that doesn't lie. It's under my hammock. You take it. I'm tired of tripping
+        on it, and I'd like somebody else to have to decide.
+      options:
+        - {text: "I'll take it.", do: [{give: wreck.clapper}, {advance: {quest: wreck.clapper, stage: decide}}, {warm: 10}]}
+        - {text: "Keep it. You were right to.", do: [{advance: {quest: wreck.clapper, stage: kept}}, {warm: 25}], go: kept}
+    kept:
+      say: Huh. Nobody's ever told me that about anything. All right. If I ever hear that the board's honest, I'll walk it up there myself.
+  topics:
+    - words: [clapper, bell, fenn]
+      say: Bells say what they're told. I'd want to know who's telling them.
+    - words: [dov]
+      say: He writes down everything he's got. I think that's sad.
+    - words: [list, oda]
+      say: Being written down's nice for some. It's how they find the others.
+  unknown: Never seen it. What's it worth?

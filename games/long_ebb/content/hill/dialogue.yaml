@@ -1,0 +1,308 @@
+crane:
+  start:
+    - {when: {flag: crane_spoke}, go: spoke}
+    - {when: [{quest: {quest: hill.owed, stage: crane}}, {at: hill.moot_hall}], go: aside}
+    - {when: {quest: {quest: hill.owed, stage: crane}}, go: confront}
+    - {when: {any: [{quest: {quest: hill.owed, stage: sill}}, {quest: {quest: hill.owed, stage: town}}]}, go: waiting}
+    - {go: hello}
+  nodes:
+    hello:
+      say: You're on Oda's list. Good. You've a bunk, a voice and a month. Use the second before the third runs out.
+      options:
+        - {text: "What does a Warden do?", go: does}
+        - {text: "Is the sea coming back?", go: sea}
+        - {text: "Thank you, Warden."}
+    does:
+      say: I keep the compact, which means that I read it aloud and people look at each other. It works better than you'd suppose.
+    sea:
+      say: There are tables on the Low Gate. They're very clear.
+      do: [{set: crane_deflected}]
+    aside:
+      say: Not out here, please. Come round behind the counter.
+      do:
+        - {tell: {tone: story, text: "She lets the old pay shutter down behind the two of you. The hall goes on talking on the other side of it. “You've been in the Tide Office with your hand on the wall,” she says, not loudly. “I've been waiting six years for someone to do that. I'd hoped to be better prepared.”"}}
+      options:
+        - {text: "Tobias Reck walked out on your number.", go: reck}
+        - {text: "Why?", go: why}
+    confront:
+      say: Shut the door, please. You've been in the Tide Office with your hand on the wall. I've been waiting six years for someone to do that. I'd hoped to be better prepared.
+      options:
+        - {text: "Tobias Reck walked out on your number.", go: reck}
+        - {text: "Why?", go: why}
+    why:
+      say: Because one frightened buyer is a rumor and ten are a famine. I asked for a year to pay for the wall. The wall ate the year, and the next one. I was always one season short of telling the truth.
+      options: [{text: "Tobias Reck walked out on your number.", go: reck}]
+    reck:
+      say: >-
+        They brought me his hat. I had that in my hands, and I let them say it was Sunniva Arden,
+        because she didn't deny it, and it held for another year. You needn't find a word for it. I have
+        them all.
+      options:
+        - {text: "What wall? What's out there?", go: sill}
+    sill:
+      say: >-
+        The Sill. The sea didn't leave, it was shut out, and the pumps that keep it out were built to last
+        thirty years. This is the key to the stair. Go and look. I won't have you argue about it from a
+        book. And when you've seen it, somebody has to stand up in the moot. It can be you, or you can let
+        it be me.
+      do: [{give: hill.stair_key}, {give: hill.harbour_works}, {set: knows_the_stair}, {advance: {quest: hill.owed, stage: sill}}]
+      options:
+        - {text: "You should tell them yourself.", do: [{set: crane_promised}, {warm: 15}], go: herself}
+        - {text: "I'll tell them. All of it. Your part too.", do: [{set: crane_exposed}, {warm: -10}], go: exposed}
+    herself:
+      say: Yes. I thought you'd pick the hard one. When you've been down there, come back, and I'll put my coat on.
+    exposed:
+      say: Good. Don't be kind about it. Kindness is how it got to six years.
+    waiting:
+      say: Have you seen it?
+      options:
+        - text: "I've seen it. It's time."
+          when: [{flag: knows_the_sill}, {flag: crane_promised}]
+          do:
+            - {set: crane_spoke}
+            - {announce: {text: "The hand bell rings and doesn't stop. In the Moot Hall Isaura Crane is standing on a bench. “The tables are false,” she says. “I made them false. Tobias Reck is dead of it, and Sunniva Arden told him not to go.” Then she says the rest.", everywhere: true}}
+            - {send: {npc: hill.crane, room: hill.moot_hall}}
+            - {convince: {act: common.confessed, about: hill.crane, npc: lowtown.hob, what: the tide tables}}
+            - {convince: {act: common.falsified, about: hill.crane, npc: lowtown.hob, what: the tide tables}}
+            - {convince: {act: common.falsified, about: hill.crane, npc: lowtown.nessa, what: the tide tables}}
+            - {convince: {act: common.falsified, about: hill.crane, npc: hill.reck, what: the tide tables}}
+            - {convince: {act: common.falsified, about: hill.crane, npc: lowtown.jory, what: the tide tables}}
+            - {convince: {act: common.falsified, about: hill.crane, npc: hill.tobit, what: the tide tables}}
+            - {convince: {act: common.warned, about: lowtown.sunniva, npc: lowtown.hob, what: Tobias Reck}}
+            - {convince: {act: common.warned, about: lowtown.sunniva, npc: hill.reck, what: Tobias Reck}}
+        - {text: "Then I'll go to the moot.", when: [{flag: crane_exposed}, {not: {flag: told_the_moot}}]}
+        - {text: "Not yet."}
+    spoke:
+      say: They haven't thrown me off the wall. I find I had made no plan for that. What will you ask them to do about it?
+      options: [{text: "I'm still deciding."}, {text: "What would you do?", go: advice}]
+    advice:
+      say: Hold it. But I would, wouldn't I. I've been holding it so long I've forgotten what my hands are for.
+  topics:
+    - words: [sea, tide, tables, table]
+      when: {any: [{flag: crane_spoke}, {flag: told_the_moot}]}
+      say: False, and I made them so. Ask me something easier.
+    - words: [sea, tide, tables, table]
+      say: They're printed every month, and they hang where everyone can read them. I'd rather not add to them.
+    - words: [reck, tobias]
+      say: A glazier's husband. He bought sand for her. That's all I'm able to say.
+    - words: [sunniva, arden]
+      say: She has a good deal to forgive this town for.
+    - words: [wall, sill, pumps, levy]
+      say: Public works are expensive, and always later than one says.
+  unknown: Bring it to the moot.
+venn:
+  start:
+    - {when: {quest: {quest: hill.owed, stage: tables}}, go: tea}
+    - {when: {quest: {quest: hill.owed, stage: proof}}, go: proof}
+    - {go: hello}
+  nodes:
+    hello:
+      say: Tide tables are by the door. They're free. Would you like some tea?
+      options:
+        - {text: "Why do you measure it all twice?", when: {any: [{flag: pointed_to_venn}, {visited: hill.cistern}, {flag: taught_by_sunniva}]}, do: [{begin: hill.owed}, {advance: {quest: hill.owed, stage: tables}}], go: twice}
+        - {text: "Yes, please.", go: drink}
+        - {text: "No, thank you."}
+    drink:
+      say: It's the water. I'm so sorry. It's got a taste to it lately.
+    tea:
+      say: You're, ah, you're from Mistress Lune. She has a way of sending people. Tea?
+      options:
+        - {text: "No tea. What do you measure, not what do you print?", go: twice}
+        - {text: "In a minute."}
+    twice:
+      say: >-
+        Six and three quarters. That's the safe hours. The board says eight. I print eight. I've set that
+        same piece of type every month for six years. I've started to dream it.
+      options: [{text: "Who told you to?", go: who}, {text: "People go out there.", go: people}]
+    people:
+      say: Nineteen, that the chapel knows of. Eighteen before me. I know which one was mine.
+      options: [{text: "Who told you to?", go: who}]
+    who:
+      say: >-
+        I won't say it. I gave my word, and it is the only thing I've kept. But I've worked in this room for
+        thirty years and never once washed the walls. Take this. It's the real one. There's a copy in my
+        coat, in case I ever turn out to be brave.
+      do: [{give: hill.true_table}, {set: knows_tables_false}, {advance: {quest: hill.owed, stage: proof}}, {warm: 10}]
+    proof:
+      say: I'm going to go and look at the cistern. You'll have the room to yourself. The salt's best just by the press.
+      options: [{text: "Thank you, Aldous."}]
+  topics:
+    - words: [tables, table, tide, hours, sea]
+      say: They're by the door. They're, ah, they're very neatly printed.
+    - words: [reck, tobias, drowned]
+      say: I read the names in the chapel. I read the last one more often.
+    - words: [salt, memory, crust]
+      say: It's a lattice. It sets round a sound the way ice sets round a leaf. I wrote a paper. The conclusion was, mind what you say.
+    - words: [lune, children]
+      say: Her nineteen children's figures agree with mine to an inch. I had to write back and thank them for their interest.
+  unknown: I couldn't give you a figure for that.
+pike:
+  start:
+    - {when: [{quest: {quest: hill.fever, stage: gather}}, {has: {item: flats.samphire, count: 2}}], go: two}
+    - {when: [{quest: {quest: hill.fever, stage: gather}}, {has: flats.samphire}], go: one}
+    - {when: {quest: {quest: hill.fever, stage: gather}}, go: none}
+    - {when: {quest: {quest: hill.fever, stage: more}}, go: more}
+    - {when: {quest_done: hill.fever}, go: after}
+    - {go: hello}
+  nodes:
+    hello:
+      say: Bleeding? No? Then you've got legs. I need somebody with legs.
+      options:
+        - {text: "What for?", go: fever}
+        - {text: "They're spoken for."}
+    fever:
+      say: >-
+        Pan fever, two cases. It settles in the chest. There's a plant for it, red samphire, grows out in the
+        eelgrass and nowhere else. One bunch makes one bottle. I've a child of six in there, and a man of
+        seventy-one, and I've got no bottles.
+      options:
+        - {text: "I'll go.", do: [{begin: hill.fever}, {warm: 8}], go: go}
+        - {text: "I'm sorry. I can't."}
+    go:
+      say: South down the shell road and east past the first marker. Low water. If you find a second bunch you can have my job.
+    none:
+      say: Red. Not green. Green is a salad.
+      options: [{text: "I'm on my way."}]
+    one:
+      say: One bunch. One bottle. Don't look at me like that, I did the sum before you left. I'm a surgeon, so I'd choose by who's likelier to live, and it's near enough even. You fetched it. I'd take your view.
+      options:
+        - {text: "The child.", do: [{take: flats.samphire}, {advance: {quest: hill.fever, stage: child}}], go: child}
+        - {text: "Gar. He'd do as much for anyone here.", do: [{take: flats.samphire}, {advance: {quest: hill.fever, stage: gar}}], go: gar}
+        - {text: "Neither yet. I'll find another.", do: [{advance: {quest: hill.fever, stage: more}}], go: risk}
+        - {text: "Wait."}
+    risk:
+      say: Then I'll split what I have and we'll both be sorry or we won't. You've got till about this time tomorrow. Try where trees used to be.
+      do: [{take: flats.samphire}, {set: half_dose}]
+    more:
+      say: They're both still breathing. That's the news. Have you got it?
+      options:
+        - {text: "Here.", when: {has: flats.samphire}, do: [{take: flats.samphire}, {advance: {quest: hill.fever, stage: both}}], go: both}
+        - {text: "Not yet."}
+    two:
+      say: Two. You've got two. Do you know how seldom anybody comes through that door with enough?
+      options:
+        - {text: "Take them both.", do: [{take: {item: flats.samphire, count: 2}}, {advance: {quest: hill.fever, stage: both}}], go: both}
+    child:
+      say: Right. You'll want to not be here for the next bit. I'll tell Gar. He'll make a joke, and I'll have to laugh at it.
+    gar:
+      say: Right. ...He'll never forgive either of us, you know that? I'll go and find Jory.
+    both:
+      say: Sit down before you fall down. Not there, that's sterile.
+    after:
+      say: You look well. It's a professional opinion, it'd usually be three tallies.
+      options: [{text: "How are they?", go: how}]
+    how:
+      say:
+        - {when: {quest: {quest: hill.fever, ending: both}}, text: "Both insufferable. It's a very good sign."}
+        - {when: {quest: {quest: hill.fever, ending: the child}}, text: "She's back at her chalk line. We buried Gar on the landward side, where he said the view was dull enough to rest."}
+        - {when: {quest: {quest: hill.fever, ending: the old man}}, text: "Gar's mending. He sits out in Back Lane and does the chalk line, every week. Nobody asked him to."}
+        - {when: {quest: {quest: hill.fever, ending: too late}}, text: "I gave the last half to the child. It was enough for one. It generally is."}
+  topics:
+    - words: [fever, samphire, ill, sick, plant]
+      say: Pan fever. Red samphire's the only thing that shifts it. One bunch makes one bottle, and it grows in the eelgrass, east of the first marker, when the water's off.
+    - words: [marn, loan, medicine]
+      say: I don't charge. The medicine comes on Tam's cart, and the cart charges. Then Marn is very understanding. I'd like to understand him with a mallet.
+    - words: [sea, water]
+      say: I treat chests. The chests are getting wetter. I don't need a table to tell me.
+  unknown: Not my department.
+tobit:
+  start:
+    - {when: {has: wreck.log_whole}, go: log}
+    - {go: hello}
+  nodes:
+    hello:
+      say: What have you brought me? Nothing? Nothing is also of interest. I file it under N.
+      options:
+        - {text: "What's missing from the Company shelf?", go: gap}
+        - {text: "What do you want most?", go: want}
+        - {text: "Carry on."}
+    gap:
+      say: You noticed! Harbour Works, volume three. The Warden borrowed it. I've sent reminders. She's sent back very nice notes.
+      do: [{set: heard_of_book}]
+    want:
+      say: The Constance's log. The last page of the last ship in. The Captain says it's lost. It's in pieces is what it is, I've seen a corner of it wrapped round a mussel.
+      do: [{begin: wreck.last_log}]
+      options: [{text: "I'll keep an eye out."}]
+    log:
+      say: Is that... don't tell me. May I hold it? I'll only hold it.
+      options:
+        - {text: "It belongs in the archive.", when: {quest: {quest: wreck.last_log, stage: whole}}, do: [{take: wreck.log_whole}, {advance: {quest: wreck.last_log, stage: archived}}, {warm: 25}], go: filed}
+        - {text: "You can hold it. I'm keeping it for now."}
+    filed:
+      say: Not under L. Not under C. I think it gets its own letter.
+  topics:
+    - words: [log, constance, ship, page, pages]
+      say: There's a gap on that shelf the width of three sheets of paper. I dust it.
+    - words: [company, harbour]
+      say: They sold shares in the seabed, did you know, eleven years before it was dry. I've always thought that was optimistic of them.
+      do: [{set: tobit_on_shares}]
+    - words: [perrin]
+      say: I've his pay book. He drew double, his last week. For the night shift.
+  unknown: I haven't got that. Yet. If you find it, you know where I am.
+reck:
+  start:
+    - {when: {believes: {act: common.warned, about: lowtown.sunniva, npc: hill.reck}}, go: knows}
+    - {go: hello}
+  nodes:
+    hello:
+      say: Mind the putty. If you want glass, I fit it. If you want to say something about my husband, everyone has.
+      options:
+        - {text: "Tell me about him.", go: him}
+        - {text: "What do you think happened?", go: happened}
+        - {text: "Just the view."}
+    him:
+      say: He whistled. All the time, the same nine notes. I used to say, Tobias, learn the rest of it. I'd fetch clear sand myself now, but I can't seem to go down past the ropewalk.
+      do: [{warm: 5}]
+    happened:
+      say: She was the guide, and she came back. That's what I think. Is there something else to think?
+      do: [{begin: lowtown.good_name}]
+    knows:
+      say: He was fetching it for me. I told him it could wait. I'm nearly sure I told him it could wait.
+      options:
+        - {text: "He knew you did."}
+        - {text: "The board was false. That's what killed him.", when: {flag: knows_tables_false}, do: [{convince: {act: common.falsified, about: hill.crane, npc: hill.reck, what: the tide tables}}], go: untrue}
+    untrue:
+      say: Isaura Crane sat with me. That whole week. She held my hand, and she knew what was on that board. ...I'd like to be by myself now, and then I'd like to be in the Moot Hall.
+  topics:
+    - words: [sunniva, arden]
+      say: We used to share a pew. We still do. We take turns.
+    - words: [sand, glass]
+      say: White sand, from the outer ribs. The best there is.
+  unknown: I fit windows.
+fenn:
+  start:
+    - {when: {has: wreck.clapper}, go: clapper}
+    - {when: [{quest: {quest: hill.owed, stage: town}}, {any: [{in_force: common.hold_the_sill}, {in_force: common.open_the_door}, {in_force: common.take_the_road}]}], go: stand}
+    - {go: hello}
+  nodes:
+    hello:
+      say: SPEAK UP. I've been standing next to that for thirty years.
+      options:
+        - {text: "WHAT HAPPENED TO THE CLAPPER?", go: gone}
+        - {text: "WHAT'S THE BELL FOR?", go: for}
+        - {text: "NOTHING. SORRY."}
+    gone:
+      say: SOMEBODY took it. Three years gone. Dov says Kit Marrow. I've never asked. I rang all clear the night Tobias Reck walked out. It said so on the board. I've not wanted to ring anything much since.
+      do: [{begin: wreck.clapper}]
+    for:
+      say: When the flats shine I ring, and whoever's out there runs. Used to. Now I've a hand bell, and I can wave.
+    clapper:
+      say: IS THAT... Give it here. No. Wait. What do you want me to do with it?
+      options:
+        - {text: "Ring it by what you see. Not by the board.", do: [{take: wreck.clapper}, {advance: {quest: wreck.clapper, stage: rung}}, {warm: 25}], go: rung}
+        - {text: "I haven't decided."}
+    rung:
+      say: They hang the clapper, and lean. The sound goes out over the roofs, across the flats and off the edge of everything. A mile away, a small light bobs up and down. "THAT'S EDDA," Fenn shouts. "SHE HEARD."
+    stand:
+      say: The town's chosen. You were part of how. Shall I put your name under it in the book?
+      options:
+        - {text: "Put me down for holding the Sill.", when: {in_force: common.hold_the_sill}, do: [{advance: {quest: hill.owed, stage: held}}]}
+        - {text: "Put me down for opening the door.", when: {in_force: common.open_the_door}, do: [{advance: {quest: hill.owed, stage: opened}}]}
+        - {text: "Put me down for the road.", when: {in_force: common.take_the_road}, do: [{advance: {quest: hill.owed, stage: left}}]}
+        - {text: "I don't stand with it. I'll propose something else."}
+  topics:
+    - words: [bell, clapper, storm]
+      say: CAN'T RING IT. NOTHING IN IT TO RING WITH. ASK DOV KESSLER, HE'S GOT AN OPINION.
+    - words: [edda, lamp]
+      say: Her light and my bell. We've never had a conversation. We've been having it for twenty years.
+  unknown: WHAT?

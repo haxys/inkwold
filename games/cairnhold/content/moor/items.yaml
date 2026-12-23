@@ -1,0 +1,9 @@
+fleece: {name: hoar fleece, nouns: [fleece, wool], description: "White, thick and greasy, and frost runs off it like water.", bulk: 2, worth: 24, tags: [material, hide, cloth]}
+horn: {name: ram's horn, nouns: [horn], description: "It goes round twice. If you hold it to your ear, you can hear someone disapproving.", bulk: 2, worth: 38, tags: [trinket, material]}
+glove: {name: frozen glove, nouns: [glove], description: "Good leather, silver thread, for a left hand. There is a set of initials. You hope that they are from a long time ago.", bulk: 0, worth: 30, tags: [trinket]}
+ring: {name: captain's arm-ring, nouns: [arm-ring, ring, bracelet], description: "Twisted silver. There are notches in it, one for each person she had to feed.", bulk: 0, worth: 90, tags: [trinket, material]}
+button: {name: brass button, nouns: [button], description: "Brass, with a gate on it. It has been polished until the gate is nearly gone.", bulk: 0, worth: 80, tags: [trinket]}
+cloak: {name: shepherd's cloak, nouns: [cloak], description: "One whole fleece, with a twist of red wool at the neck. It is so that they can find you.", bulk: 4, worth: 260, tags: [armour], wear: body, lends: {warmth: 30, armour: 16, health: 20}}
+blue_ice: {name: piece of blue ice, nouns: [ice, piece], description: "It doesn't melt. There is a bubble of very old air in it, and you have promised yourself not to let it out.", bulk: 1, worth: 130, tags: [trinket, material]}
+rime_crown: {name: rime crown, nouns: [crown], description: "Frost, in points, and it never gets any less. Under it, your head is perfectly clear.", bulk: 1, worth: 340, tags: [armour], wear: head, lends: {armour: 7, ember: 25, warmth: 15}}
+icebreaker: {name: icebreaker, nouns: [pick, axe, weapon], description: "Somebody was digging their way out with it. You like to think that they got there.", bulk: 6, worth: 380, tags: [weapon], wear: main hand, lends: {power: 21, health: 15}}

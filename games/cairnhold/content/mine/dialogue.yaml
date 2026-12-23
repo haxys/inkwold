@@ -1,0 +1,68 @@
+dace:
+  start:
+    - {when: [{quest: {quest: mine.dace, stage: find}}, {not: {flag: found_dace}}], go: found}
+    - {when: {quest: {quest: mine.dace, ending: the mine opened}}, go: open}
+    - {when: {quest: {quest: mine.dace, ending: a quiet seam}}, go: pie}
+    - {go: hello}
+  nodes:
+    open:
+      say: You told him. No, no, I'm not cross. They stay behind the line when I ask. They all stop when I put my hand up. I didn't think that people could.
+      options:
+        - text: Will it hold?
+          go: safe
+        - text: You're good at this.
+    pie:
+      say: He came in! He walked straight in, with a pie. He's coming again on the seventh day. You didn't say about the silver. I can tell, because he brought one fork.
+      options:
+        - text: What is that glow, further down?
+          go: glow
+        - text: Your secret's safe.
+    hello:
+      say: Oh! Visitors. Don't lean on that. Or that. That one's fine.
+      options:
+        - text: Do you live down here?
+          go: live
+        - text: Is it safe?
+          go: safe
+        - text: I'll stand very still.
+    live:
+      say: It's the same warmth all year, and nobody talks. The moths are a problem, but they keep to the warm end. You can have some silver, if you're careful. Three lumps. Then let it rest.
+      options:
+        - text: What is that glow, further down?
+          go: glow
+        - text: Thank you.
+    glow:
+      say: Ember, just sitting in the rock. It's older than the town. It isn't getting any lower. I check. So whatever is wrong with your lamp, it isn't that.
+      options:
+        - text: That's worth knowing.
+    safe:
+      say: No! But you can hear it thinking about it, if you're quiet. People weren't quiet.
+    found:
+      say: Brand sent you! Is he well? Is he still doing the thing with the cup? I ought to have gone up. I meant to. Then I found this, and I couldn't think what to say.
+      options:
+        - text: He thinks you're dead.
+          go: dead
+        - text: That's a great deal of silver.
+          go: silver
+    dead:
+      say: Oh. Oh, no. No, I'm only thinking. Tell him I'm sorry. Tell him... look. There's a thing that you had better not tell him.
+      options:
+        - text: The silver.
+          go: silver
+    silver:
+      say: >-
+        It goes back forty yards. If they knew, they'd open it all up again. Edda wrote down thirty-one names, the last time. I'm on good terms with this hill, but only me, and only just.
+        Tell him I'm alive. I'd sooner you told him that was all.
+      do: [{set: found_dace}]
+      options:
+        - text: The town could use it.
+          go: use
+        - text: I'll think about what to say.
+    use:
+      say: It could. It could use thirty-one people, as well. It's all right. You've a kind face. Do what you think.
+  topics:
+    - words: [crack, winch, cold]
+      say: There's a crack at the bottom of the winch, on the north side. It goes right up through the mountain. I went to the end, once. There was a house. I came back down.
+    - words: [moth, moths]
+      say: Don't bother burning them. They like it.
+  unknown: I've been out of things, a bit.

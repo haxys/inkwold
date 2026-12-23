@@ -1,0 +1,8 @@
+testing: {strength: 10, after: 25, words: "Is this on?"}
+mill: {strength: 18, after: 45, words: "Below the mill. Everybody below the mill."}
+said_it: {strength: 26, after: 60, words: "I said it and I said it."}
+chair: {strength: 40, words: "You're in my chair, honey.", do: [{tell: {text: "There's someone in the studio you can't quite look at. You could “talk to the voice”.", tone: notice}}]}
+lou: {strength: 48, when: [{not: {flag: knows_lou}}], words: "Lou? Lou, I've lost the light. Lou, put me back.", do: [{tell: {text: "Lou. That's the engineer, out in the transmitter hut.", tone: quiet}}]}
+ruthie: {strength: 56, after: 150, words: "Ruthie, if you can hear this, don't you wait for me."}
+nine_words: {strength: 66, after: 180, words: "How many words went out? I counted nine. Was it nine?"}
+home: {strength: 85, words: "I'll do it from here. You go on home."}

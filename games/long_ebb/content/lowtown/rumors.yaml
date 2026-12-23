@@ -1,0 +1,12 @@
+# What people already believe. Some of it is wrong, and somebody is paying for that.
+
+grete_hob: {holder: lowtown.hob, act: common.short_weighed, about: lowtown.grete, what: bread, room: lowtown.bakery, confidence: 75}
+grete_nessa: {holder: lowtown.nessa, act: common.short_weighed, about: lowtown.grete, what: bread, room: lowtown.bakery, confidence: 90}
+grete_marn: {holder: works.marn, act: common.short_weighed, about: lowtown.grete, what: bread, confidence: 60}
+sunniva_hob: {holder: lowtown.hob, act: common.led_astray, about: lowtown.sunniva, what: Tobias Reck, confidence: 70}
+sunniva_nessa: {holder: lowtown.nessa, act: common.led_astray, about: lowtown.sunniva, what: Tobias Reck, confidence: 60}
+sunniva_magda: {holder: hill.reck, act: common.left_to_drown, about: lowtown.sunniva, what: Tobias Reck, confidence: 85}
+sunniva_marn: {holder: works.marn, act: common.led_astray, about: lowtown.sunniva, what: Tobias Reck, confidence: 55}
+kit_dov: {holder: lowtown.dov, act: common.stole, about: wreck.kit, what: the chapel bell's clapper, room: hill.bell_tower, confidence: 80}
+kit_fenn: {holder: hill.fenn, act: common.took, about: wreck.kit, what: the chapel bell's clapper, room: hill.bell_tower, confidence: 60}
+perrin_tobit: {holder: hill.tobit, act: common.quarrelled, about: lowtown.perrin, what: Captain Maar, confidence: 40}

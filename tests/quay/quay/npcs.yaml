@@ -1,0 +1,5 @@
+anna: {name: Anna, description: A baker., home: quay.square, traits: [voice, trader, gossip, exact], bonds: {quay.cobb: -20}}
+bo: {name: Bo, description: A miller., home: quay.mill, traits: [voice, poor]}
+cobb: {name: Cobb, description: A walker., home: quay.hall, traits: [voice, poor]}
+dell: {name: Dell, description: A carter., home: quay.mill,
+  routine: [{from: "00:00", at: quay.mill}, {from: "09:00", at: quay.square}]}

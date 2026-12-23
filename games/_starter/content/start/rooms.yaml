@@ -1,0 +1,18 @@
+clearing:
+  name: The Clearing
+  description:
+    - Short grass, tall trees, and a cabin with its door open.
+    # A passage with "when" is only shown while that holds.
+    - when: whistled
+      text: Something in the trees is still practising your three notes.
+  details:
+    trees, grass: Somebody looks after this place. You could be that somebody.
+  exits: {in: start.cabin}
+
+cabin:
+  name: The Cabin
+  description: One room, swept. There is a hook by the door with nothing on it.
+  details:
+    hook: The size of hook that a lantern goes on.
+  exits: {out: start.clearing}
+  stock: [{item: start.lantern}]

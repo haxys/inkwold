@@ -1,0 +1,2 @@
+ring: {name: frosted ring, nouns: [ring], description: "Heavy gold with frost on it that doesn't melt. Your finger aches just from looking.", bulk: 0, tags: [trinket], worth: 120}
+skin: {name: adder skin, nouns: [skin], description: "White as paper, and it whispers.", bulk: 0, worth: 12, tags: [material, trinket]}

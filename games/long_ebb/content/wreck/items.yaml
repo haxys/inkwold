@@ -1,0 +1,46 @@
+log_page_one:
+  name: mussel-stained page
+  plural: mussel-stained pages
+  nouns: [page, stained page]
+  description: Torn from a ruled book. The ink has gone brown, and half of it was eaten by something with small teeth.
+  text: "“4.10 p.m. Harbour light in sight, fine on the port bow. Cook asks may he throw the soup away. No.”"
+  bulk: 0
+  tags: [keepsake]
+  visible: {not: {any: [{has: wreck.log_page_one}, {has: wreck.log_whole}]}}
+log_page_two:
+  name: oil-dark page
+  plural: oil-dark pages
+  nouns: [page, dark page]
+  description: Translucent with oil. You read it by holding it up to a light.
+  text: "“5.41 p.m. Signal from shore, by lamp, twice repeated: HOLD OFF. GATE CLOSING ONE HOUR. What gate? Held on.”"
+  bulk: 0
+  tags: [keepsake]
+  visible: {not: {any: [{has: wreck.log_page_two}, {has: wreck.log_whole}]}}
+log_page_three:
+  name: chewed page
+  plural: chewed pages
+  nouns: [page, last page]
+  description: It has been slept on by a cat, for years.
+  text: "“6.00 p.m. We are aground. We are aground in our own berth. The water is going past us, out, with lights in it. Nobody has said anything yet. I ought to. I shall in a moment.”"
+  bulk: 0
+  tags: [keepsake]
+log_whole:
+  name: log of the Constance
+  nouns: [log, logbook]
+  description: Three pages, back in order. Her last day afloat.
+  text: "The last line is in a different ink. “Somebody closed it. Find out who.” And under that, much later, smaller: “Leave it.”"
+  tags: [keepsake]
+clapper:
+  name: bell clapper
+  nouns: [clapper]
+  description: As long as your arm, with a pear of bronze on the end, rubbed bright. It hums if you hold it by the eye.
+  bulk: 6
+  tags: [keepsake]
+ships_biscuit:
+  name: ship's biscuit
+  nouns: [biscuit]
+  description: Baked for a voyage, forty years back. Not noticeably worse.
+  tags: [food]
+  actions:
+    eat:
+      do: [{tell: "You make a mark on it. It makes one on you."}]

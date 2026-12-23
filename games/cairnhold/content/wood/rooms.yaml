@@ -1,0 +1,152 @@
+edge:
+  name: The Wood's Edge
+  description: >-
+    The first trees are ash, and thin. The ones behind them are not. There is a path, if you want it to be one.
+  details:
+    trees: Oak and yew, and nobody planted them.
+    path: Boots, hooves and something that drags.
+  exits:
+    east: pass.meadow
+    west: wood.path
+    south: wood.wallow
+  actions:
+    iron:
+      label: Strike the iron
+      aliases: [strike iron, strike the iron, hit iron, ring iron, hit the iron]
+      show: [{quest: {quest: watch.irons, stage: walk}}, {not: {flag: iron_wood}}]
+      do: [{set: iron_wood}, {tell: "There is an iron bar on a chain, hung from a post, and it has been there so long that you took it for part of the post. You strike it once. The note goes in among the trees, and doesn't come out. After a moment, though, the birds start."}]
+path:
+  name: The Wood Path
+  description: >-
+    Green light and no wind. Blue smoke hangs to the west. To the north the path goes round a tree as wide as a
+    house. To the south it goes down into a dell, and the birds don't.
+  details:
+    smoke: It smells of charcoal and burnt sugar.
+    birds: They stop at the lip of the dell as if there were glass across it.
+  exits:
+    east: wood.edge
+    north: wood.oak
+    west: wood.clamp
+    south: wood.dell
+  actions:
+    lamp:
+      label: Light the wayside lamp
+      aliases: [light lamp, light the lamp, light wayside lamp]
+      show: [{quest: {quest: lamps.wayside, stage: light}}, {not: {flag: lamp_wood}}]
+      when: {left: {of: ember, at_least: 15}}
+      do: [{spend: {of: ember, by: 15}}, {set: lamp_wood}, {tell: "There is a lamp on a leaning post, with a wasps' nest in it. You move the nest, and put your hand round the wick, and think about somebody being late. It catches, and hangs there in the green like a yellow pear. Someone to the west says “well, now,” quite loudly."}]
+      otherwise: [{tell: It would take 15 Ember. You haven't that much in you just now.}]
+wallow:
+  name: The Wallow
+  description: >-
+    Mud, roots and a smell you could lean on. Everything soft has been dug up, and everything hard has been rubbed
+    smooth to the height of your ribs.
+  details:
+    mud: Hoofprints. Deep ones.
+    roots: Emberroot, some of them. The pigs like it. Perhaps that is what is wrong with the pigs.
+  exits:
+    north: wood.edge
+    south: wood.hollow
+  residents:
+    - {npc: wood.boar, every: 25}
+hollow:
+  name: The Thorn Hollow
+  description:
+    - A bowl of blackthorn, with one way in, and that has been widened. The trunks on both sides are worn through at the height of your chin.
+    - when: {present: wood.sow}
+      text: What you took for the far bank is breathing.
+  details:
+    thorn, thorns, blackthorn: There is bristle on every one of them, as long as your hand.
+    trunks: She scratches there. The trees have given up.
+  exits:
+    north: wood.wallow
+  residents:
+    - {npc: wood.sow, every: 180}
+oak:
+  name: The Split Oak
+  description: >-
+    Lightning opened it from top to bottom and it went on growing, in two halves, out of spite. You could walk
+    through it. Someone has, often. There is a hush beyond it that is people being quiet.
+  details:
+    tree, halves: Someone has cut a small eye in the bark. It looks north.
+    eye: Thieves' work. It means they are at home.
+  exits:
+    south: wood.path
+    north: wood.camp
+  actions:
+    hart:
+      label: Wait for the hart
+      aliases: [wait for hart, wait for the hart, watch for hart, wait for the white hart]
+      show: [{quest: {quest: pasts.hart, stage: wait}}]
+      when: {unseen: {}}
+      do: [{set: hart_near}, {practise: {skill: ways.shadow, amount: 10}}, {tell: "You wait. The light goes long and yellow. Then the gap in the oak has something white in it. It comes through one foot at a time, and it is favouring one of them. It lies down in the leaves. You could touch it."}]
+      otherwise: [{tell: "It would see you before you saw it. “Sneak” first, and then wait."}]
+    draw:
+      label: Draw out the arrow
+      aliases: [draw arrow, draw the arrow, pull out arrow, take out the arrow, free hart]
+      show: [{quest: {quest: pasts.hart, stage: choose}}]
+      do: [{set: hart_freed}, {tell: "You put one hand flat on its side. It shivers, and doesn't move. You don't think about anything at all, for about as long as it takes to say this, and then you have an arrowhead in your hand."}]
+    finish:
+      label: Finish it
+      aliases: [finish it, kill hart, kill the hart, take the shot]
+      show: [{quest: {quest: pasts.hart, stage: choose}}]
+      do: [{set: hart_killed}, {tell: "It looks at you, at the end, and it doesn't seem surprised. You had always wondered whether it would be."}]
+camp:
+  name: The Hidden Camp
+  description: >-
+    Three tents and a cold fire in a fold of the ground. Everything here is good, and none of it matches. An iron-bound box
+    sits under a cloak in the largest tent, being ignored by people who are very aware of it.
+  details:
+    tents: Each has two ways out.
+    cloak: It is a much better cloak than the tent is a tent.
+    box, strongbox: "Painted on the lid, in red and yellow: C. HALE. PRIVATE."
+  exits:
+    south: wood.oak
+  residents:
+    - {npc: wood.thief, count: 2, every: 40}
+  actions:
+    lift:
+      label: Take the strongbox
+      aliases: [take box, take strongbox, take the box, steal box, steal strongbox]
+      when: [{any: [{quest: {quest: wood.strongbox, stage: find}}, {quest: {quest: wood.strongbox, stage: decide}}]}, {not: {has: wood.strongbox}}]
+      do:
+        - if:
+            when: {any: [{unseen: {}}, {not: {present: wood.thief}}]}
+            then: [{tell: You draw the box out from under the cloak. It is heavier than it looks.}, {give: wood.strongbox}, {practise: {skill: ways.shadow, amount: 10}}]
+            else: [{tell: "A hand comes down on the lid. “That's not yours,” says somebody, with a straight face."}]
+clamp:
+  name: The Charcoal Clamp
+  description: >-
+    A smoking mound of turf as big as a cottage, and beside it a cottage as big as a cupboard. Everything within
+    twenty feet is black, including the hens.
+  details:
+    mound, clamp: It has to be watched all night. It has been watched all night for thirty years.
+    hens: They were white once. They have adapted.
+  exits:
+    east: wood.path
+    west: wood.hut
+hut:
+  name: Rusk's Hut
+  description: >-
+    One room on stilts, hung with skins and with things for making more of them. Whoever lives here can see you from the
+    window long before you can see the window.
+  tags: [bench]
+  details:
+    skins: Boar, wolf, and one that you can't name.
+    window: There is a stool at it, and a bow beside the stool.
+  exits:
+    east: wood.clamp
+dell:
+  name: The White Dell
+  description: >-
+    Somebody seems to have hung out sheets. They run from tree to tree and down to the ground, and they move a
+    little, though there is no wind. There are lumps in them.
+  details:
+    sheets: Web. It takes hold of your sleeve and has to be talked out of it.
+    lumps: Hares. A hat. You stop looking.
+  exits:
+    north: wood.path
+  residents:
+    - {npc: wood.spinner, count: 2, every: 30}
+  stock:
+    - {item: craft.runners_shoes, every: 720}

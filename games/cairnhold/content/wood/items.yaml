@@ -1,0 +1,21 @@
+strongbox:
+  name: iron-bound box
+  nouns: [strongbox, box]
+  description: "“C. HALE. PRIVATE.” It is locked, and something inside it slides when you tilt it."
+  bulk: 12
+  actions:
+    open:
+      label: Force the lock
+      aliases: [force, unlock, pick, force lock, pick lock]
+      when: [{not: {flag: opened_box}}, {any: [{skill: {skill: ways.arms, at_least: 20}}, {skill: {skill: ways.shadow, at_least: 20}}]}]
+      do:
+        - tell: >-
+            The lock gives. There is silver, but not much. The rest is paper: every debt in Cairnhold, in Corvin's neat hand, going back
+            fifteen years. Ott, 40. Sef, 25. The Quiet House, 310. Across every one of them, in red, is the word “forgotten”.
+        - set: opened_box
+tusk: {name: boar tusk, nouns: [tusk], description: As long as your hand and yellow as old soap., bulk: 1, worth: 20, tags: [trinket, material]}
+hide: {name: boar hide, nouns: [skin], description: "Thick, bristly and still arguing.", bulk: 6, worth: 24, tags: [material, hide]}
+silk: {name: hank of silk, plural: hanks of silk, nouns: [silk, web], description: "Grey-white, and stronger than it has any need to be.", bulk: 0, worth: 16, tags: [material, cloth]}
+purse: {name: cut purse, nouns: [purse], description: Somebody else's initials are on it. Several somebodies'., bulk: 0, worth: 28, tags: [trinket]}
+great_tusk: {name: great tusk, nouns: [tusk], description: "As long as your arm. Somebody has cut notches in it, near the root, and you can't think how they got there.", bulk: 3, worth: 75, tags: [trinket, material]}
+bristle_coat: {name: bristle coat, nouns: [coat, hide], description: "Hide as thick as a door, with the bristle left on. People give you room.", bulk: 9, worth: 240, tags: [armour], wear: body, lends: {armour: 22, health: 15}}

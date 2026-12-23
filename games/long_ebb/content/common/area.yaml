@@ -1,0 +1,4 @@
+common:
+  name: Goods and Customs
+  summary: Things, deeds and rules that belong to no single place.
+  order: 90

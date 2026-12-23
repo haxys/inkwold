@@ -1,0 +1,76 @@
+# Help for things every game on this engine shares. Commands document themselves.
+
+moving:
+  title: Getting around
+  keywords: [move, walk, direction, map, exits]
+  mechanics: [movement]
+  body: >-
+    Type a direction such as “north”, or its first letter. Ways out are listed under every
+    place you enter. To go back somewhere you have already been, name it: “travel to” and the
+    place. “Go back” takes your last step again the other way, and “where is” with a name says
+    where you last saw someone. “Follow” someone to stay with them. The map fills in as you
+    explore, and hollow marks on it are ways you have not tried.
+
+talking:
+  title: Talking to people
+  keywords: [conversation, dialogue, ask, npc]
+  mechanics: [conversation]
+  body: >-
+    “Talk to” someone to hear what is on their mind, then choose a reply by number, by
+    clicking, or by typing something close to it. “Ask someone about something” raises your
+    own subject. People have routines, so someone who is not here now may be back later.
+
+quests:
+  title: Your journal
+  keywords: [story, task, goal, stuck]
+  mechanics: [quests]
+  body: >-
+    When someone draws you into their troubles it goes in your journal. Type “journal” to see
+    where things stand and “hint”, or “what now”, for a nudge. Many stories have more than one ending, and
+    people remember which one you chose.
+
+carrying:
+  title: Carrying things
+  keywords: [bulk, weight, capacity, items, container]
+  mechanics: [carrying]
+  body: >-
+    You can only carry so much. “Inventory” shows how much you have, and how much you could. Looking at
+    something says what it would add, and small things such as a letter add nothing. A bag may let you carry more, if there is one to be had. Some things hold other things: “put the letter in the satchel”.
+
+speaking:
+  title: Making yourself understood
+  keywords: [parser, commands, typing, words]
+  mechanics: [parsing]
+  body: >-
+    Type what you want to do in plain words. “Pick up the lamp”, “give it to Mara” and “what is
+    that noise” all work. If something could mean two things you will be asked which, and you
+    can answer with a number or a word. You can also string things together: “take the lamp,
+    then go north”. Tab completes; the up arrow brings back earlier lines.
+
+lives:
+  title: People and their days
+  keywords: [npc, routine, needs, memory, regard, relationships]
+  mechanics: [routines, regard]
+  body: >-
+    Everyone you meet keeps hours, gets hungry or lonely, likes some people and not others,
+    and remembers what they saw. Give someone a thing they need and they will think better of
+    you. None of this waits for you to be there.
+
+leaving:
+  title: Leaving and coming back
+  keywords: [quit, disconnect, reconnect, password, save]
+  mechanics: [reconnecting]
+  body: >-
+    Everything is saved as you go. Close the window whenever you like: you will come back to
+    the same spot, in the same conversation, with your recent text still on screen. Set a
+    password with “password” if you want to return from another device.
+
+building:
+  title: Building
+  keywords: [build, builder, create, edit, workshop, drafts, publish]
+  body: >-
+    Some players may change the world from inside it. If you can, “build” shows your drafts and
+    “build create”, “build edit” and “build set” make new ones. Only you see a draft. “build
+    playtest” lets you walk about in a private copy that has them, “build check” finds mistakes,
+    and “build publish” makes them real for everyone. “build undo” puts things back. The
+    builder's guide takes you through a first room, person and quest.

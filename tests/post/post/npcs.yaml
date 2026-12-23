@@ -1,0 +1,4 @@
+clerk: {name: Una Post, short: Una, description: Neat., pronouns: she, home: post.office, dialogue: post.clerk}
+dog: {name: dog, description: Brown., pronouns: it, many: true, home: post.lane}
+hermit: {name: Alder Rook, short: Alder, description: A beard with a person in it., pronouns: he, home: post.hill}
+aunt: {name: Aunt Bea, short: Bea, description: Large., pronouns: she, home: post.lane}

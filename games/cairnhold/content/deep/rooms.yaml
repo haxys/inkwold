@@ -1,0 +1,216 @@
+steps:
+  name: The Drowned Steps
+  description: >-
+    The rails go down into black water, and beside them, a little to the left, where you wouldn't look, are steps. They are cut
+    for longer legs than yours. After the ninetieth it is dry, and after the two hundredth it is warm.
+  details:
+    steps: Not one of them is worn. Whoever cut these never used them.
+    water: It stops at a line in the air, like water in a jar. You decide not to think about the jar.
+  exits:
+    up: mine.flooded
+    north: deep.road
+road:
+  name: The Under-Road
+  description: >-
+    A tunnel as wide as a street and as straight as a rule. The floor is fitted stone, and there is a kerb. Every forty paces
+    there is a bracket for a lamp, and no lamp. Far off, something knocks, three times, and waits.
+  details:
+    kerb: For carts. There was going to be traffic.
+    brackets: Bronze, and shaped like a hand held open.
+    knocking: Three, and a gap. Three, and a gap. It isn't a person. A person would have stopped.
+  exits:
+    south: deep.steps
+    west: deep.garden
+    east: deep.sump
+    north: deep.crossing
+garden:
+  name: The Pale Garden
+  description: >-
+    Shelves of black earth, floor to roof, and in them mushrooms as white as plates. It is all in rows. A kettle is boiling on a crack
+    in the floor.
+  details:
+    mushrooms: They turn a little to follow you. It is probably the draught.
+    kettle: It has always just boiled.
+    rows: You couldn't get a knife between them. Whoever keeps this doesn't do it by eye.
+  exits:
+    east: deep.road
+sump:
+  name: The Sump
+  description: >-
+    Everything that has ever run downhill in this mountain has ended up here. There is a silver line along the wall at the height that the
+    water reached. Lumps of grey rock lie about in it. One of them has just crossed its legs.
+  details:
+    line, silver: Real silver. It came out of the water, a little every year, for a thousand years.
+    lumps, rock: Count them. Count them again.
+  exits:
+    west: deep.road
+    north: deep.kiln
+  residents:
+    - {npc: deep.louse, count: 2, every: 30}
+kiln:
+  name: The Cold Kilns
+  description: >-
+    Nine brick domes in a row, black inside and out. They made lamps here. The floor is soft with soot, and it isn't lying quite
+    as flat as soot should.
+  details:
+    domes, kilns: In the last of them is a tray of forty glass chimneys, all perfect. Nobody came back to take them out.
+    soot, floor: There is a shape in it, like someone asleep. Then there isn't.
+  exits:
+    south: deep.sump
+    north: deep.furnace
+  residents:
+    - {npc: deep.lampblack, count: 2, every: 30}
+furnace:
+  name: The Furnace Hall
+  description:
+    - The kilns were fed from here. It is the only warm room under the mountain, and it is much too warm. The floor plates tick.
+    - when: {present: deep.stoker}
+      text: Something is shovelling, with its back to you, and there is nothing in the shovel, and the fire goes up all the same.
+  details:
+    plates, floor: Iron, a yard across. Some of them are glowing along one edge.
+    fire, furnace: You can't see what it's burning. You have an idea that it is time.
+  exits:
+    south: deep.kiln
+  residents:
+    - {npc: deep.stoker, every: 180}
+crossing:
+  name: The Four Ways
+  description:
+    - >-
+      A round hall with a pillar in the middle and a road going off each side. There are words over every arch. Whoever built this expected
+      to be asked the way.
+    - when: {holds: {contest: hold.lines, faction: delve.delvers}}
+      text: "A cage stands beside the pillar, on two fat ropes, with a bell, and a sign in chalk: UP. MIND YOUR HAT."
+  details:
+    words, arches, pillar: "South, THE WATER. North, THE WEATHER. East, THE WARMTH. West there were words too, and somebody has taken a hammer to them."
+  exits:
+    south: deep.road
+    west: deep.tally
+    north: deep.foot
+    east: deep.works
+    up:
+      to: hold.smithy
+      hidden: {not: {holds: {contest: hold.lines, faction: delve.delvers}}}
+      label: the hoist
+tally:
+  name: The Shut Door
+  description:
+    - An iron door across the whole tunnel, barred on this side. It has bulged a little towards you, in the middle, at the height of a pair of hands.
+    - when: {not: {any: [{has: delve.board}, {quest_done: delve.tally}]}}
+      text: A tally board hangs beside it. There are thirty-one hooks on it, and a brass tag on every one.
+    - when: {quest: {quest: delve.tally, ending: the names read out}}
+      text: There is a nail in the wall beside it, and on the nail is a wreath of ash twigs. It is this year's.
+  details:
+    door: You put your ear to it. It is only a door.
+    bar: Three men would have had to lift it. They would have had to agree to.
+    tags, board, hooks: A tag goes on the hook when you go in. It comes off when you come out.
+  exits:
+    east: deep.crossing
+  actions:
+    board:
+      label: Take down the tally board
+      aliases: [take board, take the board, take tally board, take down board, read board, read tags, take tags]
+      show: [{quest: {quest: delve.tally, stage: find}}, {not: {has: delve.board}}]
+      do:
+        - tell: >-
+            Thirty-one tags. On the back, in chalk, in a hand that shook: “Fire in the west level. Barred by order, to save the rest. They were alive. I could hear them. God forgive the Company, for I
+            shan't. T. Holt, overman.” There is no mention of that in any of the books upstairs.
+        - give: delve.board
+works:
+  name: The Workings
+  description:
+    - The road stops being a road, and is a hole that something is making. The walls are fresh and wet and marked in threes.
+    - when: [{present: deep.digger}, {not: {flag: digger_told}}]
+      text: It stands with its back to you, as tall as the tunnel. It draws back an arm, and knocks three times, and waits to be told that it can stop.
+    - when: {flag: digger_told}
+      text: The Digger has turned round. It is working its way along the wall you pointed at, tidying the edges.
+    - when: [{not: {present: deep.digger}}, {not: {flag: digger_told}}]
+      text: There is a great deal of bronze lying about in it, some of it still turning over.
+  details:
+    marks, walls: Three, and three, and three. It has been at this for longer than there have been people to hear it.
+    plate: "On its back, where it couldn't have read it: DIG UNTIL TOLD."
+  exits:
+    west: deep.crossing
+    east:
+      to: deep.seat
+      when: {any: [{not: {present: deep.digger}}, {flag: digger_told}, {unseen: {}}]}
+      blocked: It fills the tunnel from side to side, and it hasn't noticed that you aren't rock. You would have to stop it, or slip by behind its arm, or give it something else to do.
+  residents:
+    - {npc: deep.digger, every: 90}
+  actions:
+    order:
+      label: Give it a new order
+      aliases: [give order, tell digger to stop, give new order, order digger, tell digger, command digger, tell it to stop]
+      show: [{quest: {quest: deep.knocking, stage: go}}, {present: deep.digger}]
+      when: {any: [{skill: {skill: craft.smithing, at_least: 22}}, {skill: {skill: craft.binding, at_least: 22}}, {skill: {skill: ways.warding, at_least: 28}}]}
+      do:
+        - tell: >-
+            You walk up behind it, between one knock and the next, and put your hand flat on the plate. You don't say anything clever. You say “that's enough, thank you.” Something inside it goes on
+            turning for a while. Then it lowers its arm, and turns round, and looks at you, and holds out its hammer to see what you want done with it.
+        - soothe: {seconds: 600}
+        - set: digger_told
+      otherwise:
+        - tell: There is a plate on its back with letters on it, and something behind the plate that turns. If you knew more about how things are made, or bound, or calmed, you might know where to put your hand. You could also just hit it.
+    still:
+      label: Take the hammer out of its hand
+      aliases: [take hammer, take the hammer, take its hammer, stop the knocking]
+      show: [{quest: {quest: deep.knocking, stage: go}}, {not: {present: deep.digger}}, {bested: deep.digger}]
+      do:
+        - tell: The arm is still going, very slightly, by itself. You take the hammer out of the hand, one finger at a time, and it stops. You hadn't known how loud it was.
+        - set: digger_broken
+seat:
+  name: The Seat of the Fire
+  description:
+    - A room like the inside of a bell. In the middle of the floor there is a hole no wider than a bucket, and in it, not quite touching anything, is a light. The Long Hearth is straight above you. You are looking at what it sits on.
+    - when: {quest: {quest: deep.seat, ending: a door with a guard on it}}
+      text: There is an iron door now, and a stool beside it, and on the wall is a list of names with hours against them.
+    - when: {quest: {quest: deep.seat, ending: carried on}}
+      text: One of the bronze hands on the wall has a lamp in it again.
+    - when: {quest: {quest: deep.seat, ending: a careful working}}
+      text: There is a white line painted round it, and outside the line a neat stack of trays.
+    - when: {quest: {quest: deep.seat, ending: a thing worth knowing}}
+      text: Somebody has swept the floor, right up to the walls, so that nobody could say how many people had been here.
+    - when: {quest: {quest: deep.seat, ending: left sleeping}}
+      text: You put the stone back over most of it. The rest gets out round the edges.
+  details:
+    light, fire, hole: It isn't big. You had thought that it would be big. It is about the size of something you would pick up if it were crying.
+    walls: "Bronze hands, all the way round, held open. Under them, very small: IT WAS HERE FIRST. BE POLITE."
+  exits:
+    west: deep.works
+  actions:
+    guard:
+      label: Shut the door, and set a guard on it
+      aliases: [shut door, set guard, set a guard, guard it, guard fire, guard the fire]
+      show: [{quest: {quest: deep.seat, stage: choose}}, {member: {faction: watch.watch, rank: 3}}]
+      do: [{set: seat_guarded}]
+    carry:
+      label: Carry a flame up to the beacons
+      aliases: [carry flame, carry a flame, take flame, take a flame, light a lamp, light lamp]
+      show: [{quest: {quest: deep.seat, stage: choose}}, {member: {faction: lamps.lamps, rank: 3}}]
+      do: [{set: seat_carried}]
+    open:
+      label: Mark out a careful working
+      aliases: [mark working, open working, mark out working, paint line, dig here]
+      show: [{quest: {quest: deep.seat, stage: choose}}, {member: {faction: delve.delvers, rank: 3}}]
+      do: [{set: seat_worked}]
+    learn:
+      label: Learn the way, and say nothing
+      aliases: [learn way, learn the way, say nothing, keep quiet, keep secret, keep the secret]
+      show: [{quest: {quest: deep.seat, stage: choose}}, {member: {faction: owls.owls, rank: 3}}]
+      do: [{set: seat_secret}]
+    leave:
+      label: Cover it over, and let it sleep
+      aliases: [cover it, cover fire, cover the fire, let it sleep, leave it, put stone back, put the stone back]
+      show: {quest: {quest: deep.seat, stage: choose}}
+      do: [{set: seat_left}]
+foot:
+  name: The Long Climb
+  description: >-
+    A stair that winds round the inside of a shaft. Up at the top there is a square of weather. A cold breath comes down it and
+    a warm one goes up, and they pass each other politely at about the height of your chest.
+  details:
+    weather: It is snowing in it. None of it gets this far.
+    stair: Four hundred and some. There is a landing with a bench. Under the bench is someone's apple core, and it isn't old.
+  exits:
+    south: deep.crossing
+    up: moor.hatch

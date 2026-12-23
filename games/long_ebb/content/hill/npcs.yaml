@@ -1,0 +1,130 @@
+crane:
+  name: Isaura Crane
+  nouns: [warden]
+  role: Warden of the compact
+  description:
+    - Sixty, upright, immaculate to the wrist, and inked from there on. She looks at you as though adding you to something already heavy.
+    - when: {flag: crane_spoke}
+      text: She has slept. It makes her look like someone's sister.
+  pronouns: she
+  home: hill.warden_house
+  traits: [voice, hill, exact, discreet]
+  bonds: {hill.venn: 15, works.marn: 10, hill.tobit: 20, landing.oda: 25, hill.reck: 30, lowtown.lune: -10}
+  dialogue: hill.crane
+  parting:
+    - "You'll excuse me. The town doesn't keep itself."
+    - "We'll have to leave it there. I'm due elsewhere, and so, I expect, are you."
+  idle: [{does: reads a page and feeds it to the fire, at: hill.warden_house}, {does: straightens the chair next to hers and leaves it empty, at: hill.warden_house}]
+  needs:
+    hunger: {per_hour: 5, go: hill.terrace, doing: eating standing up}
+  routine:
+    - {from: "07:00", at: hill.moot_hall, doing: hearing complaints}
+    - {from: "13:00", at: hill.warden_house, doing: writing}
+    - {from: "18:30", at: hill.moot_hall, doing: presiding over a ring of benches}
+    - {from: "21:00", at: hill.warden_house, doing: writing and burning it}
+venn:
+  name: Aldous Venn
+  nouns: [surveyor]
+  role: surveyor of tides
+  description: A thin man folded over a telescope. He is precise about everything except you, whom he keeps not quite looking at.
+  pronouns: he
+  home: hill.tide_office
+  traits: [voice, hill, exact, seawise, discreet]
+  bonds: {lowtown.lune: 35, hill.crane: 5, works.wren: 20, hill.reck: 15}
+  dialogue: hill.venn
+  parting:
+    - "I'm so sorry, I have to take a reading. I'd leave it, but it won't come round again."
+    - "Forgive me. I'm late. I'm fairly sure I'm late."
+  idle: [{does: writes one number in one book and another number in the other, at: hill.tide_office}, wipes a lens and then his eyes with the same cloth]
+  needs:
+    hunger: {per_hour: 6, go: lowtown.bakery, when: {stocks: {shop: lowtown.bakery, item: common.bread}}, doing: buying the smallest loaf, do: [{consume: {shop: lowtown.bakery, item: common.bread}}]}
+  routine:
+    - {from: "06:00", at: hill.tide_office, doing: measuring}
+    - {from: "16:00", at: hill.cistern, doing: tying a thread to a staff}
+    - {from: "17:00", at: hill.tide_office, doing: setting type}
+pike:
+  name: Dr. Halloran Pike
+  short: Dr. Pike
+  nouns: [doctor, surgeon, pike]
+  role: surgeon
+  description: Rolled sleeves, grey crop, no patience for anything that isn't bleeding, and endless patience for anything that is.
+  pronouns: she
+  home: hill.surgery
+  traits: [voice, exact, outsider]
+  bonds: {lowtown.amery: 30, works.bettany: 25, works.marn: -25, hill.crane: 10}
+  dialogue: hill.pike
+  parting:
+    - "Somebody's bleeding, somewhere. They generally are."
+    - "That's all the standing about I can prescribe."
+  idle: [{does: holds a bottle to the light and puts it back in a different place, at: hill.surgery}, washes her hands and then looks at them]
+  needs:
+    hunger: {per_hour: 8, go: lowtown.kettle, when: {stocks: {shop: lowtown.kettle, item: common.broth}}, doing: eating broth and being asked about ailments, do: [{consume: {shop: lowtown.kettle, item: common.broth}}]}
+  routine:
+    - {from: "06:30", at: hill.surgery, doing: counting what is left in the bottles}
+    - {from: "10:00", at: hill.ward, doing: listening to a chest}
+    - {from: "12:00", at: hill.surgery, doing: writing labels}
+    - {from: "20:00", at: hill.ward, asleep: true, doing: asleep in a chair between two beds}
+tobit:
+  name: Tobit Lorn
+  nouns: [archivist]
+  role: archivist
+  description: Round, dusty and delighted. He holds out both hands for whatever you've brought before you have said you've brought anything.
+  pronouns: he
+  home: hill.archive
+  traits: [voice, hill, exact, gossip]
+  bonds: {hill.crane: 15, lowtown.lune: 30, wreck.maar: 20, lowtown.nessa: 10}
+  dialogue: hill.tobit
+  parting:
+    - "Oh, look at the hour! I'll file this under Unfinished."
+    - "I must run. Hold that thought. Date it, if you can."
+  idle: [{does: files something under L and changes his mind, at: hill.archive}, reads aloud to nobody and laughs at the right place]
+  needs:
+    hunger: {per_hour: 9, go: lowtown.bakery, when: {stocks: {shop: lowtown.bakery, item: common.bread}}, doing: eating carefully over a plate, do: [{consume: {shop: lowtown.bakery, item: common.bread}}]}
+  routine:
+    - {from: "08:00", at: hill.archive, doing: filing}
+    - {from: "19:00", at: hill.moot_hall, doing: taking the minutes}
+    - {from: "21:30", at: hill.archive, asleep: true, doing: asleep in the Bs}
+reck:
+  name: Magda Reck
+  nouns: [widow, glazier]
+  role: glazier
+  description:
+    - A handsome, tired woman with putty under her nails and a paintbrush in her apron, the fine sort, for lettering.
+    - when: {believes: {act: common.warned, about: lowtown.sunniva, npc: hill.reck}}
+      text: She has the look of someone who has been carrying a thing by the wrong handle.
+  pronouns: she
+  home: hill.stairhead
+  traits: [voice, hill, parent]
+  bonds: {lowtown.amery: 35, works.ivo: 20, hill.venn: 5, hill.crane: 20}
+  dialogue: hill.reck
+  parting:
+    - "The putty's going off. I'll have to leave you."
+    - "I've a pane to see to. Say it to me another day."
+  idle: [sights along an iron ring as if it were a window frame, whistles two notes and stops]
+  needs:
+    hunger: {per_hour: 7, go: lowtown.bakery, when: {stocks: {shop: lowtown.bakery, item: common.bread}}, doing: buying bread for one, do: [{consume: {shop: lowtown.bakery, item: common.bread}}]}
+  routine:
+    - {from: "07:00", at: hill.stairhead, doing: glazing a window that looks at the sea}
+    - {from: "16:00", at: lowtown.chapel, doing: painting one name}
+    - {from: "18:00", at: hill.moot_hall, doing: sitting near the door}
+    - {from: "20:30", at: hill.stairhead, doing: shutting up for the night}
+fenn:
+  name: Fenn
+  nouns: [ringer, bellringer]
+  role: bell-ringer
+  description: A rangy, half-deaf person with a very loud voice and a scarf in all weathers. They stand like someone holding on to a rope.
+  pronouns: they
+  home: hill.bell_tower
+  traits: [voice, hill, seawise]
+  bonds: {works.sef: 25, wreck.kit: -20, flats.edda: 40, hill.crane: 10}
+  dialogue: hill.fenn
+  parting:
+    - "CAN'T STOP. BELL."
+    - "I'M OFF. No use shouting after me, I shan't hear."
+  idle: [{does: knocks on the bell with one knuckle and lays an ear against it, at: hill.bell_tower}, {does: shouts good morning at somebody three streets down, at: hill.bell_tower}]
+  needs:
+    hunger: {per_hour: 9, go: lowtown.kettle, when: {stocks: {shop: lowtown.kettle, item: common.broth}}, doing: drowning out the far bench, do: [{consume: {shop: lowtown.kettle, item: common.broth}}]}
+  routine:
+    - {from: "05:30", at: hill.bell_tower, doing: watching for the shine on the flats}
+    - {from: "18:30", at: hill.moot_hall, doing: ringing the hand bell for order}
+    - {from: "21:30", at: hill.bell_tower, doing: watching for Edda's lamp}

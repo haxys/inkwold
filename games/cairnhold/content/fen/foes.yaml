@@ -1,0 +1,2 @@
+adder: {npc: fen.adder, health: 40, armour: 0, burns: 1.3, blows: [fen.strike, fen.strike, fen.lash], pause: 5, wary: 12, notices: "lifts its head and tastes the air", spoils: [{item: craft.venom_sac, chance: 40}, {item: fen.skin, chance: 70}]}
+wight: {npc: fen.wight, health: 150, armour: 16, burns: 1.6, blows: [fen.hew, fen.hew, fen.grasp, fen.moan], pause: 6, wary: 8, notices: "sits up", spoils: [{item: craft.grave_dust}, {item: craft.shard, chance: 40}, {item: craft.thirsty_blade, chance: 15}]}

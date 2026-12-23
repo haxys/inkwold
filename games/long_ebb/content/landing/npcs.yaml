@@ -1,0 +1,52 @@
+tam:
+  name: Tam Weir
+  nouns: [carter, driver]
+  role: carter
+  description: >-
+    Sun-cracked and unhurried, with a coat made of three coats. Tam has driven this road since
+    before there was a town at the end of it, and is not sure the town was an improvement.
+  pronouns: they
+  home: landing.tailgate
+  traits: [trader, exact, outsider]
+  bonds: {landing.oda: 40, works.marn: -15}
+  dialogue: landing.tam
+  parting:
+    - "Well. Road's not getting shorter."
+    - "I'd best see to the horse. She talks less."
+  idle:
+    - {does: "checks the horse's feet, one after another, and then the first one again", at: landing.tailgate}
+    - looks at the sky the way other people look at a clock
+  routine:
+    - {from: "06:00", at: landing.tailgate, doing: waiting for the cart to be loaded}
+    - {from: "13:00", at: lowtown.kettle, doing: eating slowly in a corner}
+    - {from: "14:00", at: landing.tailgate, doing: mending harness}
+    - {from: "21:00", at: landing.bunkhouse, asleep: true, doing: asleep in their boots}
+oda:
+  name: Oda Finch
+  nouns: [clerk, weigher]
+  role: weighhouse clerk
+  description: >-
+    Ink to the second knuckle and spectacles on a string. She has written down every person who
+    ever came to Sill, and remembers most of them by weight.
+  pronouns: she
+  home: landing.weighhouse
+  traits: [voice, exact, discreet, hill]
+  bonds: {landing.tam: 35, hill.crane: 20, works.marn: -20, lowtown.grete: 25}
+  dialogue: landing.oda
+  parting:
+    - "I've a line to finish. You're in the ledger, you'll keep."
+    - "I must get on. Things have been arriving while you talked."
+  idle:
+    - {does: blots a line and turns the page, at: landing.weighhouse}
+    - {does: weighs her own lunch and writes it down, at: landing.weighhouse}
+  needs:
+    hunger:
+      per_hour: 9
+      go: lowtown.bakery
+      when: {stocks: {shop: lowtown.bakery, item: common.bread}}
+      doing: queueing for bread
+      do: [{consume: {shop: lowtown.bakery, item: common.bread}}]
+  routine:
+    - {from: "06:30", at: landing.weighhouse, doing: writing in a ledger}
+    - {from: "19:00", at: lowtown.kettle, doing: checking Hob's arithmetic}
+    - {from: "21:30", at: landing.weighhouse, asleep: true, doing: asleep behind the counter}

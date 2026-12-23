@@ -1,0 +1,116 @@
+moss:
+  start:
+    - {when: {any: [{quest: {quest: deep.knocking, stage: told}}, {quest: {quest: deep.knocking, stage: broke}}]}, go: told}
+    - {when: [{quest_done: deep.knocking}, {not: {quest: deep.seat}}], go: warm}
+    - {when: {quest_done: deep.seat}, go: after}
+    - {when: {quest: deep.knocking}, go: during}
+    - {go: hello}
+  nodes:
+    hello:
+      say: Boots, not claws. How nice. You're standing on the left foot more than the right. There's tea.
+      options:
+        - text: What is that knocking?
+          about: [knocking, digger, noise]
+          go: knock
+        - text: How do you live down here?
+          go: live
+        - text: What is this place?
+          go: place
+        - text: No, thank you. I'm only passing.
+    live:
+      say: In the dark. I came down when my eyes went. Up there I was the blind one. Down here I'm the one who knows where the step is.
+      options:
+        - text: What is that knocking?
+          go: knock
+        - text: The tea's good.
+    place:
+      say: A road. It goes from the lake to the moor, under everything. They built it, and lit it, and nobody ever came. I think about that, when I walk on it. I say “good morning” to where the people would be.
+      options:
+        - text: What is that knocking?
+          go: knock
+        - text: Good morning, then.
+    knock:
+      say: >-
+        That's the Digger. Somebody told it to dig, and nobody told it to stop. It went through the bottom of the lake this winter, and I had a very wet month. Now it has turned east. Everything warm in this mountain is
+        to the east.
+      options:
+        - text: I'll go and stop it.
+          when: {not: {quest: deep.knocking}}
+          do: [{begin: deep.knocking}]
+          go: how
+        - text: What happens if it gets there?
+          go: gets
+        - text: It has to run down some time.
+    gets:
+      say: I don't know. I know what happens when you hit a kettle with a hammer.
+      options:
+        - text: I'll go and stop it.
+          when: {not: {quest: deep.knocking}}
+          do: [{begin: deep.knocking}]
+          go: how
+        - text: I'll think about it.
+    how:
+      say: I can't tell you how. It never listens to me, but I only ever shout. There are letters on its back. I've felt them. If you knew about made things you might have a word with it. Otherwise it's a big thing, and you're a small one, and it won't start it.
+    during:
+      say: Three, and a gap. I put the kettle on by it.
+      options:
+        - text: How would I stop it?
+          go: how
+        - text: I'm on my way.
+    told:
+      say: Oh. It's gone quiet. Do you know that I've never heard the kettle, all the way to the end?
+      options:
+        - text: I told it that it could stop.
+          when: {flag: digger_told}
+          do: [{set: told_moss}]
+          go: ordered
+        - text: I had to break it.
+          when: {not: {flag: digger_told}}
+          do: [{set: told_moss}]
+          go: broken
+    ordered:
+      say: "And it did? It only wanted telling? All that time. Here, it gave you this, and you'll want both hands for it. I'll go and see whether it takes milk."
+      options:
+        - text: Where does the warm come from, Moss?
+          do: [{begin: deep.seat}]
+          go: seat
+        - text: Goodbye.
+    broken:
+      say: Yes. I thought that you might. No, it was right to. Take the hammer. I'd only trip on it. I'll just sit, for a bit. It was company, you see. It was bad company, but it was very regular.
+      options:
+        - text: Where does the warm come from, Moss?
+          do: [{begin: deep.seat}]
+          go: seat
+        - text: Goodbye.
+    warm:
+      say: Left foot again. You want to have that seen to. Tea?
+      options:
+        - text: Where does the warm come from, Moss?
+          about: [warm, fire, seat, east]
+          do: [{begin: deep.seat}]
+          go: seat
+        - text: Tea. Yes.
+    seat:
+      say: East, and then east. One more room. I've stood at the door. It isn't a fire. It's what fires are for. I didn't go in, because I couldn't think what I'd say.
+    after:
+      say:
+        - when: {quest: {quest: deep.seat, ending: left sleeping}}
+          text: You smell of warm stone. You put it back, didn't you? I won't ask. I put a mushroom by the door for it, on Sundays.
+        - when: {not: {quest: {quest: deep.seat, ending: left sleeping}}}
+          text: There are people on the road now. They say “good morning”. I'd got so used to doing both halves.
+      options:
+        - text: What are you growing?
+          go: growing
+        - text: Good morning, Moss.
+    growing:
+      say: These are the same ones. But they've started to come up facing you.
+  topics:
+    - words: [mushrooms, mushroom, caps, garden]
+      say: Pick what you want. Leave the small ones. They're thinking.
+    - words: [door, tally, west, shut]
+      say: I don't go west. There's a door, and it was shut from this side. You can feel that, with your hand.
+    - words: [lampblack, kilns, soot]
+      say: They were sweeps, I believe. They go on sweeping. Don't burn them, they enjoy it.
+    - words: [lice, louse]
+      say: They're all right. They think you're a rock. It's the nicest thing that anyone has thought about me.
+  unknown: I haven't felt one of those. What's it like?

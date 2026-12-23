@@ -1,0 +1,6 @@
+shelf:
+  name: Dot's shelf
+  keeper: owls.dot
+  sells: {mere.scale: 4, craft.silver_ore: 4, craft.shard: 2, craft.blue_tonic: 5, craft.red_tonic: 5, craft.soft_shoes: 1, craft.grey_hood: 1, craft.venom_sac: 4, craft.linen: 6}
+  buys: [weapon, armour, material, plant, brew, shard, trinket]
+  silver: 450

@@ -1,0 +1,9 @@
+/* How your world looks. Each colour is given twice: for light screens, then for dark ones. */
+:root {
+  --ground: light-dark(#f1efe9, #15171a);
+  --sheet: light-dark(#fcfbf8, #1e2125);
+  --ink: light-dark(#1d1f22, #e4e2dc);
+  --dim: light-dark(#5a5d61, #a2a39f);
+  --rule: light-dark(#cfccc4, #3a3e44);
+  --accent: light-dark(#2b5f75, #8ecbe2);
+}

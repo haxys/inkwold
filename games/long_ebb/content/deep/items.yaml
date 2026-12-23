@@ -1,0 +1,7 @@
+service_card:
+  name: service card
+  nouns: [card]
+  description: Ruled in red. A signature for each week, and then no more weeks.
+  text: "The last entry: “All pumps sound. Good for thirty years. After that, God and the Company provide. P. for Paget.”"
+  bulk: 0
+  tags: [keepsake]

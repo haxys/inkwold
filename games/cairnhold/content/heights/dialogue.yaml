@@ -1,0 +1,116 @@
+hallin:
+  start:
+    - {when: {quest: {quest: hold.lamp, ending: two lamps lit}}, go: after}
+    - {when: {flag: met_hallin}, go: again}
+    - {go: hello}
+  nodes:
+    hello:
+      say: Mind the step, it's icy. I'm so sorry about the hall. They would wait. Have you come from the town? Have you come to bring it back?
+      do: [{set: met_hallin}]
+      options:
+        - text: Not exactly. Who are you?
+          go: who
+        - text: We should have. A hundred years ago.
+          go: late
+        - text: The cold is coming down from here. People are being hurt.
+          go: cold
+    again:
+      say: Still here. I'm always still here. Have you decided?
+      options: &ways
+        - text: Your lamp is starving, and it's eating the valley. I've come to break it.
+          when: {quest: {quest: hold.lamp, stage: meet}}
+          go: break
+        - text: Could I fill it for you?
+          when: {quest: {quest: hold.lamp, stage: meet}}
+          go: feed
+        - text: Come down with me. The other half is there.
+          when: {quest: {quest: hold.lamp, stage: meet}}
+          go: come
+        - text: I need to think.
+    who:
+      say: >-
+        Hallin. I keep the house. I kept it. They came up the pass in the snow with their children in their coats, and I hadn't enough beds, so I gave them half the light
+        and told them where the wind dropped. They were going to bring it back. They wrote it down. They were so careful about it.
+      options:
+        - text: They never came.
+          go: late
+        - text: The cold is coming down from here. People are being hurt.
+          go: cold
+    late:
+      say: Oh, some of them came. To ask for a little longer. I always said yes. You can't put people out in weather like that.
+      options:
+        - text: The cold is coming down from here. People are being hurt.
+          go: cold
+    cold:
+      say: >-
+        Is it? Is it reaching them? I've tried so hard. I only have the half, you see, and it's gone very small, and when it is small it takes warmth from wherever it
+        can. I don't let it. But I do have to sleep.
+      options: *ways
+    break:
+      say: >-
+        Yes. I have thought of that. I can't do it, I'm afraid. It won't let me near it with anything heavier than a cloth. There is a... the cold has made itself a sort of
+        dog. If you raise your hand to the lamp, it will come. I would like it to be over, though. If you can.
+      options:
+        - text: Stand back, then.
+          do: [{set: chose_break}, {summon: heights.warden}]
+          go: stand
+        - text: Not like that.
+          go: again
+    stand:
+      say: I'll be by the window. I won't look. No. I'll look. Somebody ought to.
+    feed:
+      say: >-
+        Fill it? From yours? Oh, but that's all you have. ...You would have to be used to giving it, and you would have to have a great deal. Put your hands on the glass.
+        If it's too much, let go. Nobody would think less of you. I'd think you were a guest.
+      options:
+        - text: I'll feed the lamp when I'm ready.
+        - text: Perhaps not.
+          go: again
+    come:
+      say: Come down? And leave the house? Who would do the windows? No, I promised I'd be here. If I'm not here, how will they bring it back?
+      options:
+        - text: "(Trade) They can't pay you, Hallin. But they'd owe you a room. By the fire, for ever. That's a better bargain than waiting."
+          when: {skill: {skill: craft.trade, at_least: 24}}
+          do: [{set: lamp_brought}, {practise: {skill: craft.trade, amount: 40}}]
+          go: down
+        - text: "(Shadow) Say nothing. While she looks at the valley, cup the flame in your hands and carry it out."
+          acts: says nothing, and stands beside her for a while
+          when: {skill: {skill: ways.shadow, at_least: 24}}
+          do: [{set: lamp_brought}, {practise: {skill: ways.shadow, amount: 40}}]
+          go: stolen
+        - text: They sing about you. Every night. They never knew how it ended.
+          about: [song, lio]
+          when: [{quest_done: hold.song}, {quest: {quest: hold.lamp, stage: meet}}]
+          do: [{set: lamp_brought}]
+          go: song
+        - text: I'll find a way to ask you better.
+          go: again
+    down:
+      say: >-
+        By the fire. A room by the fire. ...Would there be people going in and out? I shouldn't mind the noise. I think I should like the noise. Wait. Wait, let
+        me do this last one. There. Now it's clean. Now I can go.
+    stolen:
+      say: >-
+        You're very quiet, aren't you? The quiet ones always want something. ...Oh. You have it in your hands. How warm they are. It's all right. I would never have
+        gone if you had asked me. Is it far?
+    song:
+      say: A song? About the lamp? Is it a good tune? ...Would they sing it, if I were there? I wouldn't tell them. I would just sit at the back.
+    after:
+      say: Come in, come in, there's a fire in every room. Have you eaten? They've written to me, from the town. A boy brought it. It says “sorry”. It's on the shelf, with the good plates.
+      do: [{restore: {health: 100, ember: 100}}]
+      options:
+        - text: You look well.
+          go: well
+        - text: I only came to see the windows.
+    well:
+      say: I looked at my hands this morning, and I couldn't see the floor.
+  topics:
+    - words: [song]
+      say: There was one, the first winter. They made it up on the stairs. I never heard how it came out.
+    - words: [lamp, light, flame]
+      say: It's only the half of it. It was so bright, dear. You could have read by it in the town.
+    - words: [guests, hall, coats]
+      say: They wouldn't go home without it. I told them that they could stay until they were warm.
+    - words: [warden, dog]
+      say: It isn't bad. It's only very cold, and nobody has ever told it to stop.
+  unknown: I don't know, dear. It has been a long time since anybody asked me anything.

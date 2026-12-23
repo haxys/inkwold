@@ -1,0 +1,8 @@
+order:
+  name: relief order
+  nouns: [order, paper, letter]
+  description: "“Relief for the north tower. To be sent before the snow.” It is signed, sealed and dated seventy years ago. It had slipped down behind the debts."
+  bulk: 0
+badge: {name: iron cloak-pin, nouns: [pin, brooch, badge], description: "Iron, in the shape of a shut gate. It keeps your cloak on and your back straight.", bulk: 0, worth: 70, tags: [armour], wear: neck, lends: {armour: 5, health: 15}}
+coat: {name: serjeant's greatcoat, nouns: [greatcoat, coat], description: "Grey wool over steel plates, and buttons with a gate on them. It was made for somebody who was going to be stood in the snow.", bulk: 14, worth: 170, tags: [armour], wear: body, lends: {armour: 22, warmth: 15}}
+horn: {name: north tower horn, nouns: [horn, necklace], description: "Black horn, with a silver lip. You haven't blown it. You are fairly sure that somebody would come.", bulk: 1, worth: 320, tags: [armour], wear: neck, lends: {health: 35, armour: 8, brace: 20}}

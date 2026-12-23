@@ -1,0 +1,7 @@
+weighhouse:
+  room: landing.weighhouse
+  keeper: landing.oda
+  wares:
+    common.salt: {price: 5, usual: 12}
+    common.flour: {price: 13, usual: 8}
+    common.tea: {price: 6, usual: 4}

@@ -1,0 +1,28 @@
+smithing:
+  name: Smithing
+  path: The strong
+  order: 12
+  summary: How good the things you forge are, and what you can forge.
+  grows: with everything you make at a forge.
+  each: {smithing: 1}
+binding:
+  name: Binding
+  path: The bright
+  order: 22
+  summary: How strong the Ember is that you bind into things.
+  grows: as you bind things, and unmake them.
+  each: {binding: 1}
+brewing:
+  name: Brewing
+  path: The sly
+  order: 31
+  summary: How strong your potions and venoms are.
+  grows: as you taste and brew.
+  each: {brewing: 1}
+trade:
+  name: Trade
+  path: The sly
+  order: 32
+  summary: How good a price you get.
+  grows: as you buy and sell.
+  each: {haggle: 0.4}

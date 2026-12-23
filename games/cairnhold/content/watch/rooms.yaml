@@ -1,0 +1,25 @@
+house:
+  name: The Watch House
+  description: >-
+    A long room built into the thickness of the wall. There are forty bunks, and four of them are made. Somebody has hung up a clock and a
+    list and a small, very straight picture of a horse.
+  details:
+    bunks: You could cut yourself on the corners of the four.
+    list: Hours down the side, and names along the top. There are more hours than names.
+    horse, picture: "“BISCUIT.” The captain doesn't talk about it."
+  exits:
+    west: hold.wall
+    north:
+      to: watch.store
+      when: {member: {faction: watch.watch, rank: 2}}
+      blocked: “Guards and above,” says Captain Stroud, without looking up. “It isn't personal. It's a door.”
+store:
+  name: The Watch Store
+  description: >-
+    Shelves to the roof. Everything is folded, oiled, tied and labelled, and there is a counter so that you can't touch it. Behind the counter
+    is a woman with one arm who has already guessed your size.
+  details:
+    shelves, labels: "“COATS, GREAT.” “COATS, LESS GREAT.”"
+    counter: There is a line on the floor. You are standing behind it. You don't remember deciding to.
+  exits:
+    south: watch.house

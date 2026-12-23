@@ -1,0 +1,11 @@
+.venv/
+.tools/
+var/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.accept/
+dist/

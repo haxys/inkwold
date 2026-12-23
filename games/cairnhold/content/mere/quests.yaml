@@ -1,0 +1,38 @@
+bell:
+  name: The Bell Under the Water
+  summary: The lake has gone down off Nethercote, and at night its bell is trying to ring.
+  lead: Una Reck, who keeps the ferry on Lorn Mere, past the fen, hasn't slept since the water dropped.
+  stages:
+    climb:
+      journal: >-
+        Sixty years ago the lake came up over Nethercote in one night. The bellman went up the tower to give the warning, and nobody heard it. Una was nine. She was on
+        the hill, because she had been told not to be. Now the water has gone down, and every night she hears him try again.
+      hint: Go into the village from the shore, north into the chapel, and up. The bellman has the rope. When you can get at the bell, you can ring it for him, or stop it for good.
+      at: mere.belfry
+      advance:
+        - {when: {flag: bell_rung}, to: rang}
+        - {when: {flag: bell_silenced}, to: stilled}
+    rang:
+      do: [{set: bell_rung}]
+      shared: true
+      journal: It is done, one way or the other. Una will have heard. She will want somebody to say it to her, though.
+      hint: Go back to the ferry landing, north of the shore.
+      at: mere.landing
+      advance:
+        - {when: {flag: told_una}, to: rung}
+    stilled:
+      do: [{set: bell_silenced}]
+      shared: true
+      journal: It is done, one way or the other. Una will have heard. She will want somebody to say it to her, though.
+      hint: Go back to the ferry landing, north of the shore.
+      at: mere.landing
+      advance:
+        - {when: {flag: told_una}, to: silent}
+    rung:
+      journal: The bell rang, and every door in Nethercote shut. Una says that sixty years is late, but it isn't never. She slept till noon.
+      ending: rung at last
+      do: [{pay: 60}, {give: mere.ferry_token}, {practise: {skill: ways.warding, amount: 40}}]
+    silent:
+      journal: There is no clapper in the bell at Nethercote. Una goes down in the evenings now and sits in the chapel, where it is quiet. She has started to put the benches back.
+      ending: let lie
+      do: [{pay: 60}, {give: mere.ferry_token}, {practise: {skill: ways.shadow, amount: 40}}]

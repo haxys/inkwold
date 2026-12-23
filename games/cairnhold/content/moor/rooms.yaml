@@ -1,0 +1,221 @@
+edge:
+  name: The Moor's Edge
+  description:
+    - >-
+      You come round the shoulder of the last hill, and there isn't another one. Snow and heather go on until they stop being
+      anything. Far out there is one thread of smoke, going straight up.
+    - when: {holds: {contest: hold.lines, faction: lamps.lamps}}
+      text: "There is a lamp here on a tall pole, with a scarf tied round it. A path goes back over the hill from it, lit all the way."
+  details:
+    smoke: A chimney. It took you a moment, because there aren't supposed to be any.
+    heather: Brown, and stiff, and here and there, right down at the root, green.
+  exits:
+    west: heights.starfall
+    east: moor.track
+    down:
+      to: pass.cairn
+      hidden: {not: {holds: {contest: hold.lines, faction: lamps.lamps}}}
+      label: the lamp path
+track:
+  name: The Drove Road
+  description: >-
+    A road made by sheep, and improved by people who were tired. There are posts beside it, to say where it is when it isn't. Each
+    post has a twist of red wool tied to it.
+  details:
+    wool, posts: "The red is how you know that somebody came by this winter to see that it was still tied."
+    road: It goes south to a stone hatch in the ground, which is an odd place for a road to go.
+  exits:
+    west: moor.edge
+    north: moor.fold
+    east: moor.stones
+    south: moor.hatch
+hatch:
+  name: The Stone Hatch
+  description: >-
+    A slab in the ground with a bronze hand for a handle. Warm air comes up round the edges, and there is a perfect square of green
+    grass about it, with a sheep on it. The sheep isn't going anywhere.
+  details:
+    sheep: She was here first. She has told the others.
+    hand, handle: Held open. You take hold of it, and it is like being helped up.
+  exits:
+    north: moor.track
+    down: deep.foot
+fold:
+  name: Varr's Fold
+  description:
+    - Three turf houses with their backs to the wind, a stone pen, and a hundred sheep who all stop chewing. A door opens the width of an eye.
+    - when: {quest: {quest: moor.wool, ending: bread for wool}}
+      text: There is a cart in the yard with red and yellow stripes on it, and two people who used to steal sheep are loading it with wool.
+    - when: {quest: {quest: moor.wool, ending: driven off}}
+      text: There is a new bar on the pen. The dogs sleep at night now.
+  details:
+    houses: You could walk across the roofs. Something has. It had hooves.
+    pen: The top row of stones is new, and it was put up in the dark.
+    door: The eye is about forty, and it isn't friendly yet.
+  exits:
+    south: moor.track
+    west: moor.fort
+stones:
+  name: The Grey Company
+  description: >-
+    Eleven tall stones in a ring, and a gap where there was a twelfth. Each has a stoop to it, as though it had been walking
+    into the wind when it was asked to wait. Something with a great deal of horn is leaning on one of them.
+  details:
+    stones: On the sheltered side, at the height of your hand, each is worn smooth. People have been patting them.
+    gap: The twelfth is at the bottom of a cairn, thirty miles south of here. They don't know that. They are still waiting for it.
+  exits:
+    west: moor.track
+    north: moor.low
+    east: moor.camp
+  residents:
+    - {npc: moor.ram, every: 30}
+low:
+  name: The Low Beacon
+  description:
+    - A stone table with an iron basket on it, on top of a rise that is just high enough.
+    - when: {not: {flag: beacon_low}}
+      text: The basket is full of snow. The snow has been there for so long that it has a bird's nest in it.
+    - when: {flag: beacon_low}
+      text: There is a fire in the basket. The snow has gone from all round it, and somebody has moved the nest to a post.
+  details:
+    basket: "Forged on to it: THE FIRST. LOOK NORTH."
+    nest: Empty. She is only waiting until it is worth it.
+  exits:
+    south: moor.stones
+    north: moor.high
+  actions:
+    kindle:
+      label: Light the beacon
+      aliases: [light beacon, light the beacon, light fire, light basket, kindle beacon]
+      show: [{quest: {quest: lamps.beacons, stage: light}}, {not: {flag: beacon_low}}]
+      when: {left: {of: ember, at_least: 30}}
+      do: [{spend: {of: ember, by: 30}}, {set: beacon_low}, {tell: "You put both hands into the snow, and push. It hisses, and it argues, and then it is alight. To the north, on the next hill, there is an answering nothing."}]
+      otherwise: [{tell: It would take 30 Ember. You haven't that much in you just now.}]
+high:
+  name: The High Beacon
+  description:
+    - The top of the moor. The wind has scoured it down to rock. There are drifts, though, two of them, and they are standing up.
+    - when: {flag: beacon_high}
+      text: The beacon burns flat along the wind, like a flag.
+    - when: {not: {flag: beacon_high}}
+      text: The beacon is a black hoop on a pole, and it is making a noise like someone blowing over a bottle.
+  details:
+    drifts: You look away. When you look back they are nearer, and very still.
+    beacon, hoop: "Forged on to it: THE SECOND. LOOK EAST."
+  exits:
+    south: moor.low
+    east: moor.far
+    west: moor.brow
+  residents:
+    - {npc: moor.drift, count: 2, every: 35}
+  actions:
+    kindle:
+      label: Light the beacon
+      aliases: [light beacon, light the beacon, light fire, light hoop, kindle beacon]
+      show: [{quest: {quest: lamps.beacons, stage: light}}, {not: {flag: beacon_high}}]
+      when: [{left: {of: ember, at_least: 30}}, {any: [{not: {present: moor.drift}}, {unseen: {}}]}]
+      do: [{spend: {of: ember, by: 30}}, {set: beacon_high}, {tell: "The wind blows it out. The wind blows it out again. The third time, you put your back to the wind and say something to it, and it lets you."}]
+      otherwise: [{tell: "It would take 30 Ember, and a minute with nothing breathing on your neck. You haven't got both."}]
+brow:
+  name: The Brow
+  description:
+    - A lip of rock over nothing. Last year's snow is here, and the year's before that, in blue bands, and it goes down further than the hill does.
+    - when: {present: moor.winter}
+      text: One of the bands has shoulders.
+  details:
+    bands, snow, ice: You could count them. Near the bottom there is one much thicker than the others. People still tell stories about that one.
+  exits:
+    east: moor.high
+  residents:
+    - {npc: moor.winter, every: 180}
+far:
+  name: The Far Beacon
+  description:
+    - The last hill. There is nothing north of here with a name. The beacon is an iron lantern as big as a shed, and it is hung so that it can be turned.
+    - when: {present: moor.captain}
+      text: Somebody has put a bed in it.
+    - when: {quest: {quest: lamps.beacons, ending: a light for strangers}}
+      text: It is lit, and it looks north. There are three new tracks in the snow, coming this way.
+    - when: {quest: {quest: lamps.beacons, ending: a light for home}}
+      text: It is lit, and it looks south. You can cover the whole of Cairnhold with your thumb, and it shines round the edges.
+  details:
+    lantern, beacon: "Forged on to it: THE LAST. LOOK FOR THEM."
+    north: White, and then a different white. You watch for a while. You couldn't say what for.
+  exits:
+    west: moor.high
+    south: moor.camp
+  residents:
+    - {npc: moor.captain, every: 60}
+  actions:
+    kindle:
+      label: Light the beacon
+      aliases: [light beacon, light the beacon, light lantern, light the lantern, kindle beacon]
+      show: [{quest: {quest: lamps.beacons, stage: light}}, {not: {flag: beacon_far}}]
+      when: [{left: {of: ember, at_least: 30}}, {any: [{not: {present: moor.captain}}, {unseen: {}}]}]
+      do: [{spend: {of: ember, by: 30}}, {set: beacon_far}, {tell: "It has been waiting. You hardly touch it. The glass is orange, and then gold, and then you have to step back. It swings a little on its chain, and doesn't know yet which way to face."}]
+      otherwise: [{tell: "It would take 30 Ember, and a minute with nobody hitting you. You haven't got both."}]
+camp:
+  name: The Reavers' Camp
+  description: >-
+    Hide tents round a pit. There are bones in the pit, and they have been boiled, and boiled again. Nobody here is fat. They
+    look at your boots first, and then at your pack, and then, as if it was manners, at you.
+  details:
+    bones: Sheep. They have been cracked, for what was inside.
+    tents: One of them is very small, and there is a toy horse outside it.
+  exits:
+    west: moor.stones
+    north: moor.far
+  residents:
+    - {npc: moor.reaver, count: 2, every: 35}
+fort:
+  name: The Old Fort
+  description: >-
+    A square of wall, a well and a stable for forty horses. The gate is shut and barred, and it is standing all by itself, because the wall
+    on both sides of it has fallen down. There is a light in the tower.
+  details:
+    gate: Oiled. The hinges are oiled.
+    stable: Swept. There is clean straw in one stall. It has a name over it, and the name is of a horse that has been dead for seventy years.
+    light: It goes along, and stops, and comes back. It is somebody walking up and down.
+  exits:
+    east: moor.fold
+    up: moor.tower
+tower:
+  name: The Watchtower
+  description:
+    - A platform, a rail and the whole of the north.
+    - when: [{present: moor.watchman}, {not: {flag: watch_relieved}}]
+      text: A man in the coat of the Watch is walking up and down it. Eleven steps, and turn. His lantern has no candle in it. He is looking at the north, and he doesn't look round.
+    - when: [{present: moor.watchman}, {flag: watch_relieved}]
+      text: He is still here, some nights. He leans on the rail now. He says it's a good view, when you haven't got to look at it.
+    - when: {not: {present: moor.watchman}}
+      text: Nobody is on it.
+  details:
+    rail: Eleven steps long. The boards beside it have been worn into a trough.
+    north: Nothing. Nothing, all the way. He has been making sure of it.
+    book: "It's on a nail. “Nothing seen.” “Nothing seen.” “Nothing seen. Where is my relief?” “Nothing seen.”"
+  exits:
+    down: moor.fort
+  residents:
+    - {npc: moor.watchman, every: 60}
+  actions:
+    relieve:
+      label: Relieve him
+      aliases: [relieve watchman, relieve the watchman, relieve man, give order, give order to watchman, read order, read the order, show order, give relief]
+      show: [{quest: {quest: watch.relief, stage: tower}}, {present: moor.watchman}]
+      when: {has: watch.order}
+      do:
+        - tell: >-
+            You stand up straight, and read it out. “Relief for the north tower. To be sent before the snow.” It is dated seventy years ago. He finishes his eleven steps first. Then he turns round, and salutes you, and says “Nothing to report,” and his whole face comes undone. He takes off his
+            horn and hangs it round your neck, and goes down the stair two at a time, like a boy let out of school.
+        - take: watch.order
+        - soothe: {seconds: 300}
+        - set: watch_relieved
+      otherwise:
+        - tell: You say that he can go home now. He says “Is it written down?”
+    horn:
+      label: Take the watchman's horn
+      aliases: [take horn, take the horn, pick up horn]
+      show: [{quest: {quest: watch.relief, stage: tower}}, {bested: moor.watchman}, {not: {present: moor.watchman}}]
+      do:
+        - tell: It is on the boards, where he fell. The book is open beside it. You write “relieved”, because somebody ought to, and you put the time.
+        - set: watch_horn

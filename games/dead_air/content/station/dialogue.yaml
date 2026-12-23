@@ -1,0 +1,119 @@
+ozzie:
+  start:
+    - {when: [{has: station.coffee}, {not: {has: station.vault_key}}], go: coffee}
+    - {when: {night_ended: signed off}, go: morning}
+    - {when: {any: [{night_ended: held}, {night_ended: handed over}, {night_ended: cut}, {night_ended: dead air}]}, go: after}
+    - {when: {flag: met_ozzie}, go: again}
+    - {go: hello}
+  nodes:
+    morning:
+      say: Quiet, isn't it? I said good morning to the chair, and it was a chair. Go home. Or sign in again, if you like a quiet house.
+    after:
+      say: You're still here. Most of them don't stop to say good morning. The log's on the desk if you want another go at it.
+    again:
+      say: Still going out, is it? Good. I can tell by my knees.
+      options:
+        - {text: "Can I get into the vault?", when: {not: {has: station.vault_key}}, go: vault}
+        - {text: "What did you say this was for?", go: what}
+        - {text: "Still going out."}
+    hello:
+      do: [{set: met_ozzie}]
+      say: You're the new one. Sign the log, then the studio's up the hall on the left. Don't let it go quiet. I'm supposed to say it's for the licence.
+      options:
+        - {text: "What is it for?", go: what}
+        - {text: "What do I actually do?", go: how}
+        - {text: "Can I get into the vault?", when: {not: {has: station.vault_key}}, go: vault}
+        - {text: "Right. Thanks."}
+    what: {say: "Company. Whose is the question. I say good evening, and I don't ask."}
+    how: {say: "Get some records out of the library, east side of the hall. Take them to the studio. Cue one, air it, have the next ready. Phone rings, pick it up. Six o'clock, go home. Most of them go home."}
+    vault: {say: "Might do. I'm not thinking straight. There's a pot in the kitchen, and my knees won't take me."}
+    coffee:
+      say: Is that for me? That's horrible. That's lovely. Here, you'll be wanting the vault. Everybody does by about two.
+      do: [{take: station.coffee}, {give: station.vault_key}]
+  topics:
+    - {words: [key, vault, tape, tapes, coffee], when: {not: {has: station.vault_key}}, say: "I've the key somewhere about me. Couldn't tell you where, not before I've had a coffee. There's a pot in the kitchen."}
+    - {words: [key, vault, tape, tapes], say: "You've got the key. Down from the hall. Mind the last step, the water had it."}
+    - {words: [midge, voice, woman, tansey], say: "She always asked after my knees. She still does. I tell her they're no better."}
+    - {words: [voss, doyle, last], say: "Mr. Voss? Got in his car at four in the morning with the mic still open, and sat there with the engine off, listening. He's in Tucson now. He sends a card."}
+    - {words: [lou, engineer], say: "In the hut, out back through the kitchen. Eighteen years. He's not guarding it from us."}
+  unknown: I just do the floors.
+lou:
+  start:
+    - {when: {flag: knows_lou}, go: again}
+    - {go: hello}
+  nodes:
+    hello:
+      say: Four fifty-one. ...What? Oh. It's you. I mean, it's someone.
+      options:
+        - {text: "Who's on the signal, Lou?", go: who}
+        - {text: "What's the breaker for?", go: breaker}
+        - {text: "Go back to sleep."}
+    breaker: {say: "Kills the carrier. No carrier, no station. No station, no... It works. I know it works.", options: [{text: "You've thrown it before.", go: who}, {text: "I'll leave it alone."}]}
+    who:
+      say: >-
+        Midge. I was in this chair. Calloway rang through and said cut her off, she's reading a false alarm. And I
+        reached down. I didn't even get up. I thought, she'll be sore at me. And the hut's on the high side. It
+        never got wet. I sat here with it off for eleven minutes, like he said, and I put it back on for her,
+        and there was only water.
+      do: [{set: knows_lou}]
+      options:
+        - {text: "She's still reading it. She doesn't know anybody heard.", when: {flag: knows_out}, go: heard}
+        - {text: "Then why do you keep it running?", go: why}
+    heard:
+      say: They heard? ...All of them? He puts his hand flat on the side of the transmitter, the way you would on a horse. You tell her. She won't want it from me. Tell her at the end, when she's doing the sign-off. She never would be interrupted.
+    why: {say: "Because it's the only place she's got. And if I turn it off again I'll have done it twice."}
+    again:
+      say: Is she all right tonight?
+      options: [{text: "She wants to finish.", go: finish}, {text: "She's talking."}]
+    finish: {say: "Then somebody'd have to read it out with her, right to the end. The strip'll come in on the wire. It always does, this time of year. It isn't for the town. Don't you give it to the town. It's for her."}
+  topics:
+    - {words: [midge, voice, woman, tansey, signal, her], when: {flag: knows_lou}, say: "I've said it once. I'd sooner not get good at it. You go and keep her company."}
+    - {words: [midge, voice, woman, tansey, signal, her], say: "You've heard her, then. Sit down. Ask me properly, and I'll tell you properly."}
+    - {words: [breaker, handle, calloway], say: "It does what it's told. So did I."}
+    - {words: [ruth], say: "I hear her ring. The needle dips. I've never had the nerve to pick it up."}
+  unknown: I only know valves.
+midge:
+  start:
+    - {when: {on_shift: {after: 340}}, go: dawn}
+    - {go: hello}
+  nodes:
+    hello:
+      say: Don't get up. No, do get up. You've got my light on, and my pencil, and you're doing fine. I just need to get to the end of something.
+      options:
+        - {text: "The end of what?", go: what}
+        - {text: "Who are you?", go: who}
+        - {text: "Lou's sorry.", when: {flag: knows_lou}, go: lou}
+        - {text: "I've got a record to change."}
+    what: {say: "Below the mill, go up the hill, don't take the bridge, and I'm going to say it again until I'm... And then I lose my place. Every time. I look up and the light's gone out."}
+    who: {say: "I'm nights."}
+    lou: {say: "Is he? He'll have been asleep. He goes off about four. Tell him there's cake."}
+    dawn:
+      say: Nearly six. That's the sign-off, that's me. I've still got the end to do. I can't go home till I've done the end.
+      options:
+        - {text: "Then read it with me. All of it. And then I'll tell you who got out.", when: [{flag: read_harrow_dam}, {flag: heard_tape}, {flag: knows_out}], go: read}
+        - {text: "I don't know how it ends, Midge.", when: {not: {flag: knows_out}}, go: lost}
+        - {text: "It's your microphone. Take it.", go: sure}
+        - {text: "We'll just get to six, the two of us."}
+    lost: {say: "No. Nobody does, they never do. Somebody must have it written down. Somebody must have been there."}
+    sure:
+      say: Mine? For good? You'd have to get up out of the chair.
+      options:
+        - {text: "Get up out of the chair.", acts: gets up out of the chair, do: [{end_night: handed over}], go: hers}
+        - {text: "Not tonight."}
+    hers: {say: "Good morning, Harrow. This is Midge Tansey, and I'm not going anywhere."}
+    read:
+      do:
+        - tell:
+            tone: story
+            text: >-
+              You open the microphone, and you read it off the yellow strip, and she reads it with you, half a word
+              ahead, because she knows it. High ground. At once. Not the bridge. And when the paper runs out you go
+              on. You say two hundred and six. You say all of them, in their nightclothes, on the hill. You say
+              nobody took the bridge. She doesn't say anything. It's dead air, and it goes on, and it's all right.
+              “Well,” she says. “Then that's the news.” And she gives the time.
+        - {if: {when: {flag: ruths_coat}, then: [{tell: {text: "“Ruth kept the coat,” you say. The laugh is the one from the record.", tone: story}}]}}
+        - {end_night: signed off}
+  topics:
+    - {words: [ruth, sister], say: "She'll be asleep. She sleeps like a sack. I hope someone shook her."}
+    - {words: [nine, words], say: "Go up the hill now, don't take the bridge. It's nine if you say it right."}
+  unknown: Hush a second, I'm counting us in.

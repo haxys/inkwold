@@ -1,0 +1,19 @@
+# "inkwold check" plays this. Lines with > are typed, and the lines after one must be in the answer.
+> look
+Short grass
+> talk to wren
+I had a lantern
+> 1
+> in
+The Cabin
+> take lantern
+> out
+> talk to wren
+Where was it?
+> 1
+> journal
+Wren's Lantern
+> whistle
+You whistle three notes
+> look
+still practising

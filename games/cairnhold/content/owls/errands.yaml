@@ -1,0 +1,24 @@
+drop:
+  name: Something for Somebody
+  giver: owls.wren
+  goal: deliver
+  lead: Silas Wren, in the boathouse on Lorn Mere, has packets that need carrying by someone nobody looks at.
+  asks:
+    - This is for {whom}. You found it. If anybody asks, you find things.
+    - "{whom} is expecting this, and will say that they aren't. Leave it with them anyway."
+    - Take this to {whom}. Go the long way. There isn't one, but go as if there were.
+  thanks:
+    - I've never seen this before in my life. Thank you.
+    - Oh, bless him. Did anyone see you? No. Did I?
+    - Turnips? Of course it's turnips. Here.
+  tasks:
+    - {item: owls.packet, npc: mere.una, at: mere.landing, each: [{pay: 10}]}
+    - {item: owls.packet, npc: fen.teal, at: fen.stilts, each: [{pay: 14}]}
+    - {item: owls.packet, npc: wood.rusk, at: wood.hut, each: [{pay: 22}]}
+    - {item: owls.packet, npc: wood.sef, at: wood.clamp, each: [{pay: 20}]}
+    - {item: owls.packet, npc: hold.ott, at: hold.kitchen, each: [{pay: 16}]}
+    - {item: owls.packet, npc: hold.marl, at: hold.quiet, each: [{pay: 16}]}
+    - {item: owls.packet, npc: hold.edda, at: hold.records, each: [{pay: 18}]}
+    - {item: owls.packet, npc: deep.moss, at: deep.garden, when: {visited: deep.garden}, each: [{pay: 34}]}
+    - {item: owls.packet, npc: moor.ysolt, at: moor.fold, when: {visited: moor.fold}, each: [{pay: 50}]}
+  do: [{standing: {faction: owls.owls, by: 9}}, {practise: {skill: craft.trade, amount: 6}}]

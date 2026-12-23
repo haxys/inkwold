@@ -1,0 +1,9 @@
+loft:
+  name: The Hay Loft
+  at: fair.field
+  rooms: [fair.loft, fair.nook]
+  summary: Dry, and smells of summer.
+  price: 10
+  days: 2
+  holds: 3
+locker: {name: The Locker, at: fair.field, chest: fair.locker, price: 30}

@@ -1,0 +1,410 @@
+grete:
+  start:
+    - {when: {quest: {quest: lowtown.short_weight, stage: choose}}, go: choose}
+    - {when: {any: [{quest: {quest: lowtown.short_weight, stage: look}}, {quest: {quest: lowtown.short_weight, stage: told}}]}, go: news}
+    - {when: {quest_done: lowtown.short_weight}, go: after}
+    - {go: hello}
+  nodes:
+    hello:
+      say: Two or three for a loaf, as the flour comes. It weighs a pound. If anybody's told you different, they can come and stand here and say it.
+      options:
+        - {text: "Who says it doesn't?", go: who}
+        - {text: "Just bread, thanks."}
+    who:
+      say: >-
+        Hob. Nessa. The board in the market. I weigh every loaf twice, and they come out right, and
+        an hour later people bring me half a loaf's worth of crumbs and dust. It bakes wrong. I've
+        done this for thirty years and it bakes wrong.
+      options:
+        - {text: "Let me find out why.", do: [{begin: lowtown.short_weight}, {warm: 5}], go: start}
+        - {text: "Maybe it's the oven."}
+    start:
+      say: Then start at the sacks. They come off Tam's cart full and they get here on Cal Roe's back. Somewhere between, something happens to my flour.
+    news:
+      say: Well? What's in my flour?
+      options:
+        - {text: "Chalk.", when: {watched: works.chalking}, go: chalk}
+        - {text: "I'm still looking."}
+    chalk:
+      say: >-
+        Chalk. In bread. For children. Who? No, wait. Let me sit down first, and then tell me, and
+        be sure, because I'll never be able to not know it.
+      do: [{advance: {quest: lowtown.short_weight, stage: choose}}]
+      options:
+        - {text: "Cal Roe. I can prove it.", when: {holds_cast: works.chalking}, do: [{convince: {act: common.thinned, about: works.cal, npc: lowtown.grete, what: the flour}}, {advance: {quest: lowtown.short_weight, stage: exposed}}], go: cal}
+        - {text: "It's stopped. I'd rather not say who.", when: {flag: cal_swore}, do: [{advance: {quest: lowtown.short_weight, stage: mended}}], go: mended}
+        - {text: "Give me a little longer."}
+    choose:
+      say: You know who. I can see you carrying it.
+      options:
+        - {text: "Cal Roe. Look at this.", when: {holds_cast: works.chalking}, do: [{convince: {act: common.thinned, about: works.cal, npc: lowtown.grete, what: the flour}}, {advance: {quest: lowtown.short_weight, stage: exposed}}], go: cal}
+        - {text: "It's stopped. Let that be enough.", when: {flag: cal_swore}, do: [{advance: {quest: lowtown.short_weight, stage: mended}}], go: mended}
+        - {text: "Not yet."}
+    cal:
+      say: He carried my oven up from the wreck. He held the other end. ...Show that to Hob. Show Nessa. I want my name back, and then I'll see about being sorry for him.
+      do: [{warm: 20}]
+    mended:
+      say: >-
+        So it's somebody I'd be sad about. Fine. I'll bake heavy for a month and let them wonder. Here.
+        That's an honest one.
+      do: [{warm: 15}, {give: common.bread}]
+    after:
+      say: It bakes right. I'd forgotten what that sounds like. Listen to the crust.
+      options: [{text: "Good to hear."}]
+  topics:
+    - words: [bread, weight, chalk, loaf]
+      say: I weigh the dough. I weigh it again. Then it comes out of the oven lighter than the sum of it, and I'm the one who's called a cheat.
+    - words: [flour, sacks]
+      say: Comes from inland for salt. Oda weighs it in and Cal Roe carries it down by way of the works, because Marn makes him drop the ash off first.
+    - words: [sunniva, arden]
+      say: She buys nothing and sends Pip. I put an extra roll in. We don't discuss it.
+    - words: [crane, warden]
+      say: Up there they eat the same bread as us. It just gets there colder.
+  unknown: I bake. Ask someone who has time.
+hob:
+  start:
+    - {when: {quest: {quest: landing.first_day, stage: talk}}, go: newcomer}
+    - {go: hello}
+  nodes:
+    newcomer:
+      say: Fresh off the cart! Sit, sit. You'll want to know who's who, and I am too honest a man to keep it from you. Ask me about rumors. Ask me about anybody.
+      do: [{set: asked_around}]
+      options:
+        - {text: "Tell me about Grete, then.", go: grete}
+        - {text: "And who should I be careful of?", go: careful}
+        - {text: "Just broth."}
+    hello:
+      say: Broth's three, talk's free, and one of them's always hot.
+      options:
+        - {text: "What's in the pot?", go: pot}
+        - {text: "Who should I be careful of?", go: careful}
+        - {text: "Nothing just now."}
+    pot:
+      say: Mussels. Onion. Continuity.
+    grete:
+      say: Short weight. I don't like to say it. I've only told those who came in.
+      do: [{convince: {act: common.short_weighed, about: lowtown.grete, npc: lowtown.hob, what: bread}}]
+      options: [{text: "Did you weigh it?", go: weigh}]
+    weigh:
+      say: I know what a pound feels like in the hand! ...No. I didn't weigh it.
+      do: [{warm: -1}]
+    careful:
+      say: Sunniva Arden. Took Magda Reck's husband out on the flats and came back without him. She's never said a word about it, and I ask you, is that natural?
+      do: [{set: heard_of_reck}]
+      options: [{text: "Perhaps nobody asked her."}, {text: "Where does she live?", go: where}]
+    where:
+      say: Back of the bakery, south off the lane. She'll be at the window. Don't say I sent you.
+  topics:
+    - words: [sea, water, tide]
+      say: My cellar's damp. It's a cellar. That's all I've got to say about the sea.
+    - words: [constance, ship, maar]
+      say: Captain Maar lives on her with the floor at an angle, and has done so long that she walks crooked down here.
+  unknown: Now that I don't know, but give me till tonight.
+nessa:
+  start: hello
+  nodes:
+    hello:
+      say: Mind the wet. Whose are you? No, don't tell me, I'll know by your cuffs.
+      options:
+        - {text: "What do cuffs tell you?", go: cuffs}
+        - {text: "Does the drain always do that?", go: drain}
+        - {text: "Just passing."}
+    cuffs:
+      say: Warden's are ink and candle. Up all night, writing, and burning it after. Dr. Pike's are worse than they were. And Cal Roe's come in white. I say to him, Cal, are you baking?
+      do: [{set: cuffs_clue}]
+      options: [{text: "White with what?", go: white}, {text: "You notice a lot."}]
+    white:
+      say: That's what I said! Not flour. Flour goes to paste. This sits in the seams and goes hard. Bettany won't have it talked about.
+    drain:
+      say: Started last winter. Water goes down, and twice a day it has second thoughts. I told the hill. The hill told me it was the wind.
+  topics:
+    - words: [crane, warden]
+      say: Candle grease and ink, love. Somebody that tired has something to be tired about.
+    - words: [scarf]
+      say: One tally and one story. The story's the expensive part.
+      do: [{if: {when: {tallies: 1}, then: [{pay: -1}, {give: lowtown.good_scarf}]}}]
+  unknown: Ooh. No. But I will.
+perrin:
+  start:
+    - {when: {has: lowtown.perrin_letter}, go: carrying}
+    - {when: {quest: {quest: hill.owed, stage: sill}}, go: wheel}
+    - {when: {quest_done: wreck.old_letter}, go: after}
+    - {go: hello}
+  nodes:
+    hello:
+      say: Sit if you like. Hold that end.
+      options:
+        - {text: "What happened to your hands?", go: hands}
+        - {text: "You knew the harbour before?", go: before}
+        - {text: "Hold it for a while in silence.", acts: holds the other end of the net, do: [{warm: 6}], go: quiet}
+    hands:
+      say: Rope. A wheel. Same thing, if you don't let go when you should.
+      options: [{text: "What wheel?", when: {regard: 10}, go: ask_letter}, {text: "I'm sorry."}]
+    before:
+      say: Forty-one years I've had to think about what it looked like. You could hear the bells of nine ships from here. Now I hear one, and she's on her side.
+      options: [{text: "The Constance?", go: ask_letter}, {text: "It must have been something."}]
+    quiet:
+      say: You've good hands for it. Most people pull.
+      options: [{text: "Is there something you want carried anywhere?", go: ask_letter}, {text: "I'll be going."}]
+    ask_letter:
+      say: >-
+        There's a letter. Captain Maar, on the ship. I wrote it the week after. I've been going to
+        take it across for forty years, and it's only over there, you can see it from here.
+      options:
+        - text: "I'll take it to her."
+          when: {not: {quest: wreck.old_letter}}
+          do: [{give: lowtown.perrin_letter}, {begin: wreck.old_letter}, {warm: 10}]
+          go: given
+        - {text: "It'll keep."}
+    given:
+      say: Don't read it. Or do. I'd not know. Only tell me what her face did.
+    carrying:
+      say: You've still got it. No hurry. Listen to me. No hurry.
+      options: [{text: "I'll get there."}]
+    after:
+      say:
+        - when: {quest: {quest: wreck.old_letter, ending: delivered}}
+          text: She came down off the ship. She stood where you're standing and called me a name I hadn't heard since I was twenty. Then she held the other end.
+        - when: {not: {quest: {quest: wreck.old_letter, ending: delivered}}}
+          text: No, don't tell me. It's all right. Hold that end.
+      options: [{text: "Hold the end.", acts: takes the other end of the net}]
+    wheel:
+      say:
+        - >-
+          You've been to the Tide Office. You've that look. Then you want to know what I know. The sea
+          never left, child. We shut it out. The Company built a sill across the harbour mouth, with
+          gates and pumps under it, for the land. I was twenty. It was my hands on the wheel.
+      options: [{text: "Where is the Sill?", go: where}]
+    where:
+      say: >-
+        Past the third marker, by the channel's edge. There's a stair goes down, with a wheel on the
+        hatch. Twist it left, everybody twists it right. Take a light. Take rope. Go on a falling tide and
+        come back before you want to.
+      do: [{set: knows_the_stair}, {set: {name: perrin_told, to: true}}]
+      options: [{text: "Why has nobody said?", go: why}]
+    why:
+      say: Because there were eleven of us, and then there was a town. When would you have said it?
+  topics:
+    - words: [sea, harbour, tide]
+      say: It froze. No. Which one did I tell you last time?
+    - words: [letter]
+      say: It's only over there. You can see her from here.
+    - words: [sill, gates, company, wheel]
+      when: {regard: 15}
+      say: The Company paid well. It'd have to.
+    - words: [maar, captain, constance]
+      say: Ysolde. She was bringing her in that night. She'd have been through in ten minutes.
+  unknown: I mend nets.
+dov:
+  start: hello
+  nodes:
+    hello:
+      say: Look with your eyes, please. What do you need, and what do you have?
+      options:
+        - {text: "What would I need on the flats?", go: flats}
+        - {text: "You don't care for Kit Marrow, I hear.", go: kit}
+        - {text: "Do you buy what people find out there?", go: finds}
+        - {text: "What would you give for the clapper of a storm bell?", when: [{has: wreck.clapper}, {quest: {quest: wreck.clapper, stage: decide}}], go: clapper}
+        - {text: "Only looking."}
+    clapper:
+      say: So it was Kit. I'm never as pleased to be right as I expect. Twenty-five tallies, as bronze. It'd make forty hinges. I'd not ask what the town would say, and neither should you.
+      options:
+        - {text: "Sold.", do: [{take: wreck.clapper}, {pay: 25}, {advance: {quest: wreck.clapper, stage: sold}}]}
+        - {text: "No. I only wondered."}
+    flats:
+      say: Boots. Rope. A lamp if you're a fool, and a watch if you're not. And you look at the water, not the board. I sell those boards, in a manner of speaking. I print nothing on them.
+    kit:
+      say: Kit Marrow took the clapper out of the bell tower. A bell's no use without one, and a clapper's no use without a bell, so you'd have to be either stupid or sentimental, and I've never seen Kit be stupid.
+      do: [{set: heard_of_clapper}]
+    finds:
+      say: Everything that washes in, at a price that depends how many I have. Porthole rings, always. Shoes, only out of kindness.
+  topics:
+    - words: [clapper, bell, kit]
+      say: Weighed as much as a child, and gone in a night. I've written down who by.
+    - words: [satchel, bag, bags, pack, backpack, frame, carry, carrying]
+      say: Satchel, if you carry for yourself. Frame, if you carry for a living. Nobody has ever come back and asked for less room.
+    - words: [lantern, light]
+      say: Every wreck had lanterns. That's how you know they didn't help.
+    - words: [marn, works]
+      say: He pays on the day. I've no other opinion of him.
+    - words: [oil, lamp]
+      say: Edda Thorn has it from me on account, for the stilt house. The account is longer than she is.
+  unknown: I don't stock that.
+jory:
+  start: hello
+  nodes:
+    hello:
+      say: Walk with me. Other way. Backwards. There. What?
+      options:
+        - {text: "Doesn't it get dull?", go: dull}
+        - {text: "Do you think the sea's coming back?", go: sea}
+        - {text: "I'll let you work."}
+    dull:
+      say: Every rope's going somewhere. I only go to that wall.
+    sea:
+      say: I've five children and a chalk line on my back wall. They think it's a game. I've stopped measuring them against the door, because I look at the wrong line.
+      do: [{set: jory_spoke}]
+  topics:
+    - words: [sunniva, arden]
+      say: Taught my eldest to read sand. I'd send all five out with her tomorrow. Nobody's asked me.
+    - words: [children, school]
+      say: Five. They've a mother in the works office. We wave.
+  unknown: Ask me when I'm back this end.
+lune:
+  start:
+    - {when: {quest: {quest: hill.owed, stage: tables}}, go: tables}
+    - {go: hello}
+  nodes:
+    hello:
+      say: You're new. Good. You can tell me what you see on that wall without knowing what you are supposed to.
+      options:
+        - {text: "The sea getting deeper.", go: deeper}
+        - {text: "A map.", go: map}
+        - {text: "I'd rather not say."}
+    map:
+      say: Yes, that is what the inspector said. Look at the pencil.
+      options: [{text: "The numbers are going up.", go: deeper}, {text: "Good day."}]
+    deeper:
+      say: >-
+        Nineteen children have measured the third marker once a week for four years. It is the best
+        set of figures in Sill, and it is not the set on the Low Gate. I sent mine to the Tide
+        Office. I was thanked.
+      do: [{warm: 5}, {begin: hill.owed}]
+      options:
+        - {text: "Who thanked you?", go: thanked}
+        - {text: "What do you want done?", go: done}
+    thanked:
+      say: Aldous Venn. He couldn't look at me. He's an honest man, and it's killing him. Ask him what he measures, not what he prints.
+      do: [{advance: {quest: hill.owed, stage: tables}}]
+    done:
+      say: I want somebody to say it aloud who isn't a schoolteacher. Start with Aldous Venn, in the Tide Office, at the top of the stair.
+      do: [{advance: {quest: hill.owed, stage: tables}}]
+    tables:
+      say: Aldous Venn. Tide Office. He'll offer you tea. Refuse the tea and ask about the numbers.
+      options: [{text: "I'm going."}]
+  topics:
+    - words: [venn, tables, table, office]
+      say: I sent him our figures. He thanked us for our interest. The children wanted to know what interest was.
+    - words: [sea, water, tide, numbers, figures]
+      say: A hand's breadth a year at first. This year, two. I teach them to subtract, and then I have to watch them do it.
+    - words: [perrin]
+      say: He tells the children the harbour froze. Then that it was drunk by a whale. He has never told it the same way, and he has never told it.
+  unknown: I don't know. Write that down, it's an important thing to be able to say.
+amery:
+  start: hello
+  nodes:
+    hello:
+      say: Come in out of it. You don't have to want anything.
+      options:
+        - {text: "Who keeps repainting that name?", go: name}
+        - {text: "Why is the ship upside down?", go: ship}
+        - {text: "Sit a while.", acts: sits down, do: [{tell: {text: "You sit. The ship turns, slowly, to point out to sea.", tone: story}}]}
+    name:
+      say: Magda Reck. Every month. I offered. She said, he hated a job half done.
+      do: [{set: heard_of_reck}]
+      options: [{text: "And Sunniva Arden?", go: sunniva}, {text: "I see."}]
+    sunniva:
+      say: >-
+        She comes when Magda has gone. They haven't spoken in three years, and they've worn down the
+        same pew. What was said at the gate that night, only the gate knows. I mean that as it sounds.
+        Take a glass blank.
+      do: [{begin: lowtown.good_name}]
+    ship:
+      say: She isn't. We're under her. That was the idea, I think, to remember where we are.
+  topics:
+    - words: [perrin]
+      say: He asks me every week whether a thing can be forgiven if nobody knows it was done. I ask him what thing. He says, never mind, nice evening.
+    - words: [crane, warden]
+      say: She prays with her eyes open.
+  unknown: People tell me things so that I won't repeat them.
+sunniva:
+  start:
+    - {when: {quest: {quest: lowtown.good_name, stage: choose}}, go: glass}
+    - {when: {quest: {quest: lowtown.good_name, ending: cleared}}, go: cleared}
+    - {when: {quest: {quest: lowtown.good_name, ending: kept}}, go: kept}
+    - {go: hello}
+  nodes:
+    hello:
+      say: If you want to go out on the flats, there's a board on the gate that will tell you when.
+      options:
+        - {text: "Is the board right?", go: board}
+        - {text: "I'd rather hear it from a guide.", do: [{warm: 5}], go: guide}
+        - {text: "I'm sorry to disturb you."}
+    board:
+      say: It's printed very clearly.
+      options: [{text: "I'd rather ask a guide.", go: guide}]
+    guide:
+      say: I'm not one. I was, and a man died. Everybody can tell you about it.
+      options:
+        - {text: "I'd like to hear you tell it.", go: tell}
+        - {text: "Then how do I stay alive out there?", go: teach}
+    tell:
+      say: No. I said what I had to say at the Low Gate, that night, and it did no good then.
+      do: [{begin: lowtown.good_name}]
+    teach:
+      say: When the ground shines, you've three quarters of an hour. When water runs in the channels on both sides, you had better already be walking. If you hear it, climb. The stilt house. Edda won't mind.
+      do: [{warm: 3}, {set: taught_by_sunniva}]
+    glass:
+      say: You went to the gate. You've got it there, haven't you. All of it.
+      options:
+        - text: "Everyone should see this. I'll take it to Magda Reck."
+          go: magda
+        - text: "It's yours. Do what you like with it."
+          when: {holds_cast: lowtown.last_words}
+          do: [{advance: {quest: lowtown.good_name, stage: kept}}]
+          go: broken
+    magda:
+      say: >-
+        He said she was waiting on the sand. If you show Magda that, she'll know he went for her. I've had
+        three years to decide whether my name was worth that. I decided. ...But it isn't my glass.
+      options: [{text: "I'll think about it."}, {text: "She'd want the truth."}]
+    broken:
+      say: >-
+        She turns it over once, sets it on the step, and puts her heel on it. "There," she says. "Now it's
+        just me that knows. And you. And the gate." She is breathing as though she'd been running.
+      do: [{warm: 30}, {give: lowtown.arden_glass}]
+    cleared:
+      say: Magda came down the stair. All two hundred. We didn't say much. I'm taking the children out to the second marker tomorrow, if the ground's good. The ground, mind. Not the board.
+      options: [{text: "I'm glad."}]
+    kept:
+      say: You kept it. People don't, you know. If you ever need to be somewhere out there and back, ask me first.
+      options: [{text: "I will."}]
+  topics:
+    - words: [reck, tobias, drowned]
+      say: He whistled. You could tell where he was by it, and then you couldn't.
+    - words: [tide, flats, board, table]
+      say: An hour and a quarter short. That's all I'll say, because I'll be asked how I know.
+      do: [{set: sunniva_on_table}]
+    - words: [pip]
+      say: Pip would fight the whole town for me. I'd rather Pip slept.
+  unknown: I couldn't say. I don't get out.
+pip:
+  start: hello
+  nodes:
+    hello:
+      say: Message? Two tallies in town, three up the stair, and I don't do proposals of marriage any more.
+      options:
+        - {text: "Why not?", go: marriage}
+        - {text: "You're Sunniva's?", go: sunniva}
+        - {text: "Where should I go first?", go: first}
+        - {text: "Not today."}
+    marriage:
+      say: She said no, and he wouldn't pay for the return.
+    sunniva:
+      say: Yes. And if you're about to say something about it, I'm faster than you.
+      options:
+        - {text: "I don't believe what they say.", do: [{warm: 12}, {begin: lowtown.good_name}], go: believe}
+        - {text: "I wasn't going to."}
+    believe:
+      say: Then do something! She won't. She was at the gate that night. She talked to him there. It'd be in the salt, it'd be on the wall, and nobody's looked because everybody already knows.
+    first:
+      say: Up. Then you can see where everything is. Then the ship. Say I sent you, and that I'll be there at three.
+  topics:
+    - words: [sunniva, arden, reck, tobias, gate]
+      say: She told him not to. I know she did. It'd be on the wall by the Low Gate, if anyone could be bothered to wet a finger.
+    - words: [lisbet, ship]
+      say: What about her? What did she say?
+    - words: [crane, warden]
+      say: She pays me not to read things. I read them. It's all numbers.
+      do: [{set: pip_on_crane}]
+  unknown: Two tallies and I'll find out.

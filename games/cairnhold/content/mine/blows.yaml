@@ -1,0 +1,3 @@
+scorch: {name: flare, tell: spreads both wings and they begin to brighten, hit: sear, force: 34, ember: true}
+dustfall: {name: burning dust, tell: rises over you and shakes itself, hit: scald, force: 40, block: false, ember: true}
+blaze: {name: blaze, tell: "folds up small, and the light goes into it, and in, and in", hit: engulf, force: 62, shove: true, ember: true}

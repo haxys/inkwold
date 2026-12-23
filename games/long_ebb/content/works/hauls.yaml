@@ -1,0 +1,12 @@
+salt_up:
+  carrier: works.cal
+  from: works.boiling
+  to: landing.weighhouse
+  item: common.salt
+  load: 30
+flour_down:
+  carrier: works.cal
+  from: landing.weighhouse
+  to: lowtown.bakery
+  item: common.flour
+  load: 6

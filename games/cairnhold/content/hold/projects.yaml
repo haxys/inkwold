@@ -1,0 +1,86 @@
+table:
+  name: A Place at the Table
+  summary: There is a long table in the Muster Hall with nobody at it. Buy the benches, light the grate, and everybody can sit down to supper.
+  asks:
+    - {money: 200}
+    - {item: craft.leather, count: 10}
+    - {item: wood.hide, count: 5}
+  done: The grate is lit, and there are more of you than there are benches.
+  brings: Everyone in the guild has 5 more Health.
+  lends: {health: 5}
+  fame: keep the fire in the Muster Hall
+  order: 10
+
+road:
+  name: The Road Made Safe
+  summary: You could each go home saying that you had killed a wolf. Or somebody could walk to the wood in the dark, and be bored.
+  asks:
+    - {goal: felled, npc: pass.wolf, count: 25}
+    - {goal: felled, npc: wood.thief, count: 15}
+    - {goal: felled, npc: wood.spinner, count: 15}
+  done: Two children walked to the Harrow Wood today, on their own, and came back with a hedgehog.
+  brings: Everyone in the guild has 8 more Stamina.
+  lends: {stamina: 8}
+  fame: made the road safe
+  order: 20
+
+stores:
+  name: A Store Against the Winter
+  summary: The town came through the last one on turnips and good manners. Fill the armoury shelves before the next.
+  after: hold.table
+  asks:
+    - {money: 400}
+    - {item: craft.red_tonic, count: 20}
+    - {item: craft.emberroot, count: 30}
+    - {item: craft.frostwort, count: 12}
+  done: You can't see the back wall of the store any more. Edda has counted it twice, for pleasure.
+  brings: Everyone in the guild can carry 10 pounds more.
+  lends: {capacity: 10}
+  fame: filled the winter stores
+  order: 30
+
+walk:
+  name: The Long Walk
+  summary: Somebody ought to have been to all of it. It needn't be the same somebody.
+  asks:
+    - {goal: visit, room: mere.belfry}
+    - {goal: visit, room: deep.seat}
+    - {goal: visit, room: heights.starfall}
+    - {goal: visit, room: moor.far}
+    - {goal: visit, room: fen.chamber}
+    - {item: craft.star_ore, count: 3}
+  done: There is a map on the wall of the Muster Hall, and there are pins in all the corners.
+  brings: The cold gets to everyone in the guild less.
+  lends: {warmth: 8}
+  fame: have pins in every corner of the map
+  order: 40
+
+steel:
+  name: Our Own Steel
+  summary: Bera will put a mark on a blade for anyone who brings enough steel. She has never been asked for forty at once. She has asked for a day to think about how to say yes.
+  after: hold.stores
+  asks:
+    - {money: 1000}
+    - {item: craft.steel_bar, count: 30}
+    - {item: craft.star_ore, count: 6}
+    - {item: craft.shard, count: 12}
+  done: Bera has struck the last one. She has a new mark, and it is yours, and she says that it is ugly and that nobody will ever be able to copy it.
+  brings: Everyone in the guild hits a little harder, and is a little harder to hurt.
+  lends: {power: 2, armour: 3}
+  fame: carry their own steel
+  order: 50
+
+four:
+  name: The Four
+  summary: There are four things that Captain Stroud doesn't put on the list. The sow in the Thorn Hollow, the team on the coach road, the Stoker, and the long winter on the Brow. Twice each, so that nobody can say it was luck.
+  after: hold.road
+  asks:
+    - {goal: felled, npc: wood.sow, count: 2}
+    - {goal: felled, npc: mere.team, count: 2}
+    - {goal: felled, npc: deep.stoker, count: 2}
+    - {goal: felled, npc: moor.winter, count: 2}
+  done: Captain Stroud has written four names on the list, for the pleasure of crossing them out.
+  brings: Everyone in the guild has 15 more Health.
+  lends: {health: 15}
+  fame: brought down the Four
+  order: 60

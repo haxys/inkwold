@@ -1,0 +1,26 @@
+loft:
+  name: The Lamplighters' Loft
+  description: >-
+    A round attic with a hole in the floor, and the light of the big lamp comes up through it and moves about on the ceiling. There are poles,
+    ladders and tapers for forty people. There is a map, stuck all over with pins. Most of the pins are black.
+  details:
+    map, pins: "A white pin is a lamp that is lit. There is one in the tower. Somebody has put in another at the head of the pass, very small, with a question mark on it."
+    tapers: Each has a name on it in tiny writing. There are two that have been used this year.
+  exits:
+    down: hold.tower
+    up:
+      to: lamps.glasshouse
+      when: {member: {faction: lamps.lamps, rank: 2}}
+      blocked: “Lighters only, I'm afraid,” says Perrin Ash. “It isn't a secret. It's just that everything up there is made of glass, and people do wave their arms.”
+glasshouse:
+  name: The Glasshouse
+  description: >-
+    The top of the tower, under a dome of small green panes. It is warm, and it smells of tomatoes. Someone has trained a vine up the
+    binding table. Lamps of every sort stand about among the pots, all of them mended and none of them lit.
+  tags: [binding, still]
+  details:
+    vine, tomatoes: Three tomatoes. Each of them has been given a name.
+    lamps: Ship's lamps, street lamps, a lamp for a doll. They were all brought up here by people who couldn't throw them away.
+    still: Tib says that it's for lamp oil. It smells of plums.
+  exits:
+    down: lamps.loft

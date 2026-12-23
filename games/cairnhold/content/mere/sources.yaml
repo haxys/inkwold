@@ -1,0 +1,2 @@
+marshlight: {name: some marshlight, room: mere.shore, item: craft.marshlight, verb: pick, holds: 3, every: 25, seconds: 2}
+oak: {name: a drowned oak, room: mere.green, item: craft.ash_pole, verb: cut, holds: 6, every: 15}

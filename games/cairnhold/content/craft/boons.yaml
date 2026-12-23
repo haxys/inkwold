@@ -1,0 +1,12 @@
+cinders: {name: cinders, summary: "It burns whatever it hits for {n} more.", lends: {fire: 4}, into: [main hand], worth: 45, found_on: [craft.cinder_knife]}
+thirst: {name: thirst, summary: "It gives you back {n} Health for every hundred it takes.", lends: {leech: 12}, into: [main hand], worth: 50, found_on: [craft.thirsty_blade]}
+weight: {name: weight, summary: "It hits {n} harder than it should.", lends: {power: 4}, into: [main hand], worth: 45, found_on: [craft.drovers_axe]}
+warding: {name: warding, summary: "It adds {n} to your armour.", lends: {armour: 6}, into: [body, head, feet, off hand], worth: 40, found_on: [craft.warders_cloak]}
+warmth: {name: warmth, summary: "It adds {n} to your warmth, which fire has to get through.", lends: {warmth: 15}, into: [body, head, feet, neck], worth: 30, found_on: [craft.fur_boots]}
+vigour: {name: vigour, summary: "It lends you {n} Health.", lends: {health: 25}, into: [body, neck], worth: 45, found_on: [craft.stout_belt]}
+wind: {name: wind, summary: "It lends you {n} Stamina.", lends: {stamina: 25}, into: [feet, neck, body], worth: 35, found_on: [craft.runners_shoes]}
+embers: {name: embers, summary: "It lends you {n} Ember.", lends: {ember: 25}, into: [neck, head, body, off hand], worth: 40, found_on: [hold.charm]}
+quiet: {name: quiet, summary: "It adds {n} to your stealth.", lends: {stealth: 15}, into: [feet, head, body], worth: 38, found_on: [craft.grey_hood]}
+burdens: {name: burdens, summary: "You can carry {n} pounds more.", lends: {capacity: 25}, into: [body, neck], worth: 30, found_on: [craft.porters_vest]}
+mending: {name: mending, summary: "You heal by {n} a second, even in a fight.", lends: {mending: 0.6}, into: [neck, body], worth: 65, found_on: [craft.healers_chain]}
+bargains: {name: bargains, summary: "Your prices are {n} in the hundred better.", lends: {haggle: 6}, into: [neck, head], worth: 40, found_on: [craft.factors_cap]}

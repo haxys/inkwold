@@ -1,0 +1,46 @@
+una:
+  name: Una Reck
+  short: Una
+  description: Seventy, brown and narrow, with blue paint on her thumbs. She looks at the water the way people look at a door.
+  pronouns: she
+  role: ferrywoman
+  nouns: [ferrywoman, woman]
+  home: mere.landing
+  dialogue: mere.una
+  routine:
+    - {from: "06:00", at: mere.landing, doing: painting a boat that has nowhere to go}
+    - {from: "18:00", at: mere.shore, doing: standing at the edge of the mud}
+    - {from: "20:00", at: mere.landing, doing: sitting outside with her back to nothing}
+  idle:
+    - counts the roofs, and gets to eleven
+    - stops, and listens, and goes on
+reedling:
+  name: reedling
+  nouns: [reeds, bundle]
+  description: A bundle of reeds as high as your chest, tied in the middle with something. It has the right number of legs, but it is only guessing at how they go.
+  pronouns: it
+  many: true
+  home: mere.reeds
+pike:
+  name: mere pike
+  plural: mere pike
+  nouns: [fish]
+  description: As long as a rowing boat, and thinner than it wants to be. It has learned to use its elbows. It didn't use to have elbows.
+  pronouns: it
+  many: true
+  home: mere.mill
+bellman:
+  name: drowned bellman
+  plural: drowned bellmen
+  nouns: [ringer, man]
+  description: Sunday coat, weed to the shoulders, and a bell rope wound round both hands. His face is turned to the water, so that he will be the first to see it.
+  pronouns: he
+  many: true
+  home: mere.belfry
+team:
+  name: drowned team
+  nouns: [horses, horse, coach]
+  description: Six greys, in harness, with weed in their manes. They move as one thing. The reins go back into the dark water, and they are tight.
+  pronouns: they
+  many: true
+  home: mere.ford

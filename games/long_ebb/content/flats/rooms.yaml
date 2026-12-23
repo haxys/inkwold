@@ -1,0 +1,216 @@
+# Tags: 'low' floods on every tide, 'mid' only at the top of it, and 'wrackline' is where lost things wash up.
+
+shell_road:
+  name: Shell Road
+  description:
+    - >-
+      Crushed oyster shell, raked level, leading away from the Low Gate as if it were going to a
+      house. On either side the mud holds the sky. Your footprints fill behind you.
+    - when: {time: {after: "20:00", before: "05:00"}}
+      text: The shell shows pale in the dark. Everything that isn't shell is not to be stepped on.
+  exits:
+    north: {to: lowtown.low_gate, label: the Low Gate}
+    south: flats.first_marker
+    west: flats.drowned_orchard
+    east: flats.mussel_beds
+  details:
+    sound: Shells, breaking under you. When you stop there is one more, a little way behind.
+    footprints: Four seconds each. Someone taught the town's children to count it. When it gets to two, they go home.
+    mud: Grey on top, black below. It would like your boots.
+  tags: [low]
+drowned_orchard:
+  name: Drowned Orchard
+  description: >-
+    Somebody in the early days believed the sea was gone for good, and planted apples. Four rows of
+    black stumps are left, hung with weed. The ditch from the works runs through the middle, and
+    where it bends there is something red among the roots, or there sometimes is.
+  exits:
+    north: {to: works.sluice, label: up the ditch}
+    east: flats.shell_road
+  details:
+    stumps, rows, roots: Limpets, where there should be blossom. On one there's a bit of string, and a label. BLENHEIM.
+  stock: [{item: flats.samphire, count: 1, every: 1440}]
+  tags: [low]
+first_marker:
+  name: First Marker
+  description: >-
+    A ship's mast sunk upright in stone, painted red as high as a man can reach. Rungs go up it to a
+    basket big enough for one person, or two who are not proud. A bell cord hangs from the basket
+    with no bell on it.
+  exits:
+    north: flats.shell_road
+    south: flats.second_marker
+    east: flats.eelgrass
+    west: flats.wrack_line
+  details:
+    basket, rungs, rung: Dry straw, a blanket, and a tin with a biscuit in it. Somebody checks it.
+    mast: You look for a name. PERCY, very faint, under the red.
+  tags: [low]
+wrack_line:
+  name: Wrack Line
+  description:
+    - >-
+      A long bank of shingle that has never quite gone under. The sea leaves things along it in
+      order of weight, like a careful shopkeeper: feathers, corks, bottles, wood, and at the bottom,
+      with its door open, a safe.
+    - when: flooded
+      text: Water has come up on both sides. The ridge runs back north to the pans, and that's the only way to be.
+    - when: {in_force: common.finders_keep_nothing}
+      text: A post says WRACK RIGHTS, THE TOWN'S PROPERTY. It has a gull on it, eating something of the town's.
+  exits:
+    east: flats.first_marker
+    north: {to: works.pans, label: along the shingle ridge}
+  details:
+    safe: Nothing in it but a crab. It backs into the corner and holds up both claws. It has been robbed before.
+    shingle, bank: If something is taken from you out there, this is where it turns up.
+  stock:
+    - {item: common.cork_float, count: 1, every: 360}
+    - {item: common.stoppered_bottle, count: 1, every: 1440}
+    - {item: common.porthole_ring, count: 1, every: 2880}
+  tags: [wrackline]
+mussel_beds:
+  name: Mussel Beds
+  description: >-
+    Blue-black for acres, and it crackles. Paths of plank go in between the beds for the pickers. The
+    Constance leans over you to the north, near enough that you can count her plates, and her shadow
+    goes round this place like a clock's.
+  exits:
+    west: flats.shell_road
+    north: {to: wreck.shadow, label: the ship}
+    south: flats.eelgrass
+  details:
+    planks, plank, paths: Ship's deck. Step on the nails, that's where there's something underneath.
+    beds, mussels: They weren't here ten years ago. They knew before anyone.
+  stock: [{item: wreck.log_page_one, always: true}]
+  tags: [low]
+eelgrass:
+  name: Eelgrass
+  description: >-
+    Long green hair lying flat, all combed one way. This is where the tide comes in first, and it does
+    it without any sound. Pools lie among the grass, each with somebody small living in it.
+  exits:
+    west: flats.first_marker
+    north: flats.mussel_beds
+  details:
+    pools, pool: A seahorse. You're nearly sure. It looks at you like a very small bishop.
+    hair, green hair, grass: It points the way the water left. Look again. One patch is pointing the other way.
+  stock: [{item: flats.samphire, count: 1, every: 720}]
+  tags: [low]
+second_marker:
+  name: Second Marker
+  description: >-
+    A second mast, this one white. You are well out now, and the town has gone small and flat behind you
+    like something drawn. It is so quiet that you can hear the ground: a ticking and sighing, as the
+    water that is still in it goes down.
+  exits:
+    north: flats.first_marker
+    south: flats.reck_stone
+    west: flats.stilt_foot
+    east: flats.anchor_field
+  details:
+    mast, white: Notches, in a neat hand. S.A. and a year, eighteen times.
+    ground: Lie down and put your ear to it. Under the ticking there's a hum. It's very regular. It is not a sea sort of sound.
+  tags: [low]
+anchor_field:
+  name: Anchor Field
+  description: >-
+    Where the ships used to wait their turn. The anchors were let go in a hurry and never raised, and they
+    stand about in the mud with their arms up, dozens, like people who have all had the same idea.
+  exits:
+    west: flats.second_marker
+    south: flats.sand_ribs
+  details:
+    anchors, anchor, arms: A rope still tied to one goes off into the distance, taut, at the height of your chest. You decide not to follow it.
+  tags: [low]
+sand_ribs:
+  name: Sand Ribs
+  description: >-
+    Hard white ridges, hundreds, as regular as breath on a window. It is the cleanest sand you have ever
+    seen. A half-filled bucket stands upright in the middle, with a good handle, and nobody has moved it.
+  exits: {north: flats.anchor_field}
+  details:
+    bucket, half-filled bucket: T. RECK is burnt into the handle. The sand in it is dry. It must have been filled again.
+    ridges, sand: You could gather some.
+  tags: [low]
+stilt_foot:
+  name: Under the Stilt House
+  description:
+    - >-
+      Eleven legs, each a different ship's spar, go up into the floor of a small house. A ladder hangs
+      down between them. On the legs are weed, then limpets, then a line of paint, and the weed has got
+      above the paint.
+    - when: {time: {after: "19:30", before: "05:30"}}
+      text: Light comes down between the floorboards and lies on the mud in stripes.
+  exits:
+    east: flats.second_marker
+    up: {to: flats.stilt_house, label: the ladder}
+  details:
+    legs, line of paint, paint, weed: "HIGH WATER, YEAR TWENTY-NINE. She paints a new one when she's sure. She hasn't been sure lately. It keeps moving."
+  tags: [low]
+stilt_house:
+  name: The Stilt House
+  description:
+    - >-
+      One round room with a stove, a hammock, forty jam jars of things, and the lamp. The lamp has the
+      best place. Windows go all the way round. Whatever happens out here, happens to Edda Thorn first.
+    - when: flooded
+      text: Water goes by under the floor, in a hurry, for miles in every direction. The house hums on its legs.
+    - when: {quest: {quest: flats.lamp, ending: bright}}
+      text: The new lens throws a bar of light round the room so solid you duck.
+    - when: {quest: {quest: flats.lamp, ending: low}}
+      text: The new lens is there under a cloth. The lamp is trimmed to a bead.
+  exits: {down: {to: flats.stilt_foot, label: the ladder}}
+  details:
+    sound: The legs hum. It comes up through the floor, out of the ground and not out of the wind.
+    jars, jam jars: Each has a label. SAND, 1ST MKR. SAND, 2ND MKR. A LETTER. HAIR, HORSE. RAIN, GOOD.
+    lamp: A ship's masthead light. The old lens has a crack across it like a river on a map.
+  stock: [{item: flats.flood_blanket, count: 2, every: 720}]
+  tags: [indoors, refuge]
+reck_stone:
+  name: Reck's Stone
+  description:
+    - >-
+      A slab of black rock no higher than a table, the only one for a mile. It would look like safety, if
+      you were tired. Nine short lines have been scratched on top, all together, the way you would keep a
+      count.
+    - when: {quest: {quest: lowtown.good_name, ending: cleared}}
+      text: There's a jar here with wildflowers in it. They came from inland. Someone paid Tam for that.
+  exits:
+    north: flats.second_marker
+    south: flats.third_marker
+  details:
+    lines, nine short lines, slab, rock: You run a finger over them. Not a count. It's a tune. Somebody has tried to write down a tune.
+  tags: [low]
+third_marker:
+  name: Third Marker
+  description: >-
+    The last mast is black, and leans. Past it the flats tilt away, very slightly, and you feel it in your
+    knees. Sheets of water lie about here that weren't left by the last tide. They're waiting for the next.
+  exits:
+    north: flats.reck_stone
+    south: flats.channel_edge
+  details:
+    mast, last mast, black: Children's marks, once a week, for four years, in nineteen colours of chalk. The oldest are ankle high. You have to reach for the newest.
+    sheets: Warm at the edges. A few have fish in them.
+  tags: [low]
+channel_edge:
+  name: The Channel's Edge
+  description:
+    - >-
+      The ground stops. Below you the old ship channel runs full of dark water, and it's higher than
+      you are: it stands behind a long straight lip of stone, like something behind a counter. In the
+      stone at your feet is an iron hatch with a wheel on it. The hum comes up through your boots.
+    - when: {flag: knows_the_sill}
+      text: You know what you're standing on now.
+  exits:
+    north: flats.third_marker
+    down:
+      to: deep.stair
+      when: {any: [{has: hill.stair_key}, {flag: knows_the_stair}]}
+      blocked: The wheel won't move. You lean on it, right-handed, until you see stars. There must be a trick to it, or a key.
+      label: the iron hatch
+  details:
+    hatch, wheel, iron hatch: "The closed gate again, and the words LEFT HAND ONLY, nearly gone."
+    lip, stone, long straight lip: Far too straight. You follow it both ways with your eye, and it doesn't stop.
+    dark water, water, channel: The sea. It's just there. It has been there all the time.
+  tags: [low]

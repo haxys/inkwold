@@ -1,0 +1,212 @@
+wren:
+  start:
+    - {when: {quest: {quest: owls.borrowed, stage: show}}, go: shown}
+    - {when: {member: owls.owls}, go: ours}
+    - {when: [{quest_done: owls.borrowed}, {standing: {faction: owls.owls, at_least: 30}}], go: offer}
+    - {when: {not: {standing: {faction: owls.owls, at_least: -40}}}, go: cold}
+    - {when: {quest: owls.borrowed}, go: during}
+    - {go: hello}
+  nodes:
+    hello:
+      say: You found the door. Most people find the reeds. Sit down. That one's turnips, you can sit on that.
+      options:
+        - text: Who are you?
+          go: who
+        - text: What do you want to be found for?
+          go: test
+        - text: Is there any work going?
+          do: [{offer_work: {}}]
+        - text: I was never here.
+    who:
+      say: >-
+        Owls. Before the snow, everything that came over the pass had a stamp on it, and the stamp cost more than the thing. So some of it came over at night. Needles. Salt. A cow, once, in a hat.
+        The Watch calls it theft. They never could say who from.
+      options:
+        - text: Could I do that?
+          go: test
+        - text: Is there any work going?
+          do: [{offer_work: {}}]
+        - text: I'll leave you to it.
+    test:
+      say: >-
+        I couldn't say. I'd have to see. Or, rather, I'd have to not see. There's a key on a hook in the gatehouse. Bera Aske has a second pair of spectacles, and thinks that she has lost them. Edda
+        Crane has a pencil that she's forgotten. I should like them by tomorrow. They'll have them back by the day after.
+      options:
+        - text: Why take them, if you're going to put them back?
+          go: why
+        - text: I'll get them.
+          when: {not: {quest: owls.borrowed}}
+          do: [{begin: owls.borrowed}]
+          go: how
+        - text: Not my sort of thing.
+    why:
+      say: Anyone can take something. It's a poor sort of trade, and it makes people sad. Putting it back so that nobody ever knows? That's a craft.
+      options:
+        - text: I'll get them.
+          when: {not: {quest: owls.borrowed}}
+          do: [{begin: owls.borrowed}]
+          go: how
+        - text: I'll think about it.
+    how:
+      say: Go low, go slow, and go while they're looking at something they love. For Ide that's the road.
+    during:
+      say: Still three empty places on my table. I'm not worried. I'm never worried. It's how you can tell.
+      options:
+        - text: How do I do it?
+          go: how
+        - text: Is there any work going?
+          do: [{offer_work: {}}]
+        - text: I'm going.
+    shown:
+      say: The key. The spectacles. And the pencil, and you sharpened it. Now, why did you do that?
+      options:
+        - text: It was blunt.
+          do: [{set: owl_shown}]
+          go: offer
+        - text: I didn't.
+          do: [{set: owl_shown}]
+          go: offer
+    offer:
+      say: Good. Then there's a lamp in the window for you, if you want it. You'd be an Owl. The Watch won't love you for it, and you can't be theirs as well. Nobody will ever know, except everyone who matters.
+      options:
+        - text: I'm in.
+          do: [{join_faction: owls.owls}]
+          go: welcome
+        - text: What do you people actually want?
+          go: want
+        - text: Is there any work going?
+          do: [{offer_work: {}}]
+        - text: Not yet.
+    want:
+      say: A road with no gate on it. Failing that, a gate with nobody at it. Failing that, a very small hole.
+      options:
+        - text: I'm in.
+          do: [{join_faction: owls.owls}]
+          go: welcome
+        - text: I'll think about it.
+    welcome:
+      say: There. You don't look any different. That's the idea. Bring me something back from time to time, and when you've made enough of a nuisance of yourself, Dot will let the ladder down.
+    cold:
+      say: You've been keeping company with the Watch. I can smell the polish. I've work, if you want to change my mind. I don't change it for talk.
+      options:
+        - text: I'll take the work.
+          do: [{offer_work: {}}]
+        - text: Suit yourself.
+    ours:
+      say:
+        - {when: {member: {faction: owls.owls, rank: 5}}, text: "I had a door put in for you. I'm not going to say where. You'll like it."}
+        - {when: {member: {faction: owls.owls, rank: 3}}, text: "Sit. Not there, that one's real. What have you heard?"}
+        - {when: {not: {member: {faction: owls.owls, rank: 3}}}, text: "Wipe your feet. Not for the floor. For the footprints."}
+      options:
+        - text: Is there any work going?
+          do: [{offer_work: {}}]
+        - text: You look as if you've lost something.
+          about: [case, cellar, tin, delivery]
+          when: {not: {quest: owls.case}}
+          go: lost
+        - text: I have your tin case.
+          when: [{quest: {quest: owls.case, stage: decide}}, {has: owls.case}]
+          go: case
+        - text: I gave your case to Tamsin.
+          when: [{quest: {quest: owls.case, ending: left on a step}}, {not: {flag: wren_told}}]
+          do: [{set: wren_told}]
+          go: given
+        - text: I've found what the fire sits on.
+          about: [seat, fire, deep]
+          when: {quest: {quest: deep.seat, stage: choose}}
+          go: seat
+        - text: I'll be going. I was never here.
+    lost:
+      say: Two of mine carried a case into the cellar of the old Hall. Then they carried themselves out of it, rather fast. I'm told it bit a pillar. It's a small case. It has a large buyer.
+      options:
+        - text: I'll fetch it.
+          do: [{begin: owls.case}]
+          go: fetch
+        - text: What's in it?
+          go: what
+        - text: Another day.
+    what:
+      say: Bottles. I don't ask. If I asked, I'd know, and then where would we be?
+      options:
+        - text: I'll fetch it.
+          do: [{begin: owls.case}]
+          go: fetch
+        - text: Another day.
+    fetch:
+      say: South of the green, and down. Somebody's boots are on the bottom step. If they're your size, he won't be wanting them.
+    case:
+      say: So you have. And dry. There's two hundred in that for you, by the end of the week. You've got a look on your face. Is it the light?
+      options:
+        - text: Here. Sell it.
+          do: [{take: owls.case}, {set: case_sold}]
+          go: sold
+        - text: I looked inside. There are people coughing in the Quiet House.
+          go: cough
+        - text: I'll hold on to it a little longer.
+    cough:
+      say: There are. I hear them when I go by. I've a boat, a roof and nine people to feed, so I can't be the one who thinks of that. It would have to go missing. I'd be furious. I'd look for it everywhere, except in the Still-Room.
+      options:
+        - text: I see.
+        - text: No. Here. Sell it.
+          do: [{take: owls.case}, {set: case_sold}]
+          go: sold
+    sold:
+      say: Business. Well done. Don't look at me like that. I look at me like that.
+    given:
+      say: Did you? Stolen, was it? From me? From under my very nose. ...Do you know, I've waited thirty years for somebody to do that.
+    seat:
+      say:
+        - It's a warm room that nobody knows about, with a door at both ends. Do you see? You could walk from the mine to the moor in January, in your shirt. I'd not take a thing out of it. I'd only want to know the way.
+        - {when: {member: {faction: owls.owls, rank: 3}}, text: "Learn it with your eyes shut, and then shut the door, and say that there was nothing there. That's worth more than anything you could carry."}
+        - {when: {not: {member: {faction: owls.owls, rank: 3}}}, text: "But you're young in the trade. When you're a Brown Owl, you'd know how to look at a thing like that."}
+  topics:
+    - words: [road, night, lanterns, culvert, contest]
+      say:
+        - {when: {holds: {contest: hold.road, faction: owls.owls}}, text: "What road? Go down the drain in Back Lane, if you're in a hurry. Mind your head at the bend. I've left you a cushion on it."}
+        - {when: {holds: {contest: hold.road, faction: watch.watch}}, text: "They've lit it. All of it! You could read out there. It's no way to live. Run a few things for me, and we'll see about the wicks."}
+        - {when: {not: {any: [{holds: {contest: hold.road, faction: owls.owls}}, {holds: {contest: hold.road, faction: watch.watch}}]}}, text: "It could go either way. I'd like it dark. Things grow in the dark. Mushrooms. Friendships."}
+    - words: [watch, stroud, ide, guard, law]
+      say: Good people. Very straight. You could hang a door with them. I'd just as soon it wasn't my door.
+    - words: [tamsin, medicine, cough, bottles]
+      say: I couldn't tell you what's in anything. It's a rule of mine.
+    - words: [corvin]
+      say: He buys, now and then. He's an Owl with a table.
+    - words: [dot, girl]
+      say: I found her in a barrel. She'd done the barrel's accounts.
+  unknown: I couldn't say. I mean that I could, and I'm not going to.
+dot:
+  start: hello
+  nodes:
+    hello:
+      say: Name? No, don't tell me. I've got you down as “four, tall”. Buying, selling or collecting?
+      options:
+        - text: Is there anything put by for me?
+          go: issue
+        - text: How old are you?
+          go: age
+        - text: Just looking at the shelf.
+          go: shelf
+    issue:
+      say: Let me look. “Four, tall.”
+      do:
+        - if:
+            when: [{member: {faction: owls.owls, rank: 2}}, {not: {flag: owl_mask}}]
+            then: [{set: owl_mask}, {give: owls.mask}, {say: "One mask. Don't get it wet, it smells of owl."}]
+        - if:
+            when: [{member: {faction: owls.owls, rank: 4}}, {not: {flag: owl_hook}}]
+            then: [{set: owl_hook}, {give: owls.hook}, {say: "One hook. It was mine. I've got a bigger one."}]
+            else:
+              - if:
+                  when: {flag: owl_hook}
+                  then: [{say: "That's you up to date. Sign here. Not your real name."}]
+                  else: [{say: "There's something else, with a ticket on it that says “Grey Owl”. You aren't one. I'd have a note of it."}]
+    age:
+      say: Eleven. How old are you? Then how come you can't add up?
+    shelf:
+      say: "“Wares.” And if you see something that used to be yours, that's a different ledger."
+  topics:
+    - words: [wren, silas]
+      say: He thinks he found me. I'd been watching him for a week.
+    - words: [money, silver, accounts, price]
+      say: It's all in the book. The book's in code. The code is that I've got terrible handwriting.
+  unknown: Not in the book.

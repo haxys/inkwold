@@ -1,0 +1,3 @@
+apple: {name: apple, description: Red., bulk: 0}
+letter: {name: sealed letter, nouns: [letter], description: Not yours., bulk: 0}
+stamp: {name: rare stamp, nouns: [stamp], description: A queen with two noses., bulk: 0}

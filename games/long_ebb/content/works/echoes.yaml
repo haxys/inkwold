@@ -1,0 +1,22 @@
+chalking:
+  room: works.cullet_yard
+  title: Something in the sacks
+  when: last week, and the week before
+  scene:
+    - Cal Roe sets a sack of flour down in the lean-to and looks behind him, twice.
+    - He takes out one scoop of flour for every two of chalk he puts in, and stirs it with a stick. He is careful about it. He is crying, but not so it slows him down.
+    - The flour he took goes into a small bag with a string.
+    - "“Eleven,” he says to nobody. “It was only eleven.”"
+  act: common.thinned
+  who: works.cal
+  what: the flour
+  refutes: [lowtown.grete_hob, lowtown.grete_nessa, lowtown.grete_marn]
+wrens_glass:
+  room: works.cooling_room
+  title: A clear disc
+  when: a month ago
+  scene:
+    - Wren Abbot holds nothing up to the light, and then you see its edge.
+    - "“Kelp ash,” she says, writing. “Washed twice. Not once, twice.” She says it again, louder, to an empty room, and grins."
+    - "The door opens. Ivo Sand looks at the disc for a long time. “Well,” he says. “We have done it.”"
+    - "She stops grinning at the word “we”."

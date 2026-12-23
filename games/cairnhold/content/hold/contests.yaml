@@ -1,0 +1,29 @@
+road:
+  name: the road at night
+  summary: The Watch want to know who is on it. The Owls want nobody to know who is on it. It's only wide enough for one of those.
+  sides:
+    - faction: watch.watch
+      wins: There are lanterns on the north road, and somebody walking between them. The Watch have the road at night.
+      brings: "The wall road is open, from the Wall Walk straight to the Cairn, with nothing on it but guards. The Watch's own are harder to hurt."
+      lends: {armour: 3, health: 5}
+    - faction: owls.owls
+      wins: The lanterns on the north road have gone out, one after another, and nobody saw who did it. The Owls have the road at night.
+      brings: "The culvert is open, from Back Lane under the wall to the reeds on Lorn Mere. The Owls' own are harder to see, and drive a better bargain."
+      lends: {stealth: 6, haggle: 2}
+  ends: Nobody has the north road at night. It is dark again, the ordinary way.
+  order: 10
+
+lines:
+  name: the way across
+  summary: There used to be a way to the far side of the hills. The Lamplighters say that it went over, with a light at every turn. The Delvers say that it went under. There's only enough timber for one of them.
+  sides:
+    - faction: lamps.lamps
+      wins: There is a line of lights going up behind the Cairn, over the shoulder of the hill, and away. The Lamplighters have opened the lamp path.
+      brings: "The lamp path is open, from the Cairn over the hill to the Moor's Edge. The Lamplighters' own have more Ember, and feel the cold less."
+      lends: {ember: 10, warmth: 5}
+    - faction: delve.delvers
+      wins: Something under the Smithy has begun to turn, and Bera has moved her second-best anvil. The Delvers have the hoist working.
+      brings: "The hoist is running, from the Smithy down to the Four Ways on the Under-Road. The Delvers' own can carry more, and forge better."
+      lends: {capacity: 10, craft: 2}
+  ends: Nobody is keeping up the way across. The lamps are out, and the hoist has stopped.
+  order: 20

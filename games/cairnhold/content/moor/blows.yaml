@@ -1,0 +1,21 @@
+butt: {name: butt, tell: drops its head, hit: butt, force: 54}
+charge: {name: charge, tell: "backs off. It keeps on backing off", hit: run down, force: 70, block: false}
+stamp: {name: rearing, tell: "goes up on its hind legs, and goes on going up", hit: come down on, force: 90, shove: true}
+cuff: {name: cuff, tell: leans to one side, hit: knock flat, force: 48}
+bury: {name: slide, tell: "makes a small settling sound, high up", hit: slide over, force: 66, block: false}
+gather: {name: whiteout, tell: "begins to draw all the snow on the hill in towards it", hit: freeze, force: 86, shove: true}
+hack: {name: hack, tell: brings the axe up over one shoulder, hit: hack at, force: 52}
+rush: {name: rush, tell: "looks past you, and nods, and you nearly turn round", hit: rush, force: 60, block: false}
+howl: {name: axe-spin, tell: "starts to swing the axe on its strap, round, and faster, and round", hit: hew, force: 82, shove: true}
+cleave: {name: cleave, tell: "takes the axe in both hands", hit: cleave, force: 66}
+net: {name: net, tell: shakes something out of her sleeve, hit: tangle, force: 78, block: false}
+reckon: {name: reckoning, tell: "shuts her eyes for a moment, and breathes in, and you see her count to three", hit: fell, force: 108, shove: true}
+thrust: {name: thrust, tell: "brings the spear down to the level, by numbers", hit: run through, force: 62}
+lantern: {name: lantern, tell: "holds up the lantern to see your face, and it is dark in there, and getting darker", hit: blind, force: 78, block: false}
+alarm: {name: alarm, tell: "puts the horn to his lips, and his chest goes on filling", hit: stun, force: 104, shove: true}
+
+# The long winter
+shoulder: {name: shoulder, tell: "leans, the way a roof does", hit: come down on, force: 91}
+blizzard: {name: blizzard, tell: "lets go of all its edges, and it is white in every direction", hit: scour, force: 86, block: false, wide: true}
+drifted: {name: drift, tell: "is suddenly up to your knees, and still coming", hit: bury, force: 44, block: false, holds: 26, crush: 5}
+january: {name: January, tell: "goes quite still, and the light goes, and you can hear it deciding to stay", hit: stop, force: 182, shove: true, shoves: 3}

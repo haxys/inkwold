@@ -1,0 +1,17 @@
+blue_hour: {item: station.blue_hour, title: Blue Hour, artist: The Penny Arcade Trio, minutes: 24, moods: [slow], sound: "A piano comes in as if it didn't want to wake anyone.", pull: -1}
+eighteen_wheels: {item: station.eighteen_wheels, title: Eighteen Wheels and a Prayer, artist: Dale Purdy, minutes: 21, moods: [loud], sound: "A steel guitar takes a corner too fast.", pull: -3}
+very_small: {item: station.very_small, title: Songs for the Very Small, artist: Aunt Kitty, minutes: 18, moods: [gentle, old], sound: "A music box, and a woman singing to somebody on her knee.", pull: -1}
+carry_me: {item: station.carry_me, title: "River, Carry Me", artist: The Harrow Girls, minutes: 23, moods: [river, old], sound: "Four voices, close together. One of them laughs before the first line, and they left it in.", pull: 4}
+ashtabula: {item: station.ashtabula, title: Night Train to Ashtabula, artist: The Boiler Room Six, minutes: 19, moods: [loud, bright], sound: "Brass, all of it, at once.", pull: -4}
+tin_roof: {item: station.tin_roof, title: Rain on a Tin Roof, minutes: 30, moods: [strange], sound: "Rain. You can't tell which is the record.", pull: 8}
+grange: {item: station.grange, title: Saturday at the Grange, artist: The Ed Lomax Orchestra, minutes: 22, moods: [bright, old], sound: "A count of four, and two hundred feet hit a floor.", pull: -3}
+hymns: {item: station.hymns, title: Hymns for a Quiet House, minutes: 26, moods: [slow, old], sound: "An organ breathes in.", pull: -2}
+no_label: {item: station.no_label, title: No Label, minutes: 9, moods: [strange], sound: "Nothing. The needle's in the groove and moving. Then, a long way down in it, somebody clears her throat.", pull: 22}
+aircheck:
+  item: station.reel
+  title: April 11, 1961
+  minutes: 11
+  moods: [strange]
+  sound: "“This is Midge Tansey, and this is not a test. The dam at Harrow has gone. If you are below the mill, go up the hill, now. Don't take the bridge. I'm going to say it again until I'm—” And there it stops. The tape goes on for eleven minutes, with nothing on it."
+  pull: 14
+  do: [{set: heard_tape}]

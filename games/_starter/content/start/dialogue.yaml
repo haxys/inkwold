@@ -1,0 +1,22 @@
+wren:
+  # The first of these that holds is where the conversation starts.
+  start:
+    - {when: {quest_done: start.lantern}, go: after}
+    - {when: {has: start.lantern}, go: found}
+    - {go: hello}
+  nodes:
+    hello:
+      say: I had a lantern. I had it a minute ago.
+      options:
+        - text: I'll look for it.
+          do: {begin: start.lantern}
+        - text: Good luck.
+    found:
+      say: That's it! That's the one. Where was it?
+      options:
+        - text: Here. It was in the cabin.
+          do: [{begin: start.lantern}, {take: start.lantern}, {advance: {quest: start.lantern, stage: returned}}]
+        - text: I think that I'll keep it.
+          do: [{begin: start.lantern}, {advance: {quest: start.lantern, stage: kept}}]
+    after:
+      say: It's a good spot, this. It wants more in it.

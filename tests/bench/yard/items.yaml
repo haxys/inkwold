@@ -1,0 +1,25 @@
+lamp:
+  name: oil lamp
+  nouns: [light, lantern]
+  description: It has a wick.
+pebble:
+  name: pebble
+  description: Smooth.
+crate:
+  name: crate
+  description: Slatted.
+  container: true
+  fixed: true
+red_apple:
+  name: red apple
+  description: Red.
+  tags: [food]
+green_apple:
+  name: green apple
+  description: Green.
+  tags: [food]
+letter:
+  name: letter
+  description: Sealed.
+  text: "Come at once."
+  bulk: 0

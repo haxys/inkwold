@@ -1,0 +1,19 @@
+pig:
+  name: A Lost Pig
+  summary: There is a pig missing.
+  begin: [{at: fair.tent}, {flag: heard}]
+  stages:
+    lost:
+      journal: The pig is not where it should be.
+      shared: true
+      advance:
+        - {when: [{at: fair.pen}], to: found, do: [{give: fair.pig}]}
+    found:
+      journal: Here it is.
+      shared: true
+      do: [{give: fair.rosette}]
+      advance:
+        - {when: [{flag: kind}], to: kept}
+        - {when: [{flag: honest}], to: returned}
+    kept: {journal: You kept it., ending: A pig of your own}
+    returned: {journal: You gave it back., ending: Honest}

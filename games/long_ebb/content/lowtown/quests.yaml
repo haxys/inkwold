@@ -1,0 +1,69 @@
+short_weight:
+  name: Short Weight
+  summary: The town says Grete Moll cheats. Grete says it bakes wrong.
+  lead: "Half of Lowtown says the bread is short. Grete Moll, in the bakery east of the market, would like a word with whoever is saying it."
+  stages:
+    look:
+      journal: "Grete's flour is spoiled somewhere between the weighhouse and her oven. Cal Roe carries it, by way of the works."
+      hint: "Follow the flour. Cal passes through the works yard, west of the Kettle. Salt keeps what happens in a place: “recall” in the cullet yard."
+      at: works.cullet_yard
+      advance: [{when: {watched: works.chalking}, to: told}]
+    told:
+      journal:
+        - "Cal Roe stirs chalk into the sacks."
+        - when: {not: {flag: cal_swore}}
+          text: "You could cast that moment in glass and show it, or speak to Cal first."
+        - when: {flag: cal_swore}
+          text: "Cal has given you a promise to stop. Grete is still waiting to hear what was in her flour."
+      hint:
+        - when: {not: {any: [{flag: cal_swore}, {holds_cast: works.chalking}]}}
+          text: "“cast” the moment while standing in the cullet yard; you need a glass blank from the glasshouse. Or find Cal, who is usually on the road between the weighhouse and the bakery, and sleeps in Workers' Row. Then talk to Grete."
+        - when: {holds_cast: works.chalking}
+          text: "You have it in glass. Talk to Grete, and decide what to tell her."
+        - when: [{flag: cal_swore}, {not: {holds_cast: works.chalking}}]
+          text: "You have Cal's word. Tell Grete it has stopped, and decide whether to say who it was."
+      advance:
+        - {when: [{flag: cal_paid}], to: hushed}
+    choose:
+      journal: Grete knows it was chalk. What she doesn't know is who, and that is up to you.
+      hint:
+        - when: {not: {flag: cal_swore}}
+          text: "Talk to Grete holding the cast to accuse Cal. Or talk to Cal, get his word, and then tell her it has stopped."
+        - when: {flag: cal_swore}
+          text: "You have Cal's word. Tell Grete it has stopped. If you would rather say who it was, bring her the cast."
+      at: lowtown.bakery
+      advance: [{when: [{flag: cal_paid}], to: hushed}]
+    exposed:
+      journal: Grete knows it was Cal Roe. Show the glass around and her name will be good again. His won't.
+      ending: exposed
+      do: [{pay: 12}]
+    mended:
+      journal: Cal has stopped, Grete bakes heavy, and nobody else will ever know. The talk about her will fade, or it won't.
+      ending: mended
+      do: [{pay: 6}]
+    hushed:
+      journal: You took Cal's money. The chalk has stopped, for now, and Grete is still a cheat as far as Sill knows.
+      ending: hushed
+good_name:
+  name: The Guide's Good Name
+  summary: Sill says Sunniva Arden led Tobias Reck to his death. The gate was there. So was its salt.
+  lead: "People lower their voices about Sunniva Arden. Pip, in Lowtown, doesn't believe what they say, and will tell you so."
+  stages:
+    gate:
+      journal: "Whatever Sunniva Arden said to Tobias Reck, she said it at the Low Gate, at the south end of the ropewalk. Salt keeps such things."
+      hint: "Stand at the Low Gate and “recall”. Take a glass blank from the glasshouse if you want to show anyone what you see."
+      at: lowtown.low_gate
+      advance: [{when: {watched: lowtown.last_words}, to: choose}]
+    choose:
+      journal: "She warned him, and ran after him. A cast would clear her. It would also show Magda Reck why he went."
+      hint: "“cast” the quarrel at the Low Gate. Then “show cast to Magda” in Highwall, or give the choice to Sunniva by talking to her."
+      advance:
+        - {when: {believes: {act: common.warned, about: lowtown.sunniva, npc: hill.reck}}, to: cleared}
+    cleared:
+      journal: Magda Reck has seen it. She put her coat on without a word and went down the stair.
+      ending: cleared
+      do: [{warm: {by: 25, npc: lowtown.sunniva}}, {warm: {by: 25, npc: lowtown.pip}}, {warm: {by: 10, npc: hill.reck}}, {send: {npc: hill.reck, room: lowtown.arden_house}}]
+    kept:
+      journal: Sunniva broke the glass. Magda will never know he went for her sake. Only Sunniva pays for that, and she says it is hers to pay.
+      ending: kept
+      do: [{take: common.cast}, {warm: {by: -10, npc: lowtown.pip}}]

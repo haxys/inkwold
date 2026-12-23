@@ -1,0 +1,49 @@
+borrowed:
+  name: Three Things Nobody Missed
+  summary: The Owls would like to see your work.
+  lead: Somebody has cut an eye in a post in the reed beds on Lorn Mere, past the fen.
+  stages:
+    borrow:
+      journal: >-
+        Silas Wren wants three things out of Cairnhold, and he wants nobody to know that they have gone. The key off its hook in the gatehouse. Bera's other spectacles, from the
+        smithy. The pencil out of the record room that Edda has forgotten about. He says that he will put them all back. That is the part he enjoys.
+      hint: Go to the gatehouse, the smithy and the record room. “Sneak” first, and then take what you came for.
+      advance:
+        - {when: [{flag: owl_key}, {flag: owl_spectacles}, {flag: owl_pencil}], to: show}
+    show:
+      journal: One key, one pair of spectacles, one pencil. Nobody looked up.
+      hint: Take them to Silas Wren, in the boathouse. It is behind the eye, in the reed beds.
+      at: owls.den
+      advance:
+        - {when: {flag: owl_shown}, to: done}
+    done:
+      journal: Everything was back on its hook by morning. Ide says that somebody has oiled the key.
+      ending: nobody missed them
+      do: [{pay: 30}, {standing: {faction: owls.owls, by: 45}}, {practise: {skill: ways.shadow, amount: 30}}]
+case:
+  name: A Dozen Small Bottles
+  summary: Two Owls left something in a flooded cellar, and then left in a hurry.
+  lead: Silas Wren, in the boathouse on Lorn Mere, has lost a delivery, and would rather not go and look for it.
+  stages:
+    fetch:
+      journal: There is a tin case in the cellar of Nethercote Hall. The two who put it there came back without it and without their boots. It is worth two hundred, in the south.
+      hint: Go through Nether Street to the green, south into the hall, and down. Something lives in the water. You could fight it, or “sneak”.
+      at: mere.cellar
+      advance:
+        - {when: {has: owls.case}, to: decide}
+    decide:
+      journal: >-
+        You have the case. It is medicine for the lungs. Half the beds in the Quiet House cough. The law says that it may not be carried north without a stamp, and nobody up here has ever seen a stamp.
+        Wren has a buyer. Tamsin has patients.
+      hint: Take it back to Silas Wren in the boathouse, or to Tamsin in the Still-Room, off the square. “Talk” to whichever you choose.
+      advance:
+        - {when: {flag: case_sold}, to: sold}
+        - {when: {flag: case_given}, to: given}
+    sold:
+      journal: It went south on a cart, under turnips. Wren paid you your share, and looked at you for a moment, and paid you a little of his.
+      ending: sold south
+      do: [{pay: 200}, {standing: {faction: owls.owls, by: 70}}]
+    given:
+      journal: You left it on Tamsin's step. When you told Wren he said nothing at all for some time. Then he said that it was the first thing you had stolen from him, and that he was very proud.
+      ending: left on a step
+      do: [{pay: 40}, {give: craft.healers_chain}, {standing: {faction: owls.owls, by: 70}}, {warm: {npc: hold.tamsin, by: 40}}]

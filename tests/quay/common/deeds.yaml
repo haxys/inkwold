@@ -1,0 +1,4 @@
+gave: {say: "{who} gave away {what} at {where}", weight: 2}
+took: {say: "{who} took {what} from {where}", alone: "{who} took something", weight: -10, worse: common.stole}
+stole: {say: "{who} stole {what} from {where}", alone: "{who} stole", weight: -30}
+flouted: {say: "{who} flouted {what}", weight: -20}

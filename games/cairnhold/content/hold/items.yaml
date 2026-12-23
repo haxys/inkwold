@@ -1,0 +1,60 @@
+sword:
+  name: plain sword
+  nouns: [blade, weapon]
+  description: Straight, heavy and honest. Someone has scratched a tally into the guard.
+  bulk: 4
+  tags: [weapon]
+  wear: main hand
+  lends: {power: 9}
+shield:
+  name: round shield
+  description: Lime planks and an iron boss, with one deep bite out of the rim.
+  bulk: 7
+  wear: off hand
+  lends: {armour: 6}
+coat:
+  name: quilted coat
+  description: Three layers of linen stitched so close it nearly stands up by itself.
+  bulk: 6
+  wear: body
+  lends: {armour: 8}
+charm:
+  name: tooth on a cord
+  nouns: [tooth, necklace, charm]
+  description: As long as your thumb. It is warm, and it was warm before you picked it up.
+  bulk: 0
+  wear: neck
+  lends: {ember: 25}
+parcel:
+  name: string-tied parcel
+  nouns: [parcel, package, box]
+  description: Brown paper, a great deal of string, and a label in a very neat hand.
+  bulk: 2
+lockbox:
+  name: iron locker
+  nouns: [locker]
+  description: It is bolted to the wall by the benches, and it has one key.
+  bulk: 100
+  fixed: true
+  container: true
+red_stall:
+  name: red stall
+  nouns: [stall]
+  description: A counter with a red cloth, and a hook overhead for a sign.
+  bulk: 100
+  fixed: true
+  container: true
+blue_stall:
+  name: blue stall
+  nouns: [stall]
+  description: A counter with a blue cloth, nearest the way in.
+  bulk: 100
+  fixed: true
+  container: true
+green_stall:
+  name: green stall
+  nouns: [stall]
+  description: A counter with a green cloth. The wall keeps the wind off it.
+  bulk: 100
+  fixed: true
+  container: true

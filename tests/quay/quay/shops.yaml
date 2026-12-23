@@ -1,0 +1,11 @@
+bakery:
+  room: quay.square
+  keeper: quay.anna
+  wares:
+    common.bread: {price: 10, usual: 6}
+    common.flour: {price: 8, usual: 2}
+    common.glass_blank: {price: 2, usual: 9}
+store:
+  room: quay.mill
+  wares:
+    common.flour: {price: 6, usual: 10}

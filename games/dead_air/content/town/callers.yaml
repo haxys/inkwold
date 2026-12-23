@@ -1,0 +1,26 @@
+dolores:
+  npc: town.dolores
+  at: "00:12"
+  patience: 30
+  ringing: The square button on the telephone lights up, without a sound.
+  wants: slow
+  pleased: [{set: {name: tonight_dolores, on: world}}, {push: -4}, {tell: "Line one blinks twice: thank you. In a ward across the river somebody has turned a radio up, just a little."}]
+walt:
+  npc: town.walt
+  at: "01:05"
+  wants: loud
+  pleased: [{set: {name: tonight_walt, on: world}}, {push: -5}, {tell: "A long way off, on the hill road, an air horn goes twice."}]
+teddy:
+  npc: town.teddy
+  at: "02:05"
+  wants: gentle
+  pleased: [{set: {name: tonight_teddy, on: world}}, {push: -5}, {tell: "One of the lights below the mill goes out. The good way."}]
+ruth:
+  npc: town.ruth
+  at: "03:10"
+  patience: 40
+  ringing: Line one. You know, before you've touched it, that this one matters. That's a silly thing to know.
+  wants: river
+  pleased: [{set: {name: tonight_ruth, on: world}}, {tell: "The phone doesn't light. But the needle on the board swings over and stays there, right through the second verse, as if someone had come close to the glass."}]
+calloway: {npc: town.calloway, at: "04:15"}
+nobody: {npc: town.nobody, at: "05:05", patience: 30, until: [{any: [{signal: 40}, {on_shift: {after: 340}}]}], ringing: Line one lights. It's lit already. It gets brighter.}

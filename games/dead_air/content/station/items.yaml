@@ -1,0 +1,27 @@
+blue_hour: {name: Blue Hour, nouns: [record, sleeve, album], description: "The Penny Arcade Trio, looking away from each other. Slow. On the back in pencil: “for whoever's on the ward”.", tags: [sleeve]}
+eighteen_wheels: {name: Eighteen Wheels and a Prayer, nouns: [record, sleeve, album], description: "A truck, a sunrise, a man with sideburns. Loud. Pencil: “KEEPS WALT ON THE ROAD”.", tags: [sleeve]}
+very_small: {name: Songs for the Very Small, nouns: [record, sleeve, album], description: "Rabbits in nightcaps. Gentle, and older than it looks. Someone has coloured in one rabbit.", tags: [sleeve]}
+carry_me: {name: "River, Carry Me", nouns: [record, sleeve, album], description: "The Harrow Girls, 1958. Four of them in one coat of lipstick. Recorded here, in this studio. The second from the left has a pencil in her hair. “RUTH ON HARMONY”, it says.", tags: [sleeve]}
+ashtabula: {name: Night Train to Ashtabula, nouns: [record, sleeve, album], description: "Brass, sweat, and a locomotive. Loud, bright, and the drummer is in a hurry.", tags: [sleeve]}
+tin_roof: {name: Rain on a Tin Roof, nouns: [record, sleeve, album], description: "A sound effects record. SIDE ONE, RAIN. SIDE TWO, MORE RAIN. Strange thing to want tonight.", tags: [sleeve]}
+grange: {name: Saturday at the Grange, nouns: [record, sleeve, album], description: "Fourteen men and one microphone. Old and bright. You can hear them dancing on the record.", tags: [sleeve]}
+hymns: {name: Hymns for a Quiet House, nouns: [record, sleeve, album], description: "Slow, old, and sung by people who meant it. Pencil: “not before four”.", tags: [sleeve]}
+no_label: {name: record with no label, nouns: [record, blank, sleeve], description: "White sleeve, black disc, nothing written anywhere. The groove looks like any other groove. In pencil, very small: “she likes this one”.", tags: [sleeve]}
+reel:
+  name: tin marked April 11
+  nouns: [reel, tape, tin, aircheck]
+  description: A reel of tape in a flat tin. Every other tin has a word on it. This has a date, and the lid was taped down by someone who used the whole roll.
+  tags: [sleeve]
+coffee:
+  name: cup of coffee
+  plural: cups of coffee
+  nouns: [cup, coffee]
+  description: It has a skin.
+  actions:
+    drink:
+      aliases: [sip]
+      do: [{tell: "Terrible. You're awake, though, and so is something behind your left eye."}, vanish]
+vault_key:
+  name: vault key
+  nouns: [key]
+  description: Brass, on a loop of recording tape.

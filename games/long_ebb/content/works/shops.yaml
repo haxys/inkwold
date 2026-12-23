@@ -1,0 +1,15 @@
+boiling:
+  room: works.boiling_shed
+  wares:
+    common.salt: {price: 4, usual: 30}
+    common.wood: {price: 4, usual: 14}
+glasshouse:
+  room: works.glasshouse
+  keeper: works.ivo
+  wares:
+    common.glass_blank: {price: 4, usual: 8}
+    common.grey_sand: {price: 4, usual: 6}
+    common.ash: {price: 4, usual: 4}
+    common.kelp: {price: 3, usual: 6}
+    works.goblet: {price: 6, usual: 2}
+    works.lamp_chimney: {price: 5, usual: 3}

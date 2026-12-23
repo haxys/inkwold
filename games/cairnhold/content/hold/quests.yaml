@@ -1,0 +1,153 @@
+scratches:
+  name: Scratches on the Gate
+  summary: Something tries the gate at night, and the sergeant wants it stopped.
+  lead: The sergeant at the gate has not been sleeping. Ask Ide Marrow about the marks on it.
+  tutorial: true
+  stages:
+    arm:
+      journal: A wolf has been trying the gate. Ide says to wear the coat and hold the sword before you go after it.
+      hint: Take the sword and the coat from the rack in the gatehouse. Then “hold sword” and “wear coat”.
+      at: hold.gatehouse
+      advance:
+        - when: {bested: pass.wolf}
+          to: tell
+        - when: {number: {name: power, at_least: 5}}
+          to: hunt
+    hunt:
+      journal: You are armed. The wolf keeps to the thicket, north along the road and then east.
+      hint: It shows what it is about to do. Block its teeth, dodge its weight, and shove it when it gathers itself.
+      at: pass.thicket
+      advance:
+        - when: {bested: pass.wolf}
+          to: tell
+    tell:
+      shared: true
+      journal: The wolf is dead. Ide will want to know.
+      hint: Go back to the gatehouse and talk to Ide.
+      at: hold.gatehouse
+      advance:
+        - when: {flag: told_ide}
+          to: quiet
+    quiet:
+      journal: The gate is quiet, and Ide may even get some sleep.
+      hint: There are more wolves, if you want the practice. If you want an argument, try the ring.
+      ending: a quiet night
+
+lamp:
+  name: The Lamp Runs Low
+  summary: The light the town was built around is going out, and nobody has said so aloud.
+  lead: Wenna Loy keeps the lamp in the tower on the square. Ask her what it is.
+  begin: {any: [{flag: read_ledger}, {visited: heights.lantern}]}
+  stages:
+    ask:
+      journal: Wenna says the lamp is lower every winter. She thinks that the people who lit it wrote something down, once, in the record room under the tower.
+      hint: Go down from the Lamp Tower and read the founders' ledger.
+      at: hold.records
+      advance:
+        - {when: {visited: heights.lantern}, to: meet}
+        - {when: {flag: read_ledger}, to: climb}
+    climb:
+      shared: true
+      journal: The light was never the town's. Half of it was borrowed, two hundred years ago, from a house at the head of the pass, and never carried back. The way up is past the Cairn and over the High Bridge.
+      hint: Something sits on the bridge. You could break it, or creep past it. There is also a crack at the bottom of the Old Mine, and the air that comes through it is cold. The guests in the hall want to hear how a song goes on, and Lio, who plays in the Long Hearth, would like to know as well.
+      at: heights.lantern
+      advance:
+        - {when: {visited: heights.lantern}, to: meet}
+    meet:
+      journal: Hallin is still in the upper house, keeping what is left of her light. It has to end somehow. You could break her lamp, and let the light go where it likes. You could fill it from your own. Or you could talk her into coming down.
+      hint: Talk to Hallin, and hear all three. Breaking the lamp means fighting what guards it. Filling it takes 32 in Flame or Warding, and 130 Ember at once. Bringing her down takes 24 in Trade or in Shadow, or somebody else's song.
+      at: heights.lantern
+      advance:
+        - {when: {flag: lamp_broken}, to: broke}
+        - {when: {flag: lamp_fed}, to: fed}
+        - {when: {flag: lamp_brought}, to: brought}
+    broke:
+      journal: You broke the high lamp, and all its light went down the valley at once. Wenna must have seen it come.
+      hint: Go back to the Lamp Tower, and talk to Wenna.
+      at: hold.tower
+      advance:
+        - {when: {flag: told_wenna}, to: end_broken}
+    fed:
+      journal: You filled Hallin's lamp from your own Ember, and forty windows lit. There are two lights in the valley again. Wenna should hear it.
+      hint: Go back to the Lamp Tower, and talk to Wenna.
+      at: hold.tower
+      advance:
+        - {when: {flag: told_wenna}, to: end_fed}
+    brought:
+      journal: Hallin has come down with you, or what there is of her has, in a flame the size of a thumbnail. It is very warm against your chest.
+      hint: Take it to the Lamp Tower, and talk to Wenna.
+      at: hold.tower
+      advance:
+        - {when: {flag: told_wenna}, to: end_brought}
+    end_broken:
+      journal: The lamp in the tower burns white, and it will see out your grandchildren. The upper house is dark. Nobody in town talks about it, and everybody looks up at it.
+      hint: There is always work in the valley. Look at the notices on the square.
+      ending: the lamp broken
+      do: [{pay: 150}, {give: heights.glass_sword}]
+    end_fed:
+      journal: Two lamps, one at each end of the pass, as there were at the beginning. The debt is paid, and you paid it. On clear nights people go up on the wall to look.
+      hint: There is always work in the valley. Look at the notices on the square.
+      ending: two lamps lit
+      do: [{pay: 150}, {give: heights.lantern_staff}]
+    end_brought:
+      journal: Hallin's light is in the tower with the other half of itself. Wenna says that it talks at night, and that she is teaching it the names of the new streets.
+      hint: There is always work in the valley. Look at the notices on the square.
+      ending: the light brought home
+      do: [{pay: 150}, {give: heights.shawl}]
+
+proof:
+  name: A Proof Piece
+  summary: Bera's apprentice has to show that they can make something fine, and can't.
+  lead: Pell Aske is hiding behind the woodpile in the Back Lane. It might be about the hammering.
+  stages:
+    make:
+      journal: Pell must show Bera one fine piece of work, and theirs keep coming out as knives. They want you to make something fine for them to show. You could also teach them, if you know enough.
+      hint: Make a weapon or a piece of armour that comes out fine or better, and take it to Pell. A little more Smithing than it needs will do it. To teach them instead takes Smithing 24.
+      at: hold.lane
+      advance:
+        - {when: {flag: pell_piece}, to: borrowed}
+        - {when: {flag: pell_taught}, to: honest}
+    borrowed:
+      journal: Bera turned your work over twice, looked at Pell for a long time, and said that it would do. Pell has the bench by the door. They don't look at you when you come in.
+      ending: a borrowed proof
+      do: [{pay: 70}, {give: craft.star_ore}, {give: craft.star_ore}]
+    honest:
+      journal: Pell made a fine knife, and then sat down on the floor and laughed. Bera has hung it over the big anvil, where the good tongs were.
+      ending: an honest proof
+      do: [{pay: 40}, {give: craft.star_ore}, {give: craft.star_ore}, {practise: {skill: craft.smithing, amount: 40}}, {warm: {npc: hold.bera, by: 20}}]
+
+song:
+  name: The End of the Song
+  summary: Lio has the tune, and has never met anybody who knew how it ends.
+  lead: Lio Fenn plays the same song every night in the Long Hearth, and always stops at the same place.
+  stages:
+    gather:
+      journal:
+        - "Lio's song is about a woman with a lamp. They have the tune and no ending."
+        - {when: {not: {flag: verse_osk}}, text: Osk used to sing it.}
+        - {when: {flag: verse_osk}, text: "Osk had the start: she lit them in, and gave them half her light."}
+        - {when: {not: {flag: verse_sef}}, text: "Old Sef, the charcoal burner, had some of it."}
+        - {when: {flag: verse_sef}, text: "Old Sef had the middle: they said that they would bring it home in a hundred winters."}
+        - {when: {not: {flag: verse_teal}}, text: "The fen-wife told Lio to mind their own business, which means that she knows."}
+        - {when: {flag: verse_teal}, text: "Mother Teal had the end: she trims the half they left her every night, and wonders if they know."}
+      hint:
+        - {when: {not: {flag: verse_osk}}, text: "Ask Osk about the song. He is in the Long Hearth."}
+        - {when: {not: {flag: verse_sef}}, text: "Ask Sef about the song. He is at his clamp in the Harrow Wood, west of the meadow."}
+        - {when: {not: {flag: verse_teal}}, text: "Ask Teal about the song. She lives in the fen, east of the thicket."}
+      advance:
+        - {when: [{flag: verse_osk}, {flag: verse_sef}, {flag: verse_teal}], to: sing}
+    sing:
+      journal: "You have all three verses. She lent her light to the cold people below, and they promised, and they never went back. Nobody ever sang the end, because the end is that it is still true."
+      hint: Go back to Lio in the Long Hearth. You will have to decide how it ends.
+      at: hold.hearth
+      advance:
+        - {when: {flag: sang_true}, to: true_end}
+        - {when: {flag: sang_kind}, to: kind_end}
+    true_end:
+      journal: Lio sang it as it was. Nobody clapped. Then Sister Marl stood up and put a silver hand in yours, and said that it was time somebody did.
+      ending: sung true
+      do: [{give: craft.healers_chain}, {practise: {skill: craft.trade, amount: 20}}]
+    kind_end:
+      journal: Lio sang that they went back for her in the spring. People cried, and asked for it again. Sister Marl put a silver hand in yours, and said that it was a good story, and that she hoped it would be true one day.
+      ending: sung kindly
+      do: [{give: craft.healers_chain}, {practise: {skill: craft.trade, amount: 20}}]

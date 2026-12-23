@@ -1,0 +1,6 @@
+# Every mechanic that rules.py adds needs a topic here. "inkwold check" says if one is missing.
+whistling:
+  title: Whistling
+  keywords: [whistle, notes]
+  mechanics: [whistling]
+  body: “Whistle” anywhere. Then have another look at the clearing.

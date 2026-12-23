@@ -1,0 +1,6 @@
+iron: {name: a seam of iron ore, room: pass.scree, item: craft.iron_ore, verb: mine, holds: 8, every: 10}
+ash: {name: a stand of ash, room: pass.meadow, item: craft.ash_pole, verb: cut, holds: 4, every: 15}
+frostwort: {name: some frostwort, room: pass.meadow, item: craft.frostwort, verb: pick, holds: 3, every: 25, seconds: 2}
+hearthmoss: {name: some hearthmoss, room: pass.meadow, item: craft.hearthmoss, verb: pick, holds: 3, every: 25, seconds: 2}
+stonecrop: {name: some stonecrop, room: pass.scree, item: craft.stonecrop, verb: pick, holds: 3, every: 25, seconds: 2}
+cragmint: {name: some cragmint, room: pass.scree, item: craft.cragmint, verb: pick, holds: 3, every: 25, seconds: 2}

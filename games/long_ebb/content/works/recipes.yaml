@@ -1,0 +1,31 @@
+salt:
+  title: boiling salt
+  shop: works.boiling
+  worker: works.bettany
+  uses: {common.wood: 1}
+  makes: {common.salt: 7}
+  every: 60
+  wage: 5
+blanks:
+  title: pressing glass blanks
+  shop: works.glasshouse
+  worker: works.ivo
+  uses: {common.grey_sand: 1, common.ash: 1}
+  makes: {common.glass_blank: 5}
+  every: 120
+  wage: 5
+ash:
+  title: burning kelp
+  shop: works.glasshouse
+  worker: works.wren
+  uses: {common.kelp: 1}
+  makes: {common.ash: 2}
+  every: 120
+  wage: 3
+ware:
+  title: blowing glass
+  shop: works.glasshouse
+  worker: works.ivo
+  uses: {common.grey_sand: 1}
+  makes: {works.goblet: 1, works.lamp_chimney: 1}
+  every: 300

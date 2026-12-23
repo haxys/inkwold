@@ -1,0 +1,73 @@
+old_letter:
+  name: Only Over There
+  summary: Perrin wrote to the Captain forty years ago. It is a five-minute walk.
+  lead: "Old Perrin mends nets in Net Lane, and looks at the wrecked ship more than he looks at the net."
+  stages:
+    carry:
+      journal: "Perrin has given you a letter for Captain Maar, aboard the Constance. He said not to read it. Then he said to."
+      hint: "The Constance is east of the Low Gate; climb the ladder. The Captain is in the chart room in the morning, on deck at noon, under the ship at five and in her cabin at night. You could “read letter” first."
+      at: wreck.chart_room
+    delivered:
+      journal: "Captain Maar went ashore, crookedly, and asked the way to Net Lane. When you next pass, there are two people holding the net."
+      ending: delivered
+      do: [{pay: 5}, {warm: {by: 25, npc: lowtown.perrin}}, {warm: {by: 20, npc: wreck.maar}}]
+    told:
+      journal: "You said it for him. She thanked you, and put the letter in a birdcage. The old man in Net Lane still looks up at nine. Now nobody is looking down."
+      ending: told
+      do: [{warm: {by: -10, npc: lowtown.perrin}}]
+    withheld:
+      journal: "You kept the letter. It has gone on being only over there."
+      ending: withheld
+      do: [{warm: {by: -5, npc: wreck.maar}}]
+last_log:
+  name: The Last Page of the Last Ship In
+  summary: The Constance's log is in pieces across half a mile of mud.
+  lead: "Tobit Lorn keeps the archive in Highwall. There's a gap on his shelf that he can't leave alone."
+  stages:
+    gather:
+      journal: "The last pages of the Constance's log are scattered: one in the mussel beds, one down by the engines, and one that the cat has."
+      hint: "The beds are east of the shell road, at low water. The engine room is under the galley. Ballast sleeps in the saloon in the morning; Lisbet says to try mussels: “give mussels to Ballast”."
+      advance:
+        - when: [{has: wreck.log_page_one}, {has: wreck.log_page_two}, {has: wreck.log_page_three}]
+          to: whole
+          do: [{take: wreck.log_page_one}, {take: wreck.log_page_two}, {take: wreck.log_page_three}, {give: wreck.log_whole}]
+    whole:
+      journal: "Three pages, in order. Tobit Lorn would give his teeth for them. Captain Maar threw them away on purpose."
+      hint: "“read log”. Then talk to Tobit in the archive, or to the Captain."
+      at: hill.archive
+    archived:
+      journal: "It's in a case by the archive door. There is a queue. People read the last line, and then go and look out of the window at her, and then they read it again."
+      ending: archived
+      do: [{pay: 12}, {warm: {by: -15, npc: wreck.maar}}]
+    returned:
+      journal: "Captain Maar has made today's entry. She thinks there may be another tomorrow."
+      ending: returned
+      do: [{pay: 4}, {warm: {by: -5, npc: hill.tobit}}]
+    copied:
+      journal: "Lisbet copied it out in a clear mechanical hand, and corrected the time of high water. There's one in the archive and one aboard, and everyone involved feels slightly foolish."
+      ending: copied
+      do: [{pay: 8}]
+clapper:
+  name: All Clear
+  summary: The storm bell has had no voice for three years.
+  lead: "The storm bell in Highwall hasn't rung for three years. Fenn, who used to ring it, is still up there."
+  stages:
+    ask:
+      journal: "Somebody took the clapper from the storm bell the morning after Tobias Reck drowned. Dov Kessler says it was Kit Marrow."
+      hint: "Kit sleeps in the Constance's hold, behind the curtain, and carries wood from the wrack line to the boiling shed. The tower's own salt might tell you something first: “recall” there."
+      at: wreck.hold
+    decide:
+      journal: "You have the clapper. Fenn would hang it, Dov would buy it, and Kit thinks a bell that rings what it's told is worse than none."
+      hint: "Talk to Fenn in the bell tower, or to Dov in the chandlery, while you are carrying it."
+    rung:
+      journal: "Fenn rings by the look of the ground now, not by the board. The first time, eleven people came running in off the flats, and the board said they had an hour."
+      ending: rung
+      do: [{set: {name: bell, on: world}}, {warm: {by: 10, npc: wreck.kit}}, {warm: {by: 15, npc: flats.edda}}, {pay: 6}]
+    sold:
+      journal: "Forty hinges. They're good hinges. You hear them sometimes, all over town, saying one small thing each."
+      ending: sold
+      do: [{warm: {by: -30, npc: hill.fenn}}, {warm: {by: -40, npc: wreck.kit}}]
+    kept:
+      journal: "It's under Kit's hammock, wrapped in a blanket. The tower stays quiet, and nobody is told that it's safe."
+      ending: kept
+      do: [{warm: {by: -5, npc: hill.fenn}}]

@@ -1,0 +1,122 @@
+cull:
+  name: Thinning Them Out
+  giver: hold.ide
+  goal: felled
+  lead: Ide Marrow, at the gate, always has something that wants killing.
+  asks:
+    - "{what}. That's what I want to hear about, and I want to hear about it in the past tense."
+    - Hob counted them last night. {what} too many. See to it, would you?
+    - I've had a complaint about {what}. I've had it from someone with a bandage on. Go and settle it.
+    - The road won't open properly while there's {what} on the wrong side of it. You're idle. Aren't you?
+  thanks:
+    - Good. I'll sleep. You should, too, you look terrible.
+    - That's the sort of news I like. Short.
+    - Written down, and paid. Don't spend it all on Osk's turnips.
+  tasks:
+    - {npc: pass.wolf, fewest: 1, most: 3, at: pass.thicket, each: [{pay: 11}]}
+    - {npc: fen.adder, fewest: 2, most: 4, at: fen.pool, each: [{pay: 7}]}
+    - {npc: wood.boar, fewest: 1, most: 3, at: wood.wallow, when: {bested: pass.wolf}, each: [{pay: 13}]}
+    - {npc: wood.spinner, fewest: 2, most: 4, at: wood.dell, when: {bested: wood.boar}, each: [{pay: 13}]}
+    - {npc: wood.thief, fewest: 1, most: 3, at: wood.camp, when: {bested: wood.boar}, each: [{pay: 16}]}
+    - {npc: mine.moth, fewest: 1, most: 3, at: mine.glow, when: {bested: wood.boar}, each: [{pay: 16}]}
+    - {npc: fen.wight, at: fen.chamber, when: {bested: wood.thief}, each: [{pay: 40}]}
+    - {npc: heights.hound, fewest: 1, most: 3, at: heights.snowfield, when: {visited: heights.snowfield}, each: [{pay: 26}]}
+    - {npc: heights.brute, at: heights.bridge, when: {bested: heights.brute}, each: [{pay: 60}]}
+    - {npc: heights.guest, fewest: 1, most: 3, at: heights.hall, when: {visited: heights.hall}, each: [{pay: 30}]}
+order:
+  name: An Order at the Smithy
+  giver: hold.bera
+  goal: bring
+  lead: Bera Aske, at the smithy, gets more orders than she can fill. She pays more for them than the shops do.
+  asks:
+    - Someone wants {what}. I've no time, and Pell has no luck. Yours, mind. I can tell.
+    - "I've an order for {what}. I said that I knew somebody. Don't make a liar of me."
+    - It's {what} this time. They'll pay properly for it, because I told them to.
+  thanks:
+    - That'll do. That'll more than do.
+    - Hm. Straight. I've had worse from people with their own signs up.
+    - They'll be pleased. They won't say so. This will have to say it for them.
+  tasks:
+    - {item: craft.knife, fewest: 1, most: 3, fitting: of your own making, fit: {own_work: plain}, at: hold.smithy, each: [{pay_for_work: 22}]}
+    - {item: craft.cap, fewest: 1, most: 3, fitting: of your own making, fit: {own_work: plain}, at: hold.smithy, each: [{pay_for_work: 21}]}
+    - {item: craft.hood, fewest: 1, most: 3, fitting: of your own making, fit: {own_work: plain}, at: hold.smithy, each: [{pay_for_work: 20}]}
+    - {item: craft.boots, fewest: 1, most: 3, fitting: of your own making, fit: {own_work: plain}, at: hold.smithy, each: [{pay_for_work: 20}]}
+    - {item: craft.iron_sword, fewest: 1, most: 2, fitting: of your own making, fit: {own_work: plain}, at: hold.smithy, when: {skill: {skill: craft.smithing, at_least: 12}}, each: [{pay_for_work: 44}]}
+    - {item: craft.iron_shield, fewest: 1, most: 2, fitting: of your own making, fit: {own_work: plain}, at: hold.smithy, when: {skill: {skill: craft.smithing, at_least: 14}}, each: [{pay_for_work: 42}]}
+    - {item: craft.mail, fitting: of your own making, fit: {own_work: plain}, at: hold.smithy, when: {skill: {skill: craft.smithing, at_least: 18}}, each: [{pay_for_work: 68}]}
+    - {item: craft.iron_sword, fitting: "of your own making, fine or better", fit: {own_work: fine}, at: hold.smithy, when: {skill: {skill: craft.smithing, at_least: 18}}, each: [{pay_for_work: 62}]}
+    - {item: craft.steel_sword, fewest: 1, most: 2, fitting: of your own making, fit: {own_work: plain}, at: hold.smithy, when: {perk: craft.steelwork}, each: [{pay_for_work: 100}]}
+    - {item: craft.helm, fewest: 1, most: 3, fitting: of your own making, fit: {own_work: plain}, at: hold.smithy, when: {perk: craft.steelwork}, each: [{pay_for_work: 56}]}
+    - {item: craft.greaves, fewest: 1, most: 2, fitting: "of your own making, fine or better", fit: {own_work: fine}, at: hold.smithy, when: {perk: craft.steelwork}, each: [{pay_for_work: 75}]}
+  do: [{practise: {skill: craft.smithing, amount: 6}}]
+herbs:
+  name: Tamsin's Basket
+  giver: hold.tamsin
+  goal: bring
+  lead: Tamsin Rill, in the still-room, is always out of something.
+  asks:
+    - I'm out of it again. I'm always out of it. {what}, if you're going that way. If you aren't, could you?
+    - I had {what} right here. I think that I may have eaten it. Would you?
+    - "{what}. Not from the shop. The shop is me."
+  thanks:
+    - Oh, these are lovely. Look at the little hairs.
+    - Did you lick them? You can tell me. Everybody licks them.
+    - Perfect. Somebody will be so much less purple by morning.
+  tasks:
+    - {item: craft.redcap, fewest: 4, most: 6, at: wood.path, each: [{pay: 6}]}
+    - {item: craft.silverleaf, fewest: 4, most: 6, at: wood.edge, each: [{pay: 6}]}
+    - {item: craft.wolfs_tongue, fewest: 4, most: 6, at: wood.oak, each: [{pay: 6}]}
+    - {item: craft.emberroot, fewest: 4, most: 6, at: wood.wallow, each: [{pay: 8}]}
+    - {item: craft.bog_cotton, fewest: 4, most: 6, at: fen.causeway, each: [{pay: 7}]}
+    - {item: craft.venom_sac, fewest: 1, most: 3, at: wood.dell, each: [{pay: 14}]}
+    - {item: craft.grave_dust, fewest: 1, most: 2, at: fen.chamber, when: {visited: fen.chamber}, each: [{pay: 20}]}
+    - {item: craft.frostwort, fewest: 2, most: 4, at: heights.shrine, when: {visited: heights.shrine}, each: [{pay: 16}]}
+  do: [{practise: {skill: craft.brewing, amount: 5}}]
+parcel:
+  name: Corvin's Deliveries
+  giver: hold.corvin
+  goal: deliver
+  lead: Corvin Hale, on the square, has parcels for people who won't come and get them.
+  asks:
+    - This is for {whom}. Don't shake it. If it's stopped making the noise, don't tell me.
+    - "{whom} ordered this in the autumn. It's spring. I should like to be able to say that it was the snow."
+    - Take this to {whom}. It's paid for, and so are you, when it gets there. Everybody's happy. Off you go.
+  thanks:
+    - Oh! I'd given up. Here, he said to give you this.
+    - From Corvin? What did he charge you for the string? Never mind. Thank you.
+    - I'd forgotten that I wanted one. I still do. Good.
+  tasks:
+    - {item: hold.parcel, npc: hold.marl, at: hold.quiet, each: [{pay: 6}]}
+    - {item: hold.parcel, npc: hold.ott, at: hold.kitchen, each: [{pay: 6}]}
+    - {item: hold.parcel, npc: hold.edda, at: hold.records, each: [{pay: 6}]}
+    - {item: hold.parcel, npc: hold.hob, at: hold.wall, each: [{pay: 6}]}
+    - {item: hold.parcel, npc: hold.nessa, at: hold.yard, each: [{pay: 6}]}
+    - {item: hold.parcel, npc: wood.sef, at: wood.clamp, each: [{pay: 16}]}
+    - {item: hold.parcel, npc: wood.rusk, at: wood.hut, each: [{pay: 18}]}
+    - {item: hold.parcel, npc: mine.dace, at: mine.seam, when: {quest: {quest: mine.dace, ending: a quiet seam}}, each: [{pay: 18}]}
+    - {item: hold.parcel, npc: fen.teal, at: fen.stilts, each: [{pay: 20}]}
+    - {item: hold.parcel, npc: heights.hallin, at: heights.lantern, when: {quest: {quest: hold.lamp, ending: two lamps lit}}, each: [{pay: 45}]}
+  do: [{practise: {skill: craft.trade, amount: 6}}]
+weather:
+  name: Edda's Weather
+  giver: hold.edda
+  goal: visit
+  lead: Edda Crane, in the record room, wants to know what the weather is like in places that she doesn't care to go.
+  asks:
+    - "I have a gap. {what}. Go and stand in it, and come back, and tell me whether it was cold. It will have been cold."
+    - Nobody has written down the weather at {what} since before the snow. It bothers me. Would you go?
+    - I need a reading from {what}. You don't need an instrument. You are the instrument.
+  thanks:
+    - "“Cold.” Thank you. How do you spell your name? No, I have it."
+    - Colder than the last one? Colder than the last one. Thank you.
+    - That's the gap filled. You've no idea what that does for me.
+  tasks:
+    - {room: pass.lookout, each: [{pay: 12}]}
+    - {room: pass.meadow, each: [{pay: 7}]}
+    - {room: wood.oak, each: [{pay: 11}]}
+    - {room: wood.hut, each: [{pay: 13}]}
+    - {room: mine.winch, each: [{pay: 12}]}
+    - {room: mine.flooded, each: [{pay: 16}]}
+    - {room: fen.barrow, each: [{pay: 16}]}
+    - {room: heights.shrine, when: {visited: pass.cairn}, each: [{pay: 24}]}
+    - {room: heights.starfall, when: {visited: heights.snowfield}, each: [{pay: 26}]}

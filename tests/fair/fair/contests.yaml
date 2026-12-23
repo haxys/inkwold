@@ -1,0 +1,10 @@
+ground:
+  name: the good ground
+  summary: It drains.
+  sides:
+    - {faction: fair.pigs, wins: The good ground is full of pigs., brings: It is all mud., lends: {capacity: 3}}
+    - {faction: fair.goats, wins: The good ground is full of goats., brings: It is all bare.}
+  ends: Nobody has the good ground.
+  needs: 50
+  most: 20
+  fades: 5

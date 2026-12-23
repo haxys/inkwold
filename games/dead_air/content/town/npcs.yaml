@@ -1,0 +1,6 @@
+dolores: {name: Dolores, presence: is on the line, description: "A tired voice, with a corridor behind it.", role: night nurse, home: town.exchange, dialogue: town.dolores, pronouns: she}
+walt: {name: Walt, presence: is on the line, description: "A voice in a phone box, and a diesel idling.", role: hauls gravel, home: town.exchange, dialogue: town.walt, pronouns: he}
+teddy: {name: Teddy, presence: is on the line, description: A whisper from under a blanket. He is six and three quarters., role: ought to be asleep, home: town.exchange, dialogue: town.teddy, pronouns: he}
+ruth: {name: Ruth, presence: is on the line, description: "An old voice, very steady. It's a voice that sang harmony.", role: on Hill Street, home: town.exchange, dialogue: town.ruth, pronouns: she}
+calloway: {name: Mr. Calloway, short: Mr. Calloway, presence: is on the line, description: A voice used to being put through., role: retired, home: town.exchange, dialogue: town.calloway, pronouns: he}
+nobody: {name: a small voice, nouns: [nobody, someone, somebody, caller], presence: is on the line, description: Line hiss. Water., role: line one, home: town.exchange, dialogue: town.nobody, pronouns: they}

@@ -1,0 +1,396 @@
+gatehouse:
+  name: The Gatehouse
+  description:
+    - A low arch, a brazier, and snowmelt running down the middle of the road.
+    - The gate stands open to the north for the first time since autumn.
+    - when: {holds: {contest: hold.road, faction: watch.watch}}
+      text: There are two guards on it, and both of them are awake. A row of lanterns waits on the step for the dark.
+    - when: {holds: {contest: hold.road, faction: owls.owls}}
+      text: The step where the lanterns used to stand has one turnip on it.
+    - when: {not: {has_tagged: weapon}}
+      text: A rack of plain arms leans by the wall, for anyone who comes up the road without any.
+  details:
+    gate: Oak, a hand thick. There are long parallel scratches in the outside of it, low down.
+    scratches: Four at a time. Something has been trying the gate.
+    brazier: Coals, and a dented pan of something that might be tea.
+    rack, arms: Swords, shields and coats, all of them somebody else's once.
+  exits:
+    north: pass.road
+    east: hold.hearth
+    south: hold.yard
+    west: hold.square
+    up: hold.wall
+  stock:
+    - {item: hold.sword, always: true}
+    - {item: hold.shield, always: true}
+    - {item: hold.coat, always: true}
+  actions:
+    burn:
+      label: Burn the colours
+      aliases: [burn colours, burn the colours, burn flag, burn the flag]
+      show: [{quest: {quest: pasts.colours, stage: choose}}, {has: pasts.colours}]
+      do: [{take: pasts.colours}, {set: colours_burned}, {tell: "You lay it on the coals, and you say the names. Ide has taken off her hat. She doesn't ask. When you get to your own, you stop, and leave it at ten."}]
+    mark:
+      label: Look for the maker's mark
+      aliases: [look for mark, look at mark, look for the mark, find mark, look at makers mark, read mark]
+      show: [{quest: {quest: pasts.mark, stage: look}}]
+      do: [{set: mark_seen}, {tell: "It is under the guard, where it always was. HALLORAN. You put your thumb over it. The blade has the ripple near the point that comes of being left-handed and in a hurry. Halloran was right-handed. Halloran was never in a hurry in his life."}]
+    key:
+      label: Take the key off its hook
+      aliases: [take key, take the key, steal key, borrow key]
+      show: [{quest: {quest: owls.borrowed, stage: borrow}}, {not: {flag: owl_key}}]
+      when: {unseen: {}}
+      do: [{set: owl_key}, {tell: "Something moves on the road, a long way off, and Ide looks at it. When she has finished looking there is a hook with nothing on it. She doesn't look at the hook."}]
+      otherwise: [{tell: "Ide says “Can I help you?” This is a thing to do unseen. “Sneak” first."}]
+
+hearth:
+  name: The Long Hearth
+  description: >-
+    One fire runs the whole length of the room, with benches down both sides and a pot hung over the near
+    end. It smells of onions and wet wool.
+  tags: [refuge]
+  details:
+    fire, hearth: They say it has not gone out since the town was built. They say it often.
+    pot, stew: Mostly turnip. It has been going since before you were born.
+    benches: Worn into the shape of the people who sit on them.
+    stairs: To the loft over the fire. It is let by the month.
+  exits:
+    west: hold.gatehouse
+    south: hold.lane
+    up: hold.loft
+  stock: [hold.lockbox]
+  actions:
+    eat:
+      label: Eat some stew
+      aliases: [eat stew, have stew, eat some stew]
+      do:
+        - tell: >-
+            You eat until you are warm to the ends of your fingers. For an hour you will be harder
+            to knock down.
+        - lend: {number: health, by: 20, minutes: 60, kind: food}
+
+yard:
+  name: The Drill Yard
+  description: >-
+    Trodden earth and a rail to lean on. Steps go down to a sunken ring where people settle things, or
+    just find out.
+  details:
+    rail: Carved with names, and scores.
+    steps: Nine of them. The bottom one is newer than the rest.
+  exits:
+    north: hold.gatehouse
+    east: hold.lane
+    south: hold.row
+    southwest: hold.muster
+    down: hold.ring
+
+ring:
+  name: The Ring
+  description: >-
+    Sand, raked this morning, and a wall as high as your chest. Anyone who comes down here may be fought
+    by anyone else who does. Nobody has died of it yet.
+  tags: [arena]
+  details:
+    sand: It is darker in some places than in others.
+    wall: People lean on it to shout advice.
+  exits:
+    up: hold.yard
+
+square:
+  name: The Square
+  tags: [post, bank]
+  description: >-
+    A well, a stone post with a hundred years of notices nailed to it, and Corvin Hale's awning, which is the only
+    bright thing in town. Under it is a wall of pigeonholes for the mail. Hammering comes from the north side. To the south, steam. To the west, a tower with one lit window.
+  details:
+    well: The rope is new. The well isn't.
+    post, notices: "Under all the others, somebody has written: LAST ONE THROUGH SHUTS THE GATE."
+    awning: Red and yellow stripes. He says it was a sail.
+    chest, bank, strongroom: "Behind the pigeonholes. Bera made the door. Corvin has the key to the outside, and each guild has the key to its own shelf."
+    pigeonholes, mail, letters: Corvin keeps other people's parcels in them, behind a curtain, and has never once been seen to look.
+  exits:
+    east: hold.gatehouse
+    north: hold.smithy
+    south: hold.stillroom
+    west: hold.tower
+  actions:
+    notices:
+      label: Read the notices
+      aliases: [read notices, read the notices, read post, look at notices, read notice]
+      do:
+        - tell: >-
+            Most of them are older than you are. The ones on top are in five different hands. “KILLING. Ask at the gate. I.M.” “Orders at the
+            smithy, if you can make anything.” “Pls bring plants (any??) T.” “DELIVERIES. Good pay*. C. Hale.” “Persons wanted to go and see
+            what the weather is doing. Apply below the tower. Legible persons preferred.”
+
+smithy:
+  name: The Smithy
+  description:
+    - Heat, and the smell of hot iron, and tools hung in an order that nobody had better disturb.
+    - There is a second anvil by the door for anyone who wants to try, and a bench for leather and wood.
+    - when: {holds: {contest: hold.lines, faction: delve.delvers}}
+      text: In the corner, where the coal was, there is a square hole with a rail round it, and two fat ropes going down through it.
+    - when: {quest: {quest: hold.proof, ending: an honest proof}}
+      text: Over the big anvil, low enough that people have to duck, hangs one very good knife.
+    - when: {quest: {quest: hold.proof, ending: a borrowed proof}}
+      text: Pell has the bench by the door now, and keeps their back to the room.
+  tags: [forge, bench]
+  details:
+    anvil: Smaller than the other, and more dented.
+    tools: Forty pairs of tongs. They are all different, apparently.
+    bench: Knives, awls, a vice, and a cat asleep in the shavings.
+    cat: She has seen better work than yours.
+    hole, ropes, hoist:
+      - {when: {holds: {contest: hold.lines, faction: delve.delvers}}, text: "You can hear water turning it, a very long way down. There is a bell to ring if you change your mind."}
+      - {when: {not: {holds: {contest: hold.lines, faction: delve.delvers}}}, text: A square of new boards in the corner. They sound hollow.}
+  actions:
+    brooch:
+      label: Leave the brooch on the bench
+      aliases: [leave brooch, leave the brooch, put brooch on bench, put down brooch]
+      show: [{quest: {quest: pasts.brooch, stage: choose}}, {has: pasts.brooch}]
+      when: {unseen: {}}
+      do: [{take: pasts.brooch}, {set: brooch_left}, {tell: "You put it down between the awls, where she'll reach for it without looking. The cat watches you do it. You have the feeling that the cat will tell her."}]
+      otherwise: [{tell: "There are too many eyes in here, and one pair is the cat's. This is a thing to do unseen. “Sneak” first."}]
+    spectacles:
+      label: Take the other spectacles
+      aliases: [take spectacles, take the spectacles, take glasses, steal spectacles, borrow spectacles]
+      show: [{quest: {quest: owls.borrowed, stage: borrow}}, {not: {flag: owl_spectacles}}]
+      when: {unseen: {}}
+      do: [{set: owl_spectacles}, {tell: "They are under the cat. You and the cat look at each other for some time. She lifts one paw."}]
+      otherwise: [{tell: "The cat opens one eye. The hammering stops. This is a thing to do unseen. “Sneak” first."}]
+  exits:
+    south: hold.square
+    down:
+      to: deep.crossing
+      hidden: {not: {holds: {contest: hold.lines, faction: delve.delvers}}}
+      label: the hoist
+
+stillroom:
+  name: The Still-Room
+  description: >-
+    Copper, steam and bundles of leaves hung so low that you have to stoop. Every jar has a label, and every label
+    has a second one correcting it. A small still at the end of the table is free for anyone.
+  tags: [still]
+  details:
+    jars, labels: "“Frostwort. NOT for tea.” Under it: “Fine for tea. Not for Osk.”"
+    still: A copper pot with a long neck and a patient flame.
+  exits:
+    north: hold.square
+
+tower:
+  name: The Lamp Tower
+  description:
+    - One round room, one lamp, and a table with a hollow worn in the middle of it. The lamp has no oil in it.
+    - when: {not: {quest_done: hold.lamp}}
+      text: It is burning, and you find that you have stepped closer to it than you meant to.
+    - when: {quest: {quest: hold.lamp, ending: the lamp broken}}
+      text: It burns hard and white and throws every shadow in the room against the wall.
+    - when: {quest: {quest: hold.lamp, ending: two lamps lit}}
+      text: It burns steadily. Now and then it dips, and a moment later rises, as if something a long way off had breathed.
+    - when: {quest: {quest: hold.lamp, ending: the light brought home}}
+      text: There are two flames in it now. They lean together.
+    - when: {holds: {contest: hold.lines, faction: lamps.lamps}}
+      text: People come and go on the ladder with their arms full of glass.
+  tags: [binding]
+  details:
+    lamp: Ember, and a good deal of it. It leans towards you a little.
+    ladder: It is behind the lamp. Somebody is singing at the top of it.
+    table, hollow: Warm. People have been putting things down in the same place for a very long time.
+  exits:
+    east: hold.square
+    down: hold.records
+    up: lamps.loft
+
+wall:
+  name: The Wall Walk
+  description:
+    - >-
+      A plank walk above the gate, with a rail on one side only. From here you can see how small the town is, and how
+      much of everything else there is. A bell hangs from a beam. To the east, a door in the wall has been painted.
+    - when: {holds: {contest: hold.road, faction: watch.watch}}
+      text: "A new stair goes down the outside, and from the foot of it a string of lanterns runs north along the rock."
+    - when: {holds: {contest: hold.road, faction: owls.owls}}
+      text: You count the guards on the road below. It doesn't take long. There aren't any.
+  details:
+    town, roofs: Forty roofs, forty smokes. One of them is always out.
+    bell: For wolves, fire and weddings. The clapper has been wrapped in a sock.
+    north, everything else: "The road, the scree, the switchbacks. Above that, white. Above that there is something with corners."
+    corners:
+      - {when: {not: {quest_done: hold.lamp}}, text: A roof. Nobody lives up there. You could swear nobody lives up there.}
+      - {when: {quest: {quest: hold.lamp, ending: two lamps lit}}, text: "A roof, and forty windows, and a light in every one."}
+      - {when: {any: [{quest: {quest: hold.lamp, ending: the lamp broken}}, {quest: {quest: hold.lamp, ending: the light brought home}}]}, text: A roof. Nobody lives up there. This time you know.}
+  exits:
+    down: hold.gatehouse
+    east: watch.house
+    north:
+      to: pass.cairn
+      hidden: {not: {holds: {contest: hold.road, faction: watch.watch}}}
+      label: the wall road
+
+lane:
+  name: Back Lane
+  description:
+    - >-
+      Washing, woodpiles and somebody's goat. The backs of the houses are friendlier than the fronts. Through one
+      open door comes a smell of baking, and from behind another nothing at all.
+    - when: {holds: {contest: hold.road, faction: owls.owls}}
+      text: The grating over the drain is standing open. Somebody has oiled it, and chalked an eye on the stone.
+    - when: {holds: {contest: hold.road, faction: watch.watch}}
+      text: There is a new padlock on the drain, and it has a small brass gate on it.
+  details:
+    goat: It has eaten something it shouldn't have. It has no regrets.
+    washing: Forty grey socks.
+    woodpiles: Lower than they ought to be in spring.
+  exits:
+    north: hold.hearth
+    west: hold.yard
+    east: hold.quiet
+    south: hold.kitchen
+    southeast: hold.weavers
+    down:
+      to: mere.reeds
+      hidden: {not: {holds: {contest: hold.road, faction: owls.owls}}}
+      label: the culvert
+
+quiet:
+  name: The Quiet House
+  description: >-
+    Six beds, two of them full, and light through thin curtains. People here talk with their hands when they can.
+  details:
+    beds: Frostbite, mostly. In spring.
+    curtains: Flour sacks. You can still read the mill's name, backwards.
+  exits:
+    west: hold.lane
+  actions:
+    tenth:
+      label: Leave the clay lamp here
+      aliases: [leave lamp, leave the lamp, put down lamp, set down lamp]
+      show: [{quest: {quest: pasts.lamp, stage: choose}}, {has: pasts.lamp}]
+      do: [{take: pasts.lamp}, {set: tenth_quiet}, {tell: "You put it on the sill between the two beds. Neither of them says anything. One of them lifts a hand, and holds it where the light falls, and turns it over."}]
+
+kitchen:
+  name: Granny Ott's Kitchen
+  description: >-
+    Too warm and too full. Every shelf has something on it that belonged to somebody, and Granny Ott can tell you
+    who, and what became of them.
+  details:
+    shelves: Spoons, buttons, a set of teeth, a stopped clock, and a row of rings on nails.
+    clock: It stopped the day her husband did. She says it was a relief from both.
+    rings:
+      - {when: {not: {any: [{flag: ring_returned}, {flag: ring_sold}, {has: fen.ring}]}}, text: Seven nails and seven rings. One of them has frost on it.}
+      - {when: {any: [{flag: ring_returned}, {flag: ring_sold}, {has: fen.ring}]}, text: Seven nails and six rings. The seventh nail has a bun on it.}
+  exits:
+    north: hold.lane
+
+records:
+  name: The Record Room
+  description: >-
+    Under the tower, where it is dry. Two hundred years of births, debts and weather, on shelves that somebody
+    has propped with older books.
+  details:
+    shelves, books: Births to the left. Debts to the right. The weather is on the floor.
+    weather: "“Cold.” “Cold.” “Cold.” “Colder.” The last twenty years are one long column."
+  exits:
+    up: hold.tower
+  actions:
+    ledger:
+      label: Read the founders' ledger
+      aliases: [read ledger, read the ledger, read founders ledger, look at ledger, open ledger]
+      do:
+        - tell: >-
+            It is on the debts side, at the very bottom, holding up the rest. The first line in it is in a careful hand.
+            “Lent to us in our first winter by Hallin, of the house at the head of the pass, one half of her light, that we
+            might live. To be carried back to her in a hundred winters.” Under it, in another hand: “Not yet.” Under
+            that, in another: “Not yet.” There is a whole page of those.
+        - set: read_ledger
+    order:
+      label: Look for the relief order
+      aliases: [look for order, find order, find the order, search debts, search records, search shelves, look for relief order]
+      show: [{quest: {quest: watch.relief, stage: order}}, {not: {has: watch.order}}]
+      do: [{tell: "Debts, on the right. Debts, debts, a recipe, debts. It has slipped down the back, and it comes out with a good deal of dust and one very surprised spider. It was filed under what they owed him."}, {give: watch.order}]
+    pencil:
+      label: Take the forgotten pencil
+      aliases: [take pencil, take the pencil, steal pencil, borrow pencil]
+      show: [{quest: {quest: owls.borrowed, stage: borrow}}, {not: {flag: owl_pencil}}]
+      when: {unseen: {}}
+      do: [{set: owl_pencil}, {tell: "It is behind her ear. You breathe when she breathes. Then you have a pencil, and she scratches her ear, and goes on writing."}]
+      otherwise: [{tell: "Edda looks up at you, and waits, politely, to see what you want. This is a thing to do unseen. “Sneak” first."}]
+
+row:
+  name: The Stall Row
+  description: >-
+    Three stalls under one long roof, between the yard and the wall. There was a market here every seventh day, until
+    there wasn't. People have started to come through again, slowly, with their hands in their pockets.
+  details:
+    roof: Slates, and one very good patch that somebody did for nothing.
+    people, passers-by: They are only looking. They always say so.
+  exits:
+    north: hold.yard
+  tags: [stalls]
+  stock: [hold.red_stall, hold.blue_stall, hold.green_stall]
+
+loft:
+  name: The Loft over the Hearth
+  description: >-
+    A slope of roof, a bed under it, and the warmth of the long fire coming up through the boards. You can hear
+    everything that is said downstairs, if you hold still.
+  details:
+    bed: Straw, and a quilt with a burn in it.
+    boards: There is a knot-hole. Somebody has made it bigger.
+  exits:
+    down: hold.hearth
+
+weavers:
+  name: The Weaver's House
+  description: >-
+    One low room with a window on the lane, and the marks on the floor where a loom stood. The shelves are empty, and
+    there are a great many of them.
+  details:
+    marks, floor: Four dents, and a groove where a foot went, forty years running.
+    shelves: Deep, dry and level. She was particular.
+  exits:
+    northwest: hold.lane
+    down: hold.weavers_cellar
+
+weavers_cellar:
+  name: The Weaver's Cellar
+  description: Cool, and lined with bins for wool. It still smells faintly of sheep.
+  details:
+    bins: Each is painted with a colour. The blue one has a cat's footprints in it.
+  exits:
+    up: hold.weavers
+
+muster:
+  name: The Muster Hall
+  description:
+    - when: {not: {project_done: hold.table}}
+      text: >-
+        A long table, a cold grate, and forty pegs for forty coats. The garrison was forty, once. Now it is Ide Marrow and
+        whoever she can shout awake, and the town would be glad to see the table used.
+    - when: {project_done: hold.table}
+      text: >-
+        A long table, and benches, and a fire that one of you must have laid. There are coats on the pegs. You know most of the coats.
+    - when: {project_done: hold.walk}
+      text: There is a map on the end wall, with a pin in every corner.
+    - when: {project_done: hold.four}
+      text: Over the grate hang a tusk, a bell, a glass tube with a red line on it, and a piece of blue ice that doesn't mind the fire.
+  details:
+    table: Names cut in it, and under each a year. Some of the years are the same.
+    pegs: All at one height, except the last.
+    grate:
+      - when: {not: {project_done: hold.table}}
+        text: It draws well. It only wants somebody to light it.
+      - when: {project_done: hold.table}
+        text: It draws well. Somebody has burned a turnip in it.
+  tags: [bank]
+  exits:
+    northeast: hold.yard
+    down: hold.armoury
+
+armoury:
+  name: The Old Armoury
+  description: Racks for spears, racks for shields, and nothing in any of them but dust.
+  details:
+    racks: Oak, and sound. They would hold a good deal.
+  exits:
+    up: hold.muster

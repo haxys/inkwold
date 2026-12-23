@@ -1,0 +1,216 @@
+# Goods. These are what shops hold, recipes use and hauls carry.
+
+bread:
+  name: loaf of bread
+  plural: loaves of bread
+  nouns: [bread, loaf]
+  description: Dense, dark, and salted by the air whether the baker likes it or not.
+  tags: [staple, food]
+  actions:
+    eat:
+      do: [{tell: "You eat the loaf. It takes some time and all your attention."}, vanish]
+flour:
+  name: sack of flour
+  plural: sacks of flour
+  nouns: [flour, sack]
+  description: Stencilled with the mark of a mill a hundred miles inland. Nothing here grows grain.
+  bulk: 4
+salt:
+  name: bag of salt
+  plural: bags of salt
+  nouns: [salt, bag]
+  description: Coarse grey pan salt, the only thing Sill makes that the rest of the world wants.
+  bulk: 2
+wood:
+  name: bundle of driftwood
+  plural: bundles of driftwood
+  nouns: [driftwood, wood, bundle]
+  description: Bleached, split and tied with weed. It burns with blue edges.
+  bulk: 3
+mussels:
+  name: string of mussels
+  plural: strings of mussels
+  nouns: [mussel, mussels]
+  description: Two dozen, tight shut and dripping.
+  tags: [food]
+  actions:
+    eat:
+      do: [{tell: "Not raw, and not out of that channel. Hob at the Kettle knows what to do with them."}]
+broth:
+  name: bowl of broth
+  plural: bowls of broth
+  nouns: [broth, bowl, soup]
+  description: Mussels, onion and whatever Hob is being vague about today.
+  tags: [food]
+  actions:
+    drink:
+      aliases: [eat, sip]
+      do: [{tell: "It is very hot and very good, and you don't ask what the grey part is."}, vanish]
+sand:
+  name: scoop of clear sand
+  plural: scoops of clear sand
+  nouns: [sand, scoop, white sand]
+  description: White sand from the outer ribs, with none of the black grit in it that clouds glass.
+  bulk: 2
+grey_sand:
+  name: scoop of grey sand
+  plural: scoops of grey sand
+  nouns: [sand, scoop]
+  description: Common sand, with black grit all through it. Good enough for jars.
+  bulk: 2
+kelp:
+  name: armful of kelp
+  plural: armfuls of kelp
+  nouns: [kelp, weed]
+  description: Slick brown straps, still squeaking.
+  bulk: 2
+  tags: [flotsam]
+ash:
+  name: jar of kelp ash
+  plural: jars of kelp ash
+  nouns: [ash, jar]
+  description: Fine and pale. It makes sand melt sooner than sand would like.
+glass_blank:
+  name: glass blank
+  nouns: [blank, glass]
+  description: >-
+    A thick clear disc the size of your palm. Pressed to old salt it will cloud and keep what
+    the salt is showing.
+cast:
+  name: cast glass
+  nouns: [glass, cast]
+  description: A palm-sized disc with weather moving in it.
+rope:
+  name: coil of rope
+  plural: coils of rope
+  nouns: [rope, coil]
+  description: Thirty feet of tarred line from the ropewalk, still smelling of it.
+  bulk: 2
+lamp_oil:
+  name: flask of lamp oil
+  plural: flasks of lamp oil
+  nouns: [oil, flask]
+  description: Yellow and slow. Everyone in Sill can tell you what a flask costs this week.
+lantern:
+  name: storm lantern
+  nouns: [lamp, light]
+  description: Brass and thick glass, and it'll burn upside down. You hope not to test that.
+  bulk: 2
+  tags: [light]
+twine:
+  name: ball of twine
+  plural: balls of twine
+  nouns: [twine]
+  description: Waxed. Holds a knot in the wet.
+nails:
+  name: paper of nails
+  plural: papers of nails
+  nouns: [nails, paper]
+  description: Fifty, cut from ship's plate, no two the same length.
+tea:
+  name: twist of tea
+  plural: twists of tea
+  nouns: [tea, twist]
+  description: Carted in from inland. People keep it for guests and then run out of guests.
+boots:
+  name: pair of mudboots
+  plural: pairs of mudboots
+  nouns: [boots, mudboots]
+  description: Greased to the thigh, with wooden plates under the soles to spread your weight.
+  bulk: 2
+
+# What the falling tide leaves behind.
+
+cork_float:
+  name: cork float
+  nouns: [cork, float]
+  description: Burnt with an owner's mark, two crossed oars. Nobody in Sill has a boat.
+  tags: [flotsam]
+sea_glass:
+  name: piece of sea glass
+  plural: pieces of sea glass
+  description: Bottle green, frosted by forty years of being nobody's.
+  tags: [flotsam]
+  bulk: 0
+company_token:
+  name: brass token
+  nouns: [token, coin]
+  description: >-
+    Brass. On one side a closed gate, on the other THE HARBOUR COMPANY PAYS. It paid until the
+    harbour went.
+  tags: [flotsam]
+  bulk: 0
+odd_shoe:
+  name: single shoe
+  nouns: [shoe]
+  description: A child's, buttoned. It has been looked after by the mud.
+  tags: [flotsam]
+satchel:
+  name: canvas satchel
+  nouns: [satchel, bag]
+  description: Sailcloth, with a strap that has been somebody's belt. The flap says CONSTANCE, upside down.
+  container: true
+  capacity: 10
+carrying_frame:
+  name: carrying frame
+  nouns: [frame, pack, backpack, rucksack]
+  description: Bent ash and netting, made to go over both shoulders. The salt carriers used to have them, before they had Cal.
+  container: true
+  bulk: 3
+  capacity: 28
+biscuit_tin:
+  name: biscuit tin
+  nouns: [tin]
+  description: The lid shows a steamer coming into a harbour full of water. You keep looking at it.
+  container: true
+  tags: [flotsam]
+brass_button:
+  name: brass button
+  nouns: [button]
+  description: An anchor, and thread still through the shank.
+  tags: [flotsam]
+  bulk: 0
+bone_dice:
+  name: pair of bone dice
+  plural: pairs of bone dice
+  nouns: [dice]
+  description: Worn round at the corners.
+  tags: [flotsam]
+  actions:
+    roll:
+      aliases: [throw]
+      do:
+        - if:
+            when: {chance: 30}
+            then: [{announce: "{name} rolls the bone dice: two sixes, and someone nearby whistles."}]
+            else: [{announce: "{name} rolls the bone dice. Nothing worth remembering."}]
+stoppered_bottle:
+  name: stoppered bottle
+  nouns: [bottle]
+  description: There is a slip of paper inside, and room to get two fingers in.
+  text: >-
+    “To whoever has the water now. We tied up at the Sill at four bells and the harbour was
+    there. At six bells it was not. We did not go anywhere. Please advise.”
+  tags: [flotsam]
+porthole_ring:
+  name: porthole ring
+  nouns: [porthole, ring]
+  description: Heavy bronze with one dog still turning.
+  bulk: 3
+  tags: [flotsam]
+amber_bead:
+  name: amber bead
+  nouns: [bead, amber]
+  description: There's a midge in it, older than any of this.
+  bulk: 0
+  tags: [flotsam]
+spoon:
+  name: bent spoon
+  description: Stamped S.S. CONSTANCE, SALOON.
+  tags: [flotsam]
+gull_skull:
+  name: gull's skull
+  plural: gulls' skulls
+  nouns: [skull]
+  description: Light as paper. There were no gulls for thirty years. Now there are a few.
+  tags: [flotsam]

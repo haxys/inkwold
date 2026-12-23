@@ -1,0 +1,5 @@
+# Nobody does this work. The sea does, so none of these has a worker.
+wood: {title: washing up driftwood, shop: flats.wrack, makes: {common.wood: 2}, every: 60}
+mussels: {title: growing mussels, shop: flats.beds, makes: {common.mussels: 2}, every: 90}
+kelp: {title: growing kelp, shop: flats.beds, makes: {common.kelp: 1}, every: 120}
+sand: {title: sorting sand, shop: flats.ribs, makes: {common.sand: 2, common.grey_sand: 2}, every: 180}

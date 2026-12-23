@@ -1,0 +1,7 @@
+scale: {name: pike scale, nouns: [scale], description: "As big as a saucer, and you can see your hand through it. A knife skids off.", bulk: 1, worth: 22, tags: [material, hide]}
+tooth: {name: pike's tooth, plural: pike's teeth, nouns: [tooth], description: "It curves inward. It has never let go of anything.", bulk: 0, worth: 18, tags: [trinket, material]}
+collar: {name: bellman's stud, nouns: [stud, collar], description: "A gold collar stud. He dressed properly, to go up there.", bulk: 0, worth: 62, tags: [trinket]}
+ferry_token: {name: ferry token, nouns: [token, coin], description: "A brass disc on a cord, with a boat on it. “GOOD FOR ONE CROSSING.” She has never said of what.", bulk: 0, worth: 180, tags: [armour], wear: neck, lends: {health: 20, stamina: 20, breath: 1}}
+bridle_bell: {name: bridle bell, nouns: [bell], description: "Silver, the size of a plum. It rings a moment after you have stopped shaking it.", bulk: 0, worth: 95, tags: [trinket, material]}
+long_rein: {name: long rein, nouns: [rein, leather, collar], description: "Wet black leather, wound three times round and buckled. You find that you can go on for longer than you thought.", bulk: 1, worth: 260, tags: [armour], wear: neck, lends: {stamina: 30, health: 20}}
+mailbag: {name: wet mailbag, nouns: [bag, mail, letters], description: "Letters, all pulp but one. “Arriving Tuesday. Don't wait up.”", bulk: 2, worth: 60, tags: [trinket]}

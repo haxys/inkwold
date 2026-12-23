@@ -1,0 +1,100 @@
+# --- Materials
+iron_ore: {name: lump of iron ore, plural: lumps of iron ore, nouns: [ore], description: Red-brown and heavier than it looks., bulk: 2, worth: 3, tags: [material, metal]}
+silver_ore: {name: lump of silver ore, plural: lumps of silver ore, nouns: [ore], description: Grey rock with a bright thread in it., bulk: 2, worth: 14, tags: [material, metal]}
+star_ore: {name: lump of star iron, plural: lumps of star iron, nouns: [ore], description: "Black, pitted, and warm on one side. It fell here. Nobody says from where.", bulk: 3, worth: 34, tags: [material, metal]}
+iron_bar: {name: iron bar, nouns: [iron], description: A finger thick and as long as your forearm., bulk: 2, worth: 8, tags: [material, metal]}
+steel_bar: {name: steel bar, nouns: [steel], description: It rings when you knock it., bulk: 2, worth: 20, tags: [material, metal]}
+star_bar: {name: star iron bar, nouns: [star iron], description: "Nearly black. In the dark it is not quite dark.", bulk: 2, worth: 78, tags: [material, metal]}
+ash_pole: {name: ash pole, nouns: [ash, wood, pole], description: "Straight, pale and springy.", bulk: 2, worth: 2, tags: [material, wood]}
+charcoal: {name: bag of charcoal, plural: bags of charcoal, nouns: [charcoal, coal], description: It leaves its name on your hands., bulk: 1, worth: 3, tags: [material]}
+leather: {name: strip of leather, plural: strips of leather, nouns: [leather], description: "Tanned, oiled and cut.", bulk: 1, worth: 6, tags: [material, hide]}
+linen: {name: bolt of linen, plural: bolts of linen, nouns: [linen, cloth], description: Undyed and close-woven., bulk: 1, worth: 6, tags: [material, cloth]}
+
+# --- What plants there are
+frostwort: {name: sprig of frostwort, plural: sprigs of frostwort, nouns: [frostwort], description: "White-edged leaves, cold to hold.", bulk: 0, worth: 3, tags: [plant]}
+redcap: {name: redcap, nouns: [mushroom], description: A mushroom that looks like a warning and is one., bulk: 0, worth: 4, tags: [plant]}
+hearthmoss: {name: tuft of hearthmoss, plural: tufts of hearthmoss, nouns: [hearthmoss, moss], description: It grows where snow melts first., bulk: 0, worth: 4, tags: [plant]}
+silverleaf: {name: silverleaf, plural: silverleaves, nouns: [leaf], description: Grey on one side and bright on the other., bulk: 0, worth: 5, tags: [plant]}
+wolfs_tongue: {name: wolf's tongue, plural: wolf's tongues, nouns: [tongue], description: "A long, rough leaf. No wolf was troubled for it.", bulk: 0, worth: 4, tags: [plant]}
+emberroot: {name: emberroot, nouns: [root], description: Orange when you cut it. It steams a little., bulk: 0, worth: 5, tags: [plant]}
+cragmint: {name: sprig of cragmint, plural: sprigs of cragmint, nouns: [cragmint, mint], description: It clears your head from an arm's length away., bulk: 0, worth: 3, tags: [plant]}
+bog_cotton: {name: head of bog cotton, plural: heads of bog cotton, nouns: [cotton], description: White and soft and weighs nothing., bulk: 0, worth: 3, tags: [plant]}
+stonecrop: {name: clump of stonecrop, plural: clumps of stonecrop, nouns: [stonecrop], description: "Fat little leaves, from a crack in a rock.", bulk: 0, worth: 3, tags: [plant]}
+grave_dust: {name: pinch of grave dust, plural: pinches of grave dust, nouns: [dust], description: Finer than flour. It doesn't settle., bulk: 0, worth: 8, tags: [plant]}
+venom_sac: {name: venom sac, nouns: [sac], description: Carry it upright., bulk: 0, worth: 8, tags: [plant]}
+comb: {name: piece of honeycomb, plural: pieces of honeycomb, nouns: [honeycomb, honey], description: Dark heather honey. You have to stop yourself., bulk: 0, worth: 5, tags: [plant]}
+
+# --- Bottles
+potion: {name: potion, nouns: [bottle], description: "A small stoppered bottle, warm from the still.", bulk: 1, tags: [brew]}
+venom: {name: venom, nouns: [bottle], description: "A small stoppered bottle, with a knot tied round its neck so that nobody makes a mistake.", bulk: 1, tags: [brew]}
+red_tonic:
+  name: red tonic
+  nouns: [bottle, tonic, potion]
+  description: "The label says it gives back 25 Health. Under that, smaller, it says that it tastes of beetroot."
+  bulk: 1
+  worth: 14
+  tags: [brew]
+  actions:
+    drink:
+      do: [{tell: Beetroot. And then warmth.}, {restore: {health: 25}}, {take: craft.red_tonic}]
+blue_tonic:
+  name: blue tonic
+  nouns: [bottle, tonic, potion]
+  description: "The label says it gives back 40 Ember. It hums very slightly."
+  bulk: 1
+  worth: 16
+  tags: [brew]
+  actions:
+    drink:
+      do: [{tell: It is like swallowing a struck match.}, {restore: {ember: 40}}, {take: craft.blue_tonic}]
+
+# --- Loose Ember
+chip: {name: ember chip, nouns: [chip, shard], description: A splinter of orange glass that never quite goes cold., bulk: 0, worth: 12, tags: [shard]}
+shard: {name: ember shard, nouns: [shard], description: "As long as a finger, and lit from inside.", bulk: 0, worth: 28, tags: [shard]}
+heart: {name: ember heart, nouns: [heart, shard], description: It beats. Slowly. You could be imagining it., bulk: 1, worth: 70, tags: [shard]}
+
+# --- Weapons
+knife: {name: iron knife, nouns: [blade, weapon], description: "Short, plain, and easy to hide.", bulk: 1, worth: 18, tags: [weapon], wear: main hand, lends: {power: 7, stealth: 8}}
+iron_sword: {name: iron sword, nouns: [blade, weapon], description: A soldier's sword. It wants to go straight on., bulk: 4, worth: 36, tags: [weapon], wear: main hand, lends: {power: 11}}
+steel_sword: {name: steel sword, nouns: [blade, weapon], description: Grey as rain and very sure of itself., bulk: 4, worth: 82, tags: [weapon], wear: main hand, lends: {power: 15}}
+star_sword: {name: star iron sword, nouns: [blade, weapon], description: "The edge is hard to look at, because it is hard to see where it stops.", bulk: 4, worth: 270, tags: [weapon], wear: main hand, lends: {power: 20}}
+great_axe: {name: great axe, nouns: [axe, weapon], description: It takes both hands and most of your attention., bulk: 9, worth: 105, tags: [weapon], wear: [main hand, off hand], lends: {power: 20}}
+staff: {name: ash staff, plural: ash staves, nouns: [stick, weapon], description: Shod with iron at one end. Your hand finds the warm place on it by itself., bulk: 3, worth: 28, tags: [weapon], wear: main hand, lends: {power: 6, spell_power: 20}}
+rod: {name: silver rod, nouns: [wand], description: "A hand long, with a chip of Ember set in the end.", bulk: 1, worth: 68, tags: [weapon], wear: off hand, lends: {spell_power: 20, ember: 15}}
+
+# --- Armour and clothes
+iron_shield: {name: iron shield, description: Heavier than the wooden sort and a good deal less surprised., bulk: 8, worth: 34, tags: [armour], wear: off hand, lends: {armour: 9}}
+steel_shield: {name: steel shield, description: You can see your face in it. It is not reassured., bulk: 8, worth: 84, tags: [armour], wear: off hand, lends: {armour: 13}}
+cap: {name: iron cap, nouns: [helmet, hat], description: It sits low and smells of iron., bulk: 3, worth: 17, tags: [armour], wear: head, lends: {armour: 4}}
+helm: {name: steel helm, nouns: [helmet], description: "It covers everything but the eyes, and those it frames.", bulk: 4, worth: 46, tags: [armour], wear: head, lends: {armour: 7}}
+hood: {name: leather hood, description: "Soft, dark and deep.", bulk: 1, worth: 16, tags: [armour], wear: head, lends: {armour: 1, stealth: 8}}
+circlet: {name: silver circlet, nouns: [crown], description: A plain band. It is warmer than your forehead., bulk: 0, worth: 44, tags: [armour], wear: head, lends: {ember: 20}}
+jack: {name: leather jack, nouns: [jacket, coat], description: "Boiled, stitched and quiet.", bulk: 7, worth: 30, tags: [armour], wear: body, lends: {armour: 10, stealth: 6}}
+mail: {name: mail shirt, nouns: [mail, shirt], description: Some thousands of rings. Somebody closed every one., bulk: 14, worth: 54, tags: [armour], wear: body, lends: {armour: 15}}
+plate: {name: steel plate, plural: suits of steel plate, nouns: [armour], description: A great deal of steel in the shape of someone braver., bulk: 22, worth: 150, tags: [armour], wear: body, lends: {armour: 24, stealth: -15}}
+robe: {name: lined robe, nouns: [gown], description: "Heavy linen, lined with grey fur. Heat stays in it.", bulk: 4, worth: 34, tags: [armour], wear: body, lends: {warmth: 15, ember: 20}}
+boots: {name: pair of leather boots, nouns: [boots, shoes], description: They will outlast you if you don't stand still., bulk: 3, worth: 16, tags: [armour], wear: feet, lends: {armour: 3}}
+greaves: {name: pair of steel greaves, nouns: [boots], description: Steel to the knee., bulk: 6, worth: 48, tags: [armour], wear: feet, lends: {armour: 6}}
+soft_shoes: {name: pair of soft shoes, nouns: [shoes, slippers], description: You forget you have them on. So does everyone., bulk: 1, worth: 22, tags: [armour], wear: feet, lends: {stealth: 12}}
+chain: {name: silver chain, nouns: [necklace], description: Fine links and nothing on it. It looks as if it were waiting., bulk: 0, worth: 34, tags: [armour], wear: neck, lends: {health: 5}}
+
+# --- Things somebody bound Ember into, a long time ago
+cinder_knife: {name: cinder knife, nouns: [knife, blade], description: The edge is black and the black is hot., bulk: 1, worth: 62, tags: [weapon], wear: main hand, lends: {power: 7, fire: 4}}
+thirsty_blade: {name: thirsty blade, nouns: [sword, blade], description: It is never quite clean., bulk: 4, worth: 90, tags: [weapon], wear: main hand, lends: {power: 11, leech: 10}}
+drovers_axe: {name: drover's axe, nouns: [axe], description: "Somebody burned a small, exact mark into the haft.", bulk: 5, worth: 80, tags: [weapon], wear: main hand, lends: {power: 15}}
+warders_cloak: {name: warder's cloak, nouns: [cloak], description: "Rain stops just short of it.", bulk: 4, worth: 60, tags: [armour], wear: body, lends: {armour: 13}}
+fur_boots: {name: pair of old fur boots, nouns: [boots], description: "Your feet have been cold all your life, you realise.", bulk: 3, worth: 48, tags: [armour], wear: feet, lends: {warmth: 15, armour: 2}}
+stout_belt: {name: stout chain, nouns: [chain, necklace], description: Links as thick as a finger. You stand up straighter in it., bulk: 1, worth: 66, tags: [armour], wear: neck, lends: {health: 25}}
+runners_shoes: {name: pair of runner's shoes, nouns: [shoes], description: The road has not marked them., bulk: 1, worth: 52, tags: [armour], wear: feet, lends: {stamina: 25}}
+grey_hood: {name: grey hood, nouns: [hood], description: People's eyes slide off it., bulk: 1, worth: 56, tags: [armour], wear: head, lends: {stealth: 18}}
+porters_vest: {name: porter's vest, nouns: [vest], description: "Pockets, and in the pockets, pockets.", bulk: 3, worth: 50, tags: [armour], wear: body, lends: {capacity: 25, armour: 4}}
+healers_chain: {name: healer's chain, nouns: [chain, necklace], description: A little silver hand on a chain. The palm is worn smooth., bulk: 0, worth: 95, tags: [armour], wear: neck, lends: {mending: 0.5}}
+factors_cap: {name: factor's cap, nouns: [cap, hat], description: Velvet. It makes you feel you are being reasonable., bulk: 0, worth: 58, tags: [armour], wear: head, lends: {haggle: 6}}
+
+# --- From farther off
+marshlight: {name: sprig of marshlight, plural: sprigs of marshlight, nouns: [marshlight], description: "A blue flower that is only blue in the dark. In the day you would step on it.", bulk: 0, worth: 5, tags: [plant]}
+pale_cap: {name: pale cap, nouns: [mushroom], description: "White, cool and heavier than it should be. It has turned to face you.", bulk: 0, worth: 6, tags: [plant]}
+moor_thyme: {name: sprig of moor thyme, plural: sprigs of moor thyme, nouns: [thyme], description: "Grey, tough and small. It smells of August.", bulk: 0, worth: 6, tags: [plant]}
+scale_coat: {name: scale coat, nouns: [coat], description: "Pike scales on leather, laid like tiles. Rain runs off it, and so do most other things.", bulk: 9, worth: 185, tags: [armour], wear: body, lends: {armour: 19, stealth: 6}}
+shell_shield: {name: shell shield, description: "Louse shell on an iron rim. It is light, and grey, and nobody who hits it does it twice in the same place.", bulk: 5, worth: 150, tags: [armour], wear: off hand, lends: {armour: 15}}
+moor_cloak: {name: fleece coat, nouns: [coat, cloak], description: "Hoar fleece with the wool inside. Snow lands on it, and thinks better of it.", bulk: 5, worth: 130, tags: [armour], wear: body, lends: {warmth: 30, armour: 10}}

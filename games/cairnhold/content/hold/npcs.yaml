@@ -1,0 +1,239 @@
+ide:
+  name: Ide Marrow
+  short: Ide
+  description: >-
+    Sergeant of the gate, though there are only two others. She stands so that she can see the road without
+    seeming to look at it.
+  pronouns: she
+  role: gate sergeant
+  nouns: [sergeant, guard]
+  home: hold.gatehouse
+  dialogue: hold.ide
+  routine:
+    - {from: "06:00", at: hold.gatehouse, doing: watching the road}
+    - {from: "20:00", at: hold.gatehouse, doing: feeding the brazier}
+  idle:
+    - runs a thumb along one of the scratches in the gate
+    - looks north, and then at the sky
+osk:
+  name: Osk Venn
+  short: Osk
+  description: A big man who moves carefully, as if everything were hot. In that room, it mostly is.
+  pronouns: he
+  role: keeper of the hearth
+  nouns: [cook, keeper]
+  home: hold.hearth
+  dialogue: hold.osk
+  routine:
+    - {from: "05:00", at: hold.hearth, doing: stirring the pot}
+    - {from: "14:00", at: hold.yard, doing: leaning on the rail with his eyes shut}
+    - {from: "16:00", at: hold.hearth, doing: cutting turnips}
+    - {from: "23:00", at: hold.hearth, doing: asleep on the end bench, asleep: true}
+  idle:
+    - tastes the stew and says nothing
+bera:
+  name: Bera Aske
+  short: Bera
+  description: "Forearms like fence posts and a very small pair of spectacles. She looks at what you are wearing first."
+  pronouns: she
+  role: smith
+  nouns: [smith]
+  home: hold.smithy
+  dialogue: hold.bera
+  routine:
+    - {from: "06:30", at: hold.smithy, doing: working at the big anvil}
+    - {from: "19:00", at: hold.hearth, doing: eating with one hand and drawing with the other}
+    - {from: "21:30", at: hold.smithy, doing: asleep in the loft, asleep: true}
+  idle:
+    - holds something up to the light and is not satisfied
+    - moves a pair of tongs back to where it goes
+tamsin:
+  name: Tamsin Rill
+  short: Tamsin
+  description: "Stained to the elbows in three colours. They talk to the still, and leave gaps for the answers."
+  pronouns: they
+  role: herbalist
+  nouns: [herbalist, brewer]
+  home: hold.stillroom
+  dialogue: hold.tamsin
+  routine:
+    - {from: "07:00", at: hold.stillroom, doing: correcting a label}
+    - {from: "20:00", at: hold.hearth, doing: tasting Osk's stew and saying nothing}
+    - {from: "22:00", at: hold.stillroom, doing: asleep in a chair, asleep: true}
+  idle:
+    - smells a jar and puts it back quickly
+    - says “no, listen” to the still
+corvin:
+  name: Corvin Hale
+  short: Corvin
+  description: "A thin man in a very good coat. He knows what yours cost."
+  pronouns: he
+  role: trader
+  nouns: [trader, merchant]
+  home: hold.square
+  dialogue: hold.corvin
+  routine:
+    - {from: "07:30", at: hold.square, doing: setting out his table}
+    - {from: "20:30", at: hold.hearth, doing: counting under the table}
+    - {from: "23:00", at: hold.hearth, doing: asleep on his purse, asleep: true}
+  idle:
+    - turns the best side of something towards you
+    - writes down a number, looks at it, and writes a larger one
+wenna:
+  name: Wenna Loy
+  short: Wenna
+  description: "Old, upright, and very slightly lit from one side, wherever the lamp is."
+  pronouns: she
+  role: lamp-keeper
+  nouns: [keeper, binder]
+  home: hold.tower
+  dialogue: hold.wenna
+  routine:
+    - {from: "08:00", at: hold.tower, doing: watching the lamp}
+    - {from: "18:00", at: hold.square, doing: walking once round the well}
+    - {from: "19:00", at: hold.tower, doing: reading by the lamp}
+    - {from: "23:30", at: hold.tower, doing: asleep sitting up, asleep: true}
+  idle:
+    - holds a hand near the lamp, and it leans towards her
+hob:
+  name: Hob Lissen
+  short: Hob
+  description: "Young, wide and wrapped in two coats. He has a horn, and has been told not to."
+  pronouns: he
+  role: night guard
+  nouns: [guard]
+  home: hold.wall
+  dialogue: hold.hob
+  routine:
+    - {from: "07:00", at: hold.hearth, doing: "asleep sitting up, with a spoon in his hand", asleep: true}
+    - {from: "13:00", at: hold.yard, doing: hitting a post}
+    - {from: "18:00", at: hold.wall, doing: looking north}
+  idle:
+    - lifts the horn, and thinks better of it
+edda:
+  name: Edda Crane
+  short: Edda
+  description: "Ink on her cuffs and a pencil in her hair, and another one that she has forgotten about."
+  pronouns: she
+  role: record-keeper
+  nouns: [clerk]
+  home: hold.records
+  dialogue: hold.edda
+  routine:
+    - {from: "08:00", at: hold.records, doing: writing down the weather}
+    - {from: "13:00", at: hold.square, doing: reading the notices and correcting them}
+    - {from: "14:00", at: hold.records, doing: looking for a pencil}
+    - {from: "19:30", at: hold.hearth, doing: writing down who is here}
+    - {from: "22:30", at: hold.records, doing: asleep on Debts, asleep: true}
+  idle:
+    - takes a pencil out of her hair, and is pleased
+pell:
+  name: Pell Aske
+  short: Pell
+  description: "Long arms, burnt eyebrows, and a leather apron made for somebody who was going to grow into it. They have."
+  pronouns: they
+  role: apprentice
+  nouns: [apprentice]
+  home: hold.lane
+  dialogue: hold.pell
+  routine:
+    - {from: "07:00", at: hold.smithy, doing: sweeping round the cat}
+    - {from: "09:00", at: hold.lane, doing: sitting behind the woodpile}
+    - {from: "19:00", at: hold.hearth, doing: not looking at Bera}
+    - {from: "22:00", at: hold.smithy, doing: asleep by the forge, asleep: true}
+  idle:
+    - bends a nail straight, and then bends it back
+ott:
+  name: Granny Ott
+  short: Granny Ott
+  description: "Tiny, floury and armed with a spoon. She has outlived everyone who ever told her to sit down."
+  pronouns: she
+  role: everyone's grandmother
+  nouns: [granny, grandmother]
+  home: hold.kitchen
+  dialogue: hold.ott
+  routine:
+    - {from: "05:00", at: hold.kitchen, doing: "making bread, and telling it things"}
+    - {from: "11:00", at: hold.square, doing: finding out}
+    - {from: "13:00", at: hold.kitchen, doing: dusting somebody's teeth}
+    - {from: "21:30", at: hold.kitchen, doing: "asleep, she says not", asleep: true}
+  idle:
+    - straightens a ring on its nail, and blows on her fingers
+marl:
+  name: Sister Marl
+  short: Marl
+  description: "Grey dress, grey eyes, quick hands. She signs as she speaks, so that you always hear her twice."
+  pronouns: she
+  role: nurse
+  nouns: [nurse, sister]
+  home: hold.quiet
+  dialogue: hold.marl
+  routine:
+    - {from: "06:00", at: hold.quiet, doing: changing a dressing}
+    - {from: "20:00", at: hold.hearth, doing: "listening, with her eyes on Lio's hands"}
+    - {from: "22:00", at: hold.quiet, doing: sitting up with somebody}
+  idle:
+    - signs something to a sleeper
+nessa:
+  name: Nessa Tarn
+  short: Nessa
+  description: "One ear, no neck and a lovely smile. She runs the ring, and has not lost in it since she stopped fighting."
+  pronouns: she
+  role: ring-master
+  nouns: [master, fighter]
+  home: hold.yard
+  dialogue: hold.nessa
+  routine:
+    - {from: "08:00", at: hold.yard, doing: raking sand that is already raked}
+    - {from: "20:00", at: hold.hearth, doing: taking bets on how long Lio will play}
+    - {from: "23:00", at: hold.yard, doing: asleep under the rail, asleep: true}
+  idle:
+    - shadow-boxes, wins, and helps the shadow up
+brand:
+  name: Brand Oakes
+  short: Brand
+  description: "A miner's shoulders and a clerk's hands. They were a miner's hands, before the winter."
+  pronouns: he
+  role: miner
+  nouns: [miner]
+  home: hold.hearth
+  dialogue: hold.brand
+  routine:
+    - {from: "09:00", at: hold.hearth, doing: turning a cup round}
+    - {from: "15:00", at: pass.scree, doing: standing where he can see the board}
+    - {from: "17:00", at: hold.hearth, doing: turning a cup round}
+    - {from: "23:30", at: hold.hearth, doing: asleep with his back to the wall, asleep: true}
+  idle:
+    - looks at the door and then at his cup
+lio:
+  name: Lio Fenn
+  short: Lio
+  description: "A fiddle, a scarf and more hair than either. They hum while they talk, and it doesn't always match."
+  pronouns: they
+  role: fiddler
+  nouns: [fiddler, musician]
+  home: hold.hearth
+  dialogue: hold.lio
+  routine:
+    - {from: "10:00", at: hold.square, doing: playing to the well}
+    - {from: "18:00", at: hold.hearth, doing: playing the one about the lamp}
+    - {from: "00:00", at: hold.hearth, doing: asleep in the wood basket, asleep: true}
+  idle:
+    - plays nine notes, waits for a tenth, and shrugs
+jory:
+  name: Jory Ott
+  short: Jory
+  description: "Ten, or says so. Mud to the knee, and chilblains on the fingers of one hand only."
+  pronouns: he
+  role: boy
+  nouns: [boy, child]
+  home: hold.lane
+  dialogue: hold.jory
+  routine:
+    - {from: "07:30", at: hold.lane, doing: daring the goat}
+    - {from: "12:00", at: hold.kitchen, doing: eating somebody else's bread}
+    - {from: "13:00", at: hold.wall, doing: not ringing the bell}
+    - {from: "17:00", at: hold.lane, doing: losing to the goat}
+    - {from: "20:00", at: hold.kitchen, doing: asleep under the table, asleep: true}
+  idle:
+    - puts one hand in his armpit to warm it

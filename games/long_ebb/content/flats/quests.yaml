@@ -1,0 +1,16 @@
+lamp:
+  name: A Light to Walk By
+  summary: Edda has her lens. How bright it should burn is a harder question than it sounds.
+  stages:
+    choose:
+      journal: "A bright lamp will bring walkers home. It will also kill birds, and show Marn Holloway's people anyone who comes in quietly by night. Edda says it is your lens to give, so it's your say."
+      hint: "Kit Marrow could tell you who comes in by night. Talk to Edda when you have decided."
+      at: flats.stilt_house
+    bright:
+      journal: "It can be seen from the third marker. Nobody will be able to say they had nothing to walk to."
+      ending: bright
+      do: [{set: {name: lamp_low, to: false, on: world}}, {warm: {by: 20, npc: hill.fenn}}, {warm: {by: 15, npc: hill.reck}}, {warm: {by: -25, npc: wreck.kit}}, {pay: 8}]
+    low:
+      journal: "The lamp burns at a bead. Those who need the dark can still find the door, and Edda sits up on the bad nights."
+      ending: low
+      do: [{set: {name: lamp_low, on: world}}, {warm: {by: 35, npc: wreck.kit}}, {warm: {by: -10, npc: hill.fenn}}, {pay: 8}]

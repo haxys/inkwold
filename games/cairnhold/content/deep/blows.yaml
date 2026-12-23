@@ -1,0 +1,15 @@
+nip: {name: nip, tell: "opens at the front, sideways", hit: nip, force: 46}
+tumble: {name: tumble, tell: "tucks in every leg, and starts to rock", hit: roll into, force: 56, block: false}
+grind: {name: grinding, tell: "climbs on to your boots, and settles, and gets out its other teeth", hit: grind, force: 76, shove: true}
+smear: {name: smear, tell: draws back a long flat hand, hit: smother, force: 44}
+billow: {name: billowing, tell: "comes apart, and the room goes dark from the corners in", hit: choke, force: 54, block: false}
+draw: {name: drawing in, tell: "breathes in, and the red spark in it turns yellow, and then white", hit: burn, force: 54, shove: true, ember: true}
+knock: {name: knock, tell: draws back the hammer, hit: hammer, force: 64}
+rockfall: {name: rockfall, tell: "knocks on the roof, three times, and looks up", hit: bury, force: 82, block: false}
+wind: {name: great blow, tell: "stops, and something inside it winds, and winds, and winds", hit: flatten, force: 110, shove: true}
+
+# The Stoker
+shovel: {name: shovel, tell: "brings the shovel round behind it, flat side on", hit: flatten, force: 66}
+rake: {name: raking out, tell: "opens the door in its chest, and begins to rake", hit: scald, force: 62, block: false, wide: true, ember: true}
+tongs: {name: tongs, tell: "reaches for the long tongs, without looking", hit: pick up, force: 32, block: false, holds: 22, crush: 3}
+bellows: {name: bellows, tell: "breathes in, and every flame in the room leans towards it", hit: roast, force: 135, shove: true, shoves: 2, ember: true}

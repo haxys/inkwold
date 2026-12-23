@@ -1,0 +1,24 @@
+perrin:
+  name: Perrin Ash
+  short: Perrin
+  description: "Thirty or so, very thin and very cheerful, with burnt eyebrows. You can feel them from across the room, like a stove."
+  pronouns: they
+  role: first of the Lamplighters
+  nouns: [lamplighter, chief, ash]
+  home: lamps.loft
+  dialogue: lamps.perrin
+  idle:
+    - lights a taper with one finger, and looks round to see who noticed
+    - moves a pin a hair to the left
+tib:
+  name: Tib Arrow
+  short: Tib
+  description: Fifteen, green-fingered and black-fingered, with a watering can in one hand and a pair of pliers in the other.
+  pronouns: she
+  role: apprentice
+  nouns: [apprentice, girl, gardener]
+  home: lamps.glasshouse
+  dialogue: lamps.tib
+  idle:
+    - tells a tomato that it is doing very well
+    - "taps a lamp, and says “no, it's fine, take your time”"

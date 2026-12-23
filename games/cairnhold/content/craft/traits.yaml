@@ -1,0 +1,11 @@
+mending: {name: mending, summary: "It gives back {n} Health and clears venom.", restores: {health: 35}, worth: 16}
+breath: {name: breath, summary: "It gives back {n} Stamina.", restores: {stamina: 60}, worth: 10}
+kindling: {name: kindling, summary: "It gives back {n} Ember.", restores: {ember: 55}, worth: 16}
+stoneskin: {name: stoneskin, summary: "It adds {n} to your armour for a while.", lends: {armour: 12}, worth: 20}
+heavy_hand: {name: the heavy hand, summary: "Your blows land {n} in the hundred harder for a while.", lends: {arms: 25}, worth: 20}
+quiet: {name: quiet, summary: "It adds {n} to your stealth for a while.", lends: {stealth: 25}, worth: 18}
+deft_hands: {name: deft hands, summary: "What you forge comes out better for a while, as if you had {n} more Smithing.", lends: {craft: 8}, worth: 22}
+silver_tongue: {name: the silver tongue, summary: "Your prices are {n} in the hundred better for a while.", lends: {haggle: 8}, worth: 22}
+broad_back: {name: the broad back, summary: "You can carry {n} pounds more for a while.", lends: {capacity: 35}, minutes: 120, worth: 14}
+bane: {name: bane, summary: "It does {n} harm a second, for a few seconds.", harm: 4, seconds: 6, worth: 18}
+slow_rot: {name: slow rot, summary: "It does {n} harm a second, for a good while.", harm: 2, seconds: 18, worth: 24}

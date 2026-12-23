@@ -1,0 +1,194 @@
+# 'monitor' rooms have a speaker, so whatever goes out can be heard in them.
+
+lot:
+  name: Parking Lot
+  description:
+    - when: {not: {night_ended: signed off}}
+      text: >-
+        Rain, and one car, and it's yours. The station is a low brick building with a mast behind it, and the
+        red light at the top goes on and off as if it were thinking. A lit window shows you a chair with
+        nobody in it.
+    - when: {night_ended: signed off}
+      text: >-
+        It has stopped raining. The puddles have the sky in them, and it's a pale one. One car, and it's
+        yours. The station is a low brick building with a mast behind it, and the red light at the top is only
+        a light. In the window there's a chair with nobody in it, and that's all it is.
+  exits: {in: {to: station.lobby, label: the glass door}}
+  details:
+    mast, red light, light: Three hundred feet. On, off. You catch yourself breathing with it.
+    window, chair: There's a coat over the back of the chair. When you look again there isn't.
+    car:
+      - when: {not: {night_ended: signed off}}
+        text: You left the radio on. It's tuned here. It's playing nothing, quite loudly.
+      - when: {night_ended: signed off}
+        text: You left the radio on. It's tuned here. It's playing nothing, and it's only nothing.
+lobby:
+  name: Lobby
+  description: >-
+    A desk, a dead plant, a clock, and forty framed smiles. The log lies open on the desk with a pen on a
+    chain. A speaker over the door plays whatever is going out. Somebody has turned the volume knob off
+    and taken it away.
+  exits:
+    out: {to: station.lot, label: the lot}
+    north: {to: station.hall, label: the hall}
+  details:
+    log, book:
+      - when: {not: {night_ended: signed off}}
+        text: "Page after page of the same slot. JUNE: P. Doyle. JULY: P. Doyle, R. Voss. AUGUST: Voss. Voss. Then no name, but the IN box is filled in every night, and never the OUT."
+      - when: {night_ended: signed off}
+        text: "The OUT box is filled in. You turn back a page, and it's filled in there too, and on the page before, all the way to April 1961. It's the same handwriting every time. She made her sixes like that."
+      - "“Sign in” starts a shift."
+    plant: You water it from a paper cup. It has been dead for years, and you'll do it again tomorrow.
+    clock: It's right. You check it against your watch, and it's right again.
+    smiles, framed smiles: Forty hosts, forty haircuts. One frame has a paler square of wall in it.
+  tags: [indoors, monitor]
+hall:
+  name: The Hall
+  description:
+    - >-
+      Carpet on the floor and on the walls, so your footsteps stop when you do, or very slightly after. Doors
+      stand off it both ways. A photograph leans on the fire bucket,
+      face to the wall. The door at the end, going down, has a new lock.
+    - when: {signal: 45}
+      text: Someone is walking about in the studio. You can see the light change under the door.
+  exits:
+    south: {to: station.lobby, label: the lobby}
+    west: {to: station.studio, label: the studio}
+    east: {to: station.library, label: the record library}
+    north: {to: station.kitchen, label: the kitchen}
+    up: {to: station.newsroom, label: the newsroom}
+    down: {to: station.vault, label: the tape vault, when: {has: station.vault_key}, blocked: "Locked. There's a card on it: SEE OZZIE."}
+  details:
+    carpet, walls: Brown. It's there for the sound. It eats the ends of words.
+    doors: The studio's has a small square window, and a red bulb over it.
+    photograph, photo, picture: Propped on the fire bucket, face to the wall. You turn it round. A woman at a microphone, mid-laugh, with a pencil in her hair. MIDGE TANSEY, NIGHTS, 1954 TO. There's no second date.
+  tags: [indoors, monitor]
+studio:
+  name: The Studio
+  description:
+    - >-
+      One chair, two turntables, one microphone on a bent arm, and a board of dials that glow like a small
+      town from the air. The window looks out on the lot. The telephone has one line. A note is
+      taped between the turntables. The big needle in the
+      middle of the board is the only thing in the room that moves.
+    - when: {signal: 25}
+      text: The needle twitches when nobody's speaking. It has a rhythm to it. It's about the length of words.
+    - when: {signal: 60}
+      text: The chair is warm.
+  exits: {east: {to: station.hall, label: the hall}}
+  details:
+    needle, dials, board: "“Board” reads it for you. When it lies flat, that's dead air. It's not lying flat."
+    microphone: Heavy as a hammer. The mesh has lipstick on it, a colour they don't make.
+    turntables, turntable: "“Cue” a record, then “air” it. There's a note taped between them in ballpoint: KEEP TALKING. R.V."
+    note: "On the front, in ballpoint: KEEP TALKING. R.V. On the back, smaller: “or don't, if you want to hear her out. But not for long.”"
+    sound: "What's going out comes back through the monitor, half a breath late. “Board” says what it is."
+    window: You, and behind you the door, and that's all. You count the chairs in the reflection anyway.
+    telephone, phone, square button, button: Black, with a square button that lights. The cord has been chewed, by a person.
+  tags: [indoors, monitor]
+library:
+  name: Record Library
+  description: >-
+    Eleven thousand records, floor to ceiling, and the smell of cardboard. A ladder runs on a rail. A few
+    that get played at night have been left leaning along the bottom shelf by somebody who knew what they
+    were for.
+  exits: {west: {to: station.hall, label: the hall}}
+  details:
+    sound: Cardboard, settling. Over the door the monitor is playing whatever is on the air.
+    ladder, rail: It rolls about a foot by itself, and stops. The floor isn't level. That's all that is.
+    shelf, records: They've been put in an order. It isn't by name. You think it may be by who asks for them.
+  stock:
+    - {item: station.blue_hour, every: 20}
+    - {item: station.eighteen_wheels, every: 20}
+    - {item: station.very_small, every: 20}
+    - {item: station.carry_me, every: 20}
+    - {item: station.ashtabula, every: 20}
+    - {item: station.tin_roof, every: 20}
+    - {item: station.grange, every: 20}
+    - {item: station.hymns, every: 20}
+    - {item: station.no_label, every: 20}
+  tags: [indoors, monitor]
+newsroom:
+  name: Newsroom
+  description:
+    - >-
+      Three desks and one typewriter with a cover on it like a birdcage. The teletype stands in the corner
+      under a paper drape and hums to itself, waiting for something to happen somewhere.
+    - when: {flag: read_harrow_dam}
+      text: You've stopped standing with your back to the teletype.
+  exits: {down: {to: station.hall, label: the hall}}
+  details:
+    teletype: "“Wire” reads what has come in. “Broadcast” reads it out, once you're back at the board."
+    desks, typewriter: You lift the cover. There's a sheet in it. IF YOU ARE BELOW THE MI
+    drape, paper drape: The paper is the old sort. The plant that made it was by the river.
+  tags: [indoors, monitor, wire]
+kitchen:
+  name: Kitchen
+  description: >-
+    A strip light, a table, and a coffee pot that has never been washed because everyone thinks somebody
+    else is proud of that. A back door gives on the yard. The calendar is this year's. The one under it isn't.
+  exits:
+    south: {to: station.hall, label: the hall}
+    out: {to: station.yard, label: the back door}
+  details:
+    sound: The strip light, and the pot ticking. The monitor on the shelf has whatever is going out.
+    calendar: "You lift the page. April 1961. The eleventh is ringed: LOU'S BIRTHDAY, CAKE."
+    pot, coffee pot: Black, hot, and patient. You could pour a cup.
+  actions:
+    pour:
+      label: Pour a coffee
+      aliases: [fill, make]
+      when: [{not: {has: station.coffee}}]
+      do: [{give: station.coffee}, {tell: It comes out in one piece.}]
+      otherwise: [{tell: You've got one. Two would be a decision.}]
+  tags: [indoors, monitor]
+vault:
+  name: Tape Vault
+  description: >-
+    Down here it is dry, and there's no speaker, and the quiet is so complete that you can hear your own
+    head. Shelves of flat tins, each with a date. The tins stop in April 1961 and start again in June. One
+    tin sits by itself on the floor in the gap.
+  exits: {up: {to: station.hall, label: the hall}}
+  details:
+    sound: Your own blood. Nothing that goes out can be heard down here.
+    tins, shelves, gap: "Every night for seven years, 1954 to '61. She'd written on each of them. FUNNY. FOG. RUTH'S BIRTHDAY. NOTHING HAPPENED, LOVELY."
+    line, water line, wall: A brown line runs round the walls at the height of your chin. It's perfectly level.
+  stock: [{item: station.reel, every: 30}]
+  tags: [indoors]
+yard:
+  name: The Yard
+  description: >-
+    Rain on gravel. The mast goes up out of a cage into the dark, and its wires sing. A block hut at its
+    foot has a yellow window. From here you can see all the lights of Harrow, down by the river, and there
+    aren't very many of them on.
+  exits:
+    in: {to: station.kitchen, label: the kitchen}
+    west: {to: station.transmitter, label: the hut}
+  details:
+    sound: Rain. The mast wires, on one note. Then the same note, a very little lower, as if it had breathed.
+    lights, harrow, river: Eleven. You find you've counted them. Somebody up with a baby. Somebody up without one.
+    mast, cage, wires: "It isn't the wind. You put your hand near the cage and all the hairs on it stand up and lean the same way."
+transmitter:
+  name: Transmitter Hut
+  description:
+    - >-
+      It's warm, and everything hums on one note. The transmitter takes up a wall: glass valves as big as
+      jars, each with a little sunset in it. There is an armchair. Beside the armchair, at the height of a
+      hand, is a breaker with a red handle.
+    - when: {signal: 50}
+      text: The valves are dimming and brightening, unevenly. It takes you a while to see it's in time with speech.
+  exits: {out: {to: station.yard, label: the yard}}
+  details:
+    breaker, red handle, handle: "The paint has worn off in the shape of one grip. Underneath, scratched with a nail: 4.51 A.M. Throwing it would take the station off the air, and whatever is on it."
+    sound: One note. If you listen for long enough it has consonants in it.
+    valves: You see faces in them. Everybody does. It's only that they're always the same one.
+  actions:
+    throw:
+      label: Throw the breaker
+      aliases: [pull]
+      show: [{on_shift: {}}]
+      when: [{on_shift: {after: 60}}]
+      do:
+        - announce: "{name} takes hold of the red handle, where it's worn, and pulls. All the little sunsets go down together."
+        - {end_night: cut}
+      otherwise: [{tell: "Your hand's on it. You haven't been here an hour. You take your hand off."}]
+  tags: [indoors, monitor]

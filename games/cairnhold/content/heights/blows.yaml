@@ -1,0 +1,12 @@
+swing: {name: swing, tell: draws back an arm like a gate, hit: club, force: 56}
+stamp: {name: stamp, tell: lifts one foot over you, hit: stamp on, force: 78, block: false}
+grind: {name: crushing, tell: "locks its hands together over its head, and every joint in it grinds", hit: crush, force: 100, shove: true}
+snap: {name: snap, tell: drops its shoulders and shows every tooth, hit: snap at, force: 40}
+pounce: {name: pounce, tell: vanishes into the snow in front of you, hit: burst out at, force: 50, block: false}
+bay: {name: baying, tell: throws back its head and the cold begins to gather in its throat, hit: chill, force: 70, shove: true}
+clutch: {name: clutch, tell: holds out both sleeves, hit: clutch, force: 46}
+breath: {name: breath, tell: breathes in all the mist in the hall, hit: frost, force: 56, block: false}
+plea: {name: plea, tell: "opens its mouth to ask you something, and goes on opening it", hit: drain, force: 76, shove: true}
+sweep: {name: sweep, tell: drags a rusted blade back across the floor, hit: cut, force: 60}
+fall: {name: icefall, tell: "looks up, and so do you, and all the icicles are pointing down", hit: bury, force: 78, block: false}
+toll: {name: tolling, tell: "takes hold of the bell in its chest, and begins to swing it", hit: deafen, force: 105, shove: true}

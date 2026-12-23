@@ -1,0 +1,21 @@
+wool:
+  name: The Other Side of the Hill
+  summary: There are people on the moor who have sheep and no bread, and others who have neither.
+  lead: If you ever get past the Cold House, go east. There is smoke on the moor, and somebody must be making it.
+  stages:
+    choose:
+      journal: >-
+        Ysolt Varr's people used to trade over the pass. Then the cold came, and nobody did. They have wool to the roof and nothing to eat but sheep. East of them are the reavers, who have nothing to eat but Ysolt's sheep. The reavers are led by a
+        woman who used to live three doors down.
+      hint: The captain sleeps in the far beacon, north of the reavers' camp. If she were gone, they would scatter. Or there is Corvin Hale, on the square in Cairnhold, who has never in his life heard of cheap wool and kept quiet.
+      advance:
+        - {when: {flag: wool_deal}, to: deal}
+        - {when: {flag: wool_driven}, to: driven}
+    deal:
+      journal: Corvin's cart goes up to the moor with bread, and comes back with wool. Somebody has to drive it past the reavers, so Corvin hired the reavers. He says that he has never had such reliable people. He says that it is probably the soup.
+      ending: bread for wool
+      do: [{pay: 80}, {give: moor.cloak}, {warm: {npc: moor.ysolt, by: 30}}, {practise: {skill: craft.trade, amount: 40}}]
+    driven:
+      journal: The reavers have no captain. Some went north, and some just went. Ysolt sleeps through the night. She has put a small wooden horse on the shelf over the stove, and she hasn't said where she found it.
+      ending: driven off
+      do: [{pay: 140}, {give: moor.cloak}, {practise: {skill: ways.arms, amount: 40}}]

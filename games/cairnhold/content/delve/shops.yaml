@@ -1,0 +1,6 @@
+stores:
+  name: The Delvers' stores
+  keeper: delve.anders
+  sells: {craft.iron_ore: 20, craft.iron_bar: 12, craft.steel_bar: 4, craft.charcoal: 20, craft.ash_pole: 12, deep.shell: 4, craft.leather: 6, craft.star_ore: 1, craft.porters_vest: 1}
+  buys: [weapon, armour, material, metal, wood, hide]
+  silver: 450

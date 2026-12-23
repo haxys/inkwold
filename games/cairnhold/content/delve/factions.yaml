@@ -1,0 +1,12 @@
+delvers:
+  name: the Delvers
+  summary: They mean to open the mountain again, and do it properly this time, so that nobody is left behind a door.
+  lead: They have moved into the Counting Room, north of the long gallery in the Old Mine. You can hear them arguing about timber.
+  order: 40
+  ranks:
+    - {name: Carrier, at: 0, says: "They trust you with the heavy end.", lends: {capacity: 10}}
+    - {name: Propman, at: 60, says: "You can use the Delvers' own forge.", lends: {capacity: 15, craft: 2}}
+    - {name: Hewer, at: 150, says: "They will listen to you about what matters.", lends: {capacity: 20, craft: 4, health: 10}}
+    - {name: Overman, at: 300, says: "Anders has a pick put by for you.", lends: {capacity: 30, craft: 6, health: 20}}
+    - {name: Warden of the Line, at: 500, says: "When you put your hand up, everybody stops.", lends: {capacity: 40, craft: 8, health: 30, armour: 4}}
+  rivals: {lamps.lamps: 40}

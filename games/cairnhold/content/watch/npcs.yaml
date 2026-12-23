@@ -1,0 +1,24 @@
+stroud:
+  name: Captain Berrin Stroud
+  short: Captain Stroud
+  description: Long, tidy and tired, with ink on one glove. They stand up when anybody comes in, and it seems to be a habit and not a compliment.
+  pronouns: they
+  role: captain of the Watch
+  nouns: [captain, officer, berrin]
+  home: watch.house
+  dialogue: watch.stroud
+  idle:
+    - straightens the picture of the horse
+    - "looks at the list, and writes “B. Stroud” in a gap"
+nan:
+  name: Nan Tully
+  short: Nan
+  description: Sixty, broad and one-armed. The empty sleeve is pinned up with a medal. She uses it as a pin.
+  pronouns: she
+  role: keeper of the store
+  nouns: [storekeeper, quartermaster, woman]
+  home: watch.store
+  dialogue: watch.nan
+  idle:
+    - refolds something that was folded
+    - bites a thread, and nods at it

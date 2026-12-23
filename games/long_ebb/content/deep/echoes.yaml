@@ -1,0 +1,13 @@
+last_night:
+  room: deep.gate_floor
+  title: The only thing it remembers
+  when: forty years ago
+  scene:
+    - Men in new coats stand here with lamps, dry-shod, very pleased. One has a watch open. A plan is held up against the wall by four people.
+    - "“An hour, for the trial,” says the one with the watch. “Nine ships in the roads. We'll have it open again before they've missed it.”"
+    - "“And if we didn't?” says another. He is looking at the plan, at all that land. Nobody speaks. You can see each of them doing the same sum."
+    - "Far above a boy's voice shouts that the wheel has run away with him. The leaves come together. It is not a loud sound."
+    - "The man with the watch closes it. “Well,” he says. “Let us say the sea went out.”"
+  act: common.shut_out_the_sea
+  who: lowtown.perrin
+  what: the sea

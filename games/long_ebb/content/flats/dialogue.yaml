@@ -1,0 +1,81 @@
+edda:
+  start:
+    - {when: {has: works.tide_lens}, go: lens}
+    - {when: flooded, go: wet}
+    - {go: hello}
+  nodes:
+    hello:
+      say: Come up, come up. Boots off. You're heavier than the last one. ...No, he's gone, he's all right.
+      options:
+        - {text: "Aren't you lonely?", go: lonely}
+        - {text: "How long have I got out there?", go: long}
+        - {text: "Have you got a light I could take?", when: {not: {has: common.lantern}}, go: light}
+        - {text: "Just catching my breath."}
+    wet:
+      say: You'll be here a while. Everyone's a guest at high water. There's a blanket. What's the matter, didn't you believe it?
+      options:
+        - {text: "I read the board.", go: board}
+        - {text: "How long till it drops?", go: long}
+        - {text: "Thank you for the floor."}
+    board:
+      say: Ah. The board. I had a man here who'd read the board. I could hear him from this window. I rang the pan. I couldn't get down the ladder, it was over the ladder. ...Have a biscuit.
+      do: [{set: heard_of_reck}]
+    lonely:
+      say: There's the birds, now. There were none at all when I came, and it was peaceful. And Fenn waves. ...I do go on. You see? You asked, and I went on.
+    long:
+      say: Not what they tell you. Six and three quarter hours from drain to flood, and I've counted it every day for a year. I painted it on the leg, and the weed grew over it.
+      do: [{set: edda_on_tide}]
+    light:
+      say: Take the old storm lantern, it was his that left it. Bring it back if you come back.
+      do: [{give: common.lantern}, {warm: 5}]
+    lens:
+      say: Oh! That's never for me. Oh, look at it. Look at everything in it.
+      options:
+        - {text: "Light it as bright as it goes.", do: [{begin: flats.lamp}, {take: works.tide_lens}, {advance: {quest: flats.lamp, stage: bright}}], go: bright}
+        - {text: "Why would anyone want it dim?", do: [{begin: flats.lamp}], go: dim}
+        - {text: "I'll hold on to it for the moment."}
+    dim:
+      say: >-
+        Birds fly at a bright one. Forty in a night, once. And there's folk who come in over the flats
+        after dark, with no papers, and no wish to be on Oda's list. They steer by my old crack. If it's
+        bright, Marn's people can see them coming. But a bright one can be seen from the third marker, and
+        a man could walk to it.
+      options:
+        - {text: "Bright. For whoever's walking.", do: [{take: works.tide_lens}, {advance: {quest: flats.lamp, stage: bright}}], go: bright}
+        - {text: "Keep it low. They need the dark more.", do: [{take: works.tide_lens}, {advance: {quest: flats.lamp, stage: low}}], go: low}
+        - {text: "I need to think."}
+    bright:
+      say: There! There, look, you can see the town's windows wink. They're winking back. ...I'll put netting up, for the birds. Perrin'll have some.
+    low:
+      say: A bead, then. Just so. Whoever needs it will know it's there. And I shall sit up on the bad nights and turn it up myself. I sit up anyway.
+  topics:
+    - words: [lens, light, lamp, glass]
+      say: She's been burning behind a cracked eye since the winter. Ivo Sand says he'll make me another when he has the sand for it.
+    - words: [hum, sound, sill, noise]
+      say: It used to be a purr. This year it's more of a cough.
+    - words: [reck, tobias, whistle]
+      say: He left it on the stone. I went out for it after. Would you give it to her? I never could think how you'd start.
+      do: [{if: {when: {not: {flag: has_whistle}}, then: [{give: flats.tin_whistle}, {set: has_whistle}]}}]
+    - words: [sunniva]
+      say: Best eyes on the flats. They've put them in a cupboard.
+  unknown: I'd not know. Nobody tells me. Well, everything tells me, but it's all about water.
+ruan:
+  start: hello
+  nodes:
+    hello:
+      say: Step where I step. What?
+      options:
+        - {text: "How do you know when to stop?", go: stop}
+        - {text: "Seen any old paper out here?", go: paper}
+        - {text: "Nothing."}
+    stop:
+      say: Mussels shut. All at once. You hear it, like a crowd going quiet. Then I've ten minutes, and I use five.
+    paper:
+      say: All the time. That ship leaks it. There's a page been stuck in the beds since Tuesday, and I've seen the cat with another. The rest'll be down where the engines are, that's where everything ends up.
+      do: [{begin: wreck.last_log}]
+  topics:
+    - words: [kelp, sand, sack]
+      say: Mussels to Hob, sand and weed to Ivo. If I'm late, Lowtown has no broth. I'm never late. The sea's been early.
+    - words: [reck, tobias]
+      say: Saw the bucket. Filled it again. Seemed rude not to.
+  unknown: Mussels, I know.

@@ -1,0 +1,2 @@
+star: {name: some star iron, room: heights.starfall, item: craft.star_ore, verb: dig, holds: 3, every: 60, seconds: 6}
+frostwort: {name: some frostwort, room: heights.shrine, item: craft.frostwort, verb: pick, holds: 4, every: 25, seconds: 2}

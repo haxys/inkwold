@@ -1,0 +1,60 @@
+boar:
+  name: old boar
+  nouns: [pig, beast]
+  description: Shoulders first, and everything else following. One tusk is broken and it blames you.
+  pronouns: it
+  many: true
+  home: wood.wallow
+spinner:
+  name: pale spinner
+  nouns: [spider]
+  description: The size of a sheepdog, and all of it knees. It is the colour of the web, until it moves.
+  pronouns: it
+  many: true
+  home: wood.dell
+thief:
+  name: masked thief
+  plural: masked thieves
+  nouns: [bandit, robber]
+  description: A scarf, a hood and a pair of tired eyes. The knife is the only thing that looks well cared for.
+  pronouns: they
+  many: true
+  home: wood.camp
+sef:
+  name: Old Sef
+  short: Sef
+  description: "Black from hat to boots, with two very clean circles for eyes. He has been awake for some time. Years, possibly."
+  pronouns: he
+  role: charcoal burner
+  nouns: [burner]
+  home: wood.clamp
+  dialogue: wood.sef
+  routine:
+    - {from: "00:00", at: wood.clamp, doing: watching the clamp smoke}
+    - {from: "12:00", at: wood.path, doing: gathering sticks and disapproving of them}
+    - {from: "14:00", at: wood.clamp, doing: watching the clamp smoke}
+  idle:
+    - pats the clamp like the side of a cow
+    - counts the hens and gets a different number
+rusk:
+  name: Rusk Hollin
+  short: Rusk
+  description: "Long, weathered and still. You have been looking at them for some time before you notice that you have."
+  pronouns: they
+  role: hunter
+  nouns: [hunter]
+  home: wood.hut
+  dialogue: wood.rusk
+  routine:
+    - {from: "05:00", at: wood.edge, doing: standing so still that a wren has landed on them}
+    - {from: "10:00", at: wood.hut, doing: scraping a skin}
+    - {from: "22:00", at: wood.hut, doing: asleep with their boots on, asleep: true}
+  idle:
+    - turns their head to something you can't hear
+sow:
+  name: thornback sow
+  nouns: [boar, pig, bank]
+  description: She is as high as a hay cart, and small trees have rooted in the mud along her back. There are arrows in there too, from more than one century. She has never needed to start anything.
+  pronouns: she
+  many: true
+  home: wood.hollow

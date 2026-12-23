@@ -1,0 +1,186 @@
+gudrun:
+  start:
+    - {when: {quest: {quest: delve.props, stage: say}}, go: props}
+    - {when: [{quest: {quest: delve.tally, stage: say}}, {has: delve.board}], go: board}
+    - {when: {member: delve.delvers}, go: ours}
+    - {when: [{quest_done: delve.props}, {standing: {faction: delve.delvers, at_least: 30}}], go: offer}
+    - {when: {not: {standing: {faction: delve.delvers, at_least: -40}}}, go: cold}
+    - {when: {quest: delve.props}, go: during}
+    - {go: hello}
+  nodes:
+    hello:
+      say: Watch your head. No, it's fine, I just say it. Are you here to dig? Everyone wants to dig.
+      options:
+        - text: Who are you people?
+          go: who
+        - text: What should I want to do?
+          go: props_ask
+        - text: Is there any work going?
+          do: [{offer_work: {}}]
+        - text: I'm only sheltering.
+    who:
+      say: >-
+        Delvers. Our people were here before the Hearth had a roof. Then the mine shut, and we were farmers for seventy years, and we were terrible at it. There's iron down there, and silver, and Ember in the rock like fat in a ham. We'll have it
+        out. Slowly. With everybody who goes in coming out again.
+      options:
+        - text: Where do I start?
+          go: props_ask
+        - text: The Lamplighters say that you shouldn't touch the Ember.
+          go: lamps
+        - text: I'll leave you to it.
+    lamps:
+      say: They would. They've never been cold. They glow. Ember in a rock keeps a rock warm. Out of it, it keeps a baby warm. You tell me which one complains.
+      options:
+        - text: Where do I start?
+          go: props_ask
+        - text: I'll leave you to it.
+    props_ask:
+      say: You start with props. Two in the gallery, two in the flooded level, two in the glow. Good ash, cut long, and knocked in tight. If they hold, I'll know something about you. If they don't, so will you.
+      options:
+        - text: I'll do it.
+          when: {not: {quest: delve.props}}
+          do: [{begin: delve.props}]
+          go: go
+        - text: Later, maybe.
+    go:
+      say: The meadow, for the ash. Measure it. Then measure it again, and be surprised.
+    during:
+      say: Six props. I've been listening, and I've not heard six.
+      options:
+        - text: Where do they go?
+          go: props_ask
+        - text: Is there any work going?
+          do: [{offer_work: {}}]
+        - text: They're coming.
+    props:
+      say: I went round with a hammer while you were on the stairs. Do you want to know, or do you know?
+      options:
+        - text: They're good.
+          do: [{set: props_told}]
+          go: offer
+        - text: Tell me.
+          do: [{set: props_told}]
+          go: offer
+    offer:
+      say: They'll hold. There's a hook on that board with nothing on it, and it could be yours. You'd be a Delver. You can't be a Lamplighter too. They'd make you apologise to the coal.
+      options:
+        - text: I'd like that.
+          do: [{join_faction: delve.delvers}]
+          go: welcome
+        - text: Is there any work going?
+          do: [{offer_work: {}}]
+        - text: Not yet.
+    welcome:
+      say: Tag goes on when you go in. Tag comes off when you come out. That's the whole of it. All the rest of it is only digging.
+    cold:
+      say: You've been up at the tower, haven't you? Telling them where we are. You can carry something, if you're sorry. I'll believe it when it's heavy.
+      options:
+        - text: I'll carry something.
+          do: [{offer_work: {}}]
+        - text: I'm not sorry.
+    ours:
+      say:
+        - {when: {member: {faction: delve.delvers, rank: 5}}, text: "Everybody stop! No, it's all right. Go on. I just like to see them do it when you come in."}
+        - {when: {member: {faction: delve.delvers, rank: 3}}, text: "There you are. Come and look at this line, and tell me that I'm wrong."}
+        - {when: {not: {member: {faction: delve.delvers, rank: 3}}}, text: "Tag. Hook. Good."}
+      options:
+        - text: Is there any work going?
+          do: [{offer_work: {}}]
+        - text: Why did the mine shut?
+          about: [mine, thirty-one, shut, grandfather, names]
+          when: {not: {quest: delve.tally}}
+          go: shut
+        - text: I've found what the fire sits on.
+          about: [seat, fire, deep]
+          when: {quest: {quest: deep.seat, stage: choose}}
+          go: seat
+        - text: Just checking the roof.
+    shut:
+      say: >-
+        “Fall of rock. Thirty-one.” That's the book. My grandfather was overman. He came up, and he never told us a thing, and he took every door in the house off its hinges. You don't do that for a rock. There's a road under the flooded level. If there's
+        a true book, it's down there. I ought to go. I've got as far as my coat.
+      options:
+        - text: I'll go and look.
+          do: [{begin: delve.tally}]
+          go: look
+        - text: Perhaps he didn't want you to know.
+          go: perhaps
+    perhaps:
+      say: He didn't. But I'm about to send forty people down the same hole, and I would like to know what's in it.
+      options:
+        - text: I'll go and look.
+          do: [{begin: delve.tally}]
+          go: look
+        - text: Another day.
+    look:
+      say: Bring me whatever there is. I don't want it made nice.
+    board:
+      say: Is that... they had a board. Of course they had a board. That's Lund. That's both the Askes. What's on the back? You're holding it as if there was something on the back.
+      options:
+        - text: Read it. You asked for it not to be made nice.
+          do: [{take: delve.board}, {set: tally_read}]
+          go: read
+        - text: "(Rub out the chalk with your sleeve.) Nothing. It was too wet to read."
+          do: [{take: delve.board}, {set: tally_hidden}]
+          go: hidden
+        - text: Give me a moment with it.
+    read:
+      say: “They were alive. I could hear them.” ...He used to stand in the yard, in the rain. We thought that he liked the rain. Anders! Get everybody. Get a chair.
+    hidden:
+      say: Ah, well. It would be. It's good to have the names. ...Thank you. Thank you. He was a good man, you know. I never doubted that. I only wondered.
+    seat:
+      say:
+        - How big? No, show me with your hands. And it's been keeping that hearth in all this time, and we've been burning our furniture. You wouldn't dig it. God, no. You'd take what falls off the edge. A tray a week, and a white line that nobody crosses. That's forty houses warm.
+        - {when: {member: {faction: delve.delvers, rank: 3}}, text: "You know how to mark out a working. I'd trust you to put the line where it ought to be, and not where we'd like it."}
+        - {when: {not: {member: {faction: delve.delvers, rank: 3}}}, text: "I wouldn't send a Propman to mark that out. Make Hewer, and we'll talk."}
+  topics:
+    - words: [hoist, way, across, contest]
+      say:
+        - {when: {holds: {contest: hold.lines, faction: delve.delvers}}, text: "It runs. Four hundred feet, and it stops level. I went down in it with an egg. You can have the egg."}
+        - {when: {holds: {contest: hold.lines, faction: lamps.lamps}}, text: "They have hung lamps on a hill. The first good wind will have them. We still have most of a hoist. We're short of hands, and rope."}
+        - {when: {not: {any: [{holds: {contest: hold.lines, faction: delve.delvers}}, {holds: {contest: hold.lines, faction: lamps.lamps}}]}}, text: "There's a shaft under the Smithy that goes straight down to the old road. It wants a cage, and rope, and about ten more jobs doing right."}
+    - words: [lamplighters, lamps, perrin, tower]
+      say: They think it's a gift. It's a mineral.
+    - words: [dace, silver]
+      say: Dace knows more about that hill than all of us. I asked them to come in with us. They said that they were already in.
+    - words: [brand]
+      say: He carried timber for us on Tuesday. He put it down outside the board. But he carried it.
+    - words: [props, timber, roof]
+      say: A prop doesn't hold the mountain up. It tells you when the mountain has changed its mind.
+  unknown: That's not in my book.
+anders:
+  start: hello
+  nodes:
+    hello:
+      say: Sorry. Hello. Sorry. One moment. If I let go of it now, I'll never find it.
+      options:
+        - text: Is there anything put by for me?
+          go: issue
+        - text: What are you making?
+          go: hinge
+        - text: What's in the stores?
+          go: stores
+    issue:
+      say: There might be. Gudrun writes it down for me.
+      do:
+        - if:
+            when: [{member: {faction: delve.delvers, rank: 2}}, {not: {flag: delve_apron}}]
+            then: [{set: delve_apron}, {give: delve.apron}, {say: "This is an apron. I let the big pocket out a bit. You always want more lunch than you think."}]
+        - if:
+            when: [{member: {faction: delve.delvers, rank: 4}}, {not: {flag: delve_pick}}]
+            then: [{set: delve_pick}, {give: delve.pick}, {say: "And that's an Overman's pick. I did the handle to your hand. I looked at your hand. I hope that's all right."}]
+            else:
+              - if:
+                  when: {flag: delve_pick}
+                  then: [{say: "That's all that it says. Sorry."}]
+                  else: [{say: "I'm doing you a pick as well. It's for when you're an Overman. I'm still thinking about the handle."}]
+    hinge:
+      say: Nothing. A hinge. It's for a very small door. It's for my sister's... it's structural.
+    stores:
+      say: “Wares.” It's mostly heavy. You can use the forge, too, if you don't mind me not talking.
+  topics:
+    - words: [lund, grandfather, names]
+      say: Peder Lund. We had his other boots. They fit me when I was nine.
+    - words: [forge, anvil]
+      say: It's the actual mountain. I say sorry to it, before I start.
+  unknown: Oh. I don't know. Sorry.

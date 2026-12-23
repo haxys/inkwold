@@ -1,0 +1,114 @@
+# The first ten minutes. Each room here teaches one thing by needing it.
+
+tailgate:
+  name: Tail of the Salt Cart
+  at: [0, -5]
+  description:
+    - >-
+      The cart has stopped. You are sitting among empty salt bags with your legs over the
+      tailboard, and below you, where the map in your pocket shows a harbour, there is a town.
+    - when: [{any: [{quest: {quest: landing.first_day, stage: arrive}}, {quest: {quest: landing.first_day, stage: weigh}}]}, {not: {has: landing.crate}}]
+      text: A crate marked OPEN AT ONCE rides beside you. The carter is looking at it, then at you.
+  exits:
+    down: {to: landing.roadhead, label: off the cart}
+  details:
+    map, map in your pocket: >-
+      Printed forty-one years ago. SILL HARBOUR, soundings in fathoms. The place where the
+      roofs are is marked nine.
+    salt bags, empty salt bags, bags: Going home light. They will leave again heavy.
+    town, roofs: >-
+      Tarred roofs, a tall lean ship that nobody has moved, and past them a bright flat floor
+      going out to a line that might be water.
+  stock: [{item: landing.crate, always: true}]
+roadhead:
+  name: Roadhead
+  description:
+    - >-
+      The inland road ends at a row of iron bollards, each worn to a waist by ropes. There has
+      been nothing to tie up to them since before you were born. Carts turn round here now.
+    - when: {time: {after: "20:00", before: "06:00"}}
+      text: Someone has hung a lamp on the middle bollard, and moths have found it.
+    - when: {flag: {name: course, is: road, on: world}}
+      text: More carts than you can count stand nose to tail, facing inland.
+  exits:
+    up: {to: landing.tailgate, label: the salt cart}
+    south: landing.weighhouse
+    east: landing.bunkhouse
+    west: landing.overlook
+  details:
+    bollards, iron bollards, bollard: >-
+      Cast with the Company's closed gate. Sill people touch the end one for luck and will not
+      tell you why.
+weighhouse:
+  name: Weighhouse
+  description:
+    - >-
+      Everything that enters Sill is weighed here, and everyone is written down. A beam scale
+      hangs from the roof with a pan big enough for a calf. Behind a counter, ledgers fill the
+      wall from floor to rafters.
+    - when: {sense: eye}
+      text: The beam's shadow has worn a pale stripe in the floor. This room has not moved in a long time.
+  exits:
+    north: landing.roadhead
+    south: landing.causeway
+  details:
+    scale, beam scale, pan: Honest to a quarter ounce. People come from the market to check it.
+    ledgers, ledger, wall: >-
+      Forty spines, one for each year. The first is labelled YEAR ONE OF THE DRY.
+  stock: [landing.day_board]
+  tags: [indoors]
+bunkhouse:
+  name: Bunkhouse
+  description: >-
+    Twelve bunks from twelve different ships, bolted to the walls at slightly different angles
+    so that nobody's dreams match. Newcomers may stay a month. Someone has scratched a tally of
+    forty days and, under it, "sorry".
+  exits: {west: landing.roadhead}
+  details:
+    bunks, bunk: The best one was a purser's. It has a rail to stop you rolling out in a swell.
+    tally: The handwriting improves as it goes on. They must have been practising for something.
+  tags: [indoors]
+  actions:
+    sleep:
+      label: Lie down a while
+      aliases: [rest, "lie down"]
+      do: [{tell: {text: "You lie down in the purser's bunk and listen. Under the wind there is a sound like breathing, twice a day in and twice a day out.", tone: story}}]
+overlook:
+  name: The Old Sea Wall
+  description:
+    - >-
+      You can walk along the top of the old sea wall and look down thirty feet at vegetable
+      plots. The whole seabed is laid out from here like something on a table: Lowtown under its
+      smoke, the white squares of the salt pans, the ship.
+    - when: flooded
+      text: Beyond the Low Gate the flats are gone. There is just sky down there, moving.
+    - when: {not: flooded}
+      text: Beyond the Low Gate the flats run out silver for miles, with a line of marker posts to follow.
+  exits: {east: landing.roadhead}
+  details:
+    ship, tall lean ship: >-
+      The Constance. She settled over on one side the night the water left, and people moved in
+      on the slant.
+    marker posts, posts, markers: Three tall ones, then nothing you would want to walk to without a guide.
+    vegetable plots, plots: Cabbages, mostly. Salt makes them sweet.
+  actions:
+    watch:
+      label: Watch the water
+      aliases: [wait]
+      do: [{tell: {text: "You watch until you are sure. It is not your imagination. The bright line is not where it was.", tone: story}}, {set: watched_the_line}]
+causeway:
+  name: Causeway
+  description:
+    - >-
+      A stone ramp built for unloading ships goes down and down between green walls. Halfway,
+      a line of old barnacles stands well above your head.
+    - when: {flag: {name: sea_rise, on: world, at_least: 1}}
+      text: A little below the old barnacles there are new ones, small and white, about knee high.
+  exits:
+    north: landing.weighhouse
+    south: lowtown.market
+  details:
+    barnacles, old barnacles, line of old barnacles: That was high water. You are standing under where the sea was.
+    new ones, new barnacles: They are alive. You can hear them, if you get close, closing.
+    walls, green walls: The green is only at the bottom, and it is wet.
+  tags: [mid]

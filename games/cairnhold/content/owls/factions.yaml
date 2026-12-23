@@ -1,0 +1,12 @@
+owls:
+  name: the Owls
+  summary: They carry what people need and the law would rather they did without. They think a locked door is a question.
+  lead: They keep out of sight. In the reed beds on Lorn Mere, past the fen, somebody has cut an eye in a post.
+  order: 30
+  ranks:
+    - {name: Fledgling, at: 0, says: "They leave a lamp in the window for you.", lends: {stealth: 4}}
+    - {name: Barn Owl, at: 60, says: "You can go up to the loft, where Dot keeps the good things.", lends: {stealth: 8, haggle: 2}}
+    - {name: Brown Owl, at: 150, says: "They will listen to you about what matters.", lends: {stealth: 12, haggle: 4}}
+    - {name: Grey Owl, at: 300, says: "Dot has a knife put by for you.", lends: {stealth: 16, haggle: 5, stamina: 15}}
+    - {name: Great Owl, at: 500, says: "Doors that you have never seen are left on the latch.", lends: {stealth: 20, haggle: 7, stamina: 25}}
+  rivals: {watch.watch: 40}

@@ -1,0 +1,20 @@
+samphire:
+  name: bunch of red samphire
+  plural: bunches of red samphire
+  nouns: [samphire, red samphire, plant]
+  description: Fat jointed stems, red as a scraped knee. It smells of iron and lemons.
+  tags: [keepsake]
+flood_blanket:
+  name: flood blanket
+  nouns: [blanket]
+  description: Tarred on one side and wool on the other. EDDA'S, BRING BACK, it says. The house has about nine left of forty.
+  bulk: 2
+tin_whistle:
+  name: tin whistle
+  nouns: [whistle]
+  description: It was in the mud for three years, and it still blows. It only seems to want to play nine notes.
+  tags: [keepsake]
+  actions:
+    play:
+      aliases: [blow]
+      do: [{announce: "{name} plays nine notes on a tin whistle, going up at the end like a question."}, {if: {when: {present: hill.reck}, then: [{emote: {npc: hill.reck, text: "puts down what she is holding, and whistles the tenth."}}, {warm: {npc: hill.reck, by: 5}}]}}]

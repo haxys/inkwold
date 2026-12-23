@@ -1,0 +1,38 @@
+fair_price:
+  title: Fair price
+  text: No ware sells above {number} percent.
+  measure: cap
+  low: 100
+  usual: 120
+  high: 200
+  interests: {poor: 40, trader: -30}
+  steeper: {poor: -1}
+wall_levy:
+  title: Wall levy
+  text: "{number} percent on every sale."
+  measure: levy
+  low: 5
+  usual: 10
+  high: 50
+  interests: {poor: -30}
+  sways: [{act: common.stole, weight: 80}]
+one_loaf:
+  title: One loaf
+  text: "{number} a day."
+  measure: ration
+  low: 1
+  usual: 1
+  high: 5
+  interests: {poor: 40}
+finders:
+  title: Finders pay
+  text: Nothing leaves the flats.
+  interests: {poor: 40}
+  breaches:
+    - {on: taken, when: [{at: {room: quay.flat}}], deed: common.flouted}
+closed_mill:
+  title: Closed mill
+  text: Nobody goes to the mill.
+  interests: {poor: 40}
+  bars:
+    - {action: move, when: [{at: {room: quay.square}}], say: The compact closes the roads.}

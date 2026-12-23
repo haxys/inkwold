@@ -1,0 +1,15 @@
+whip: {name: lash, tell: bends right back until its top touches the ground, hit: lash, force: 32}
+scatter: {name: scattering, tell: comes apart at the knot and stands all round you, hit: close on, force: 38, block: false}
+wind: {name: tightening, tell: "lays one long leaf round your ankle, and then another, and begins to hum", hit: strangle, force: 56, shove: true}
+snap: {name: bite, tell: opens a mouth like a drawer full of knives, hit: bite, force: 46}
+surge: {name: surge, tell: sinks until there is only a line on the water, hit: burst out at, force: 56, block: false}
+roll: {name: roll, tell: "gets both elbows on the stone, and heaves, and hangs over you", hit: roll over, force: 78, shove: true}
+haul: {name: rope, tell: swings the wet end of the rope round his head, hit: lash, force: 52}
+flood: {name: flood, tell: "says “here it is,” and there is water coming up through the floor", hit: drown, force: 66, block: false}
+toll: {name: tolling, tell: "winds the rope in, hand over hand, and the great bell begins to tip", hit: deafen, force: 92, shove: true}
+
+# The drowned team
+kick: {name: kick, tell: "turns half away, and twelve ears go flat", hit: kick, force: 84}
+wheel: {name: wheeling, tell: "begins to come round, all six, with the whole weight of the coach behind", hit: sweep into, force: 81, block: false, wide: true}
+reins: {name: reins, tell: "tosses its heads, and wet leather comes whipping out of the water", hit: snare, force: 44, block: false, holds: 24, crush: 5}
+gallop: {name: gallop, tell: "hears somebody say go", hit: run down, force: 181, shove: true, shoves: 2}

@@ -1,0 +1,12 @@
+lamps:
+  name: the Lamplighters
+  summary: They want a light on every road, so that anybody who is out in the dark can see that somebody else is in.
+  lead: Go up from the Lamp Tower. There is a ladder behind the lamp. Wenna doesn't mention it, because nobody asks.
+  order: 20
+  ranks:
+    - {name: Wick, at: 0, says: "You have a taper, and somewhere to put it.", lends: {ember: 5}}
+    - {name: Lighter, at: 60, says: "You can go up to the glasshouse.", lends: {ember: 12, warmth: 5}}
+    - {name: Trimmer, at: 150, says: "They will listen to you about what matters.", lends: {ember: 20, warmth: 5, spell_power: 5}}
+    - {name: Keeper, at: 300, says: "Tib has a robe for you.", lends: {ember: 30, warmth: 10, spell_power: 10}}
+    - {name: Keeper of the Far Light, at: 500, says: "Every lamp in the valley leans a little when you go by.", lends: {ember: 40, warmth: 10, spell_power: 15, ember_flow: 0.5}}
+  rivals: {delve.delvers: 40}

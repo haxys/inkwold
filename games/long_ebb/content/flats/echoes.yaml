@@ -1,0 +1,14 @@
+nine_notes:
+  room: flats.reck_stone
+  title: Nine notes
+  when: three years ago
+  scene:
+    - Dark, and water to the edge of the stone on every side. Tobias Reck sits on it with his good boots in his lap and a bucket beside him.
+    - "Somewhere a long way off a woman is shouting his name, and a number. “Seven, Tobias! It's seven! Come to my voice!”"
+    - "“Can't, Sunny,” he says, not loud enough for her. “It's got round behind me.”"
+    - He takes out a tin whistle and plays, so she'll know where he is. He plays it over and over.
+    - He gets to the ninth note.
+  act: common.warned
+  who: lowtown.sunniva
+  what: Tobias Reck
+  refutes: [lowtown.sunniva_hob, lowtown.sunniva_nessa, lowtown.sunniva_magda, lowtown.sunniva_marn]

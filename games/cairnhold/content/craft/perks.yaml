@@ -1,0 +1,43 @@
+# --- Smithing
+steady_hammer: {name: Steady Hammer, skill: craft.smithing, at: 15, summary: "What you forge tends to come out better.", lends: {craft: 5}}
+steelwork: {name: Steelwork, skill: craft.smithing, at: 22, after: craft.steady_hammer, summary: "You can forge steel into anything you can forge in iron."}
+fine_edge: {name: Fine Edge, skill: craft.smithing, at: 30, after: craft.steelwork, summary: "Honing something does more for it.", lends: {hone: 50}}
+starwork: {name: Starwork, skill: craft.smithing, at: 40, after: craft.fine_edge, summary: "You can forge star iron."}
+masterwork: {name: Masterwork, skill: craft.smithing, at: 50, after: craft.starwork, summary: "Much of what you forge is the best of its kind.", lends: {craft: 12}}
+
+# --- Binding
+fine_thread: {name: Fine Thread, skill: craft.binding, at: 15, summary: "What you bind is stronger.", lends: {binding: 15}}
+clean_break: {name: Clean Break, skill: craft.binding, at: 22, after: craft.fine_thread, summary: "Unmaking something gives you back a shard of what was in it.", lends: {clean_break: 1}}
+deep_binding: {name: Deep Binding, skill: craft.binding, at: 30, after: craft.fine_thread, summary: "What you bind is a good deal stronger.", lends: {binding: 25}}
+twice_bound: {name: Twice Bound, skill: craft.binding, at: 40, after: craft.deep_binding, summary: "You can bind two things into one.", lends: {bindings: 1}}
+well_of_ember: {name: Well of Ember, skill: craft.binding, at: 50, after: craft.twice_bound, summary: "Your own Ember fills faster and further.", lends: {ember: 30, ember_flow: 1}}
+
+# --- Brewing
+keen_tongue: {name: Keen Tongue, skill: craft.brewing, at: 15, summary: "One taste tells you everything a plant does.", lends: {keen_tongue: 1}}
+strong_stuff: {name: Strong Stuff, skill: craft.brewing, at: 22, after: craft.keen_tongue, summary: "What you brew is stronger.", lends: {brewing: 25}}
+two_bottles: {name: Two Bottles, skill: craft.brewing, at: 30, after: craft.keen_tongue, summary: "You get two of whatever you brew.", lends: {bottles: 1}}
+bitter_end: {name: The Bitter End, skill: craft.brewing, at: 40, after: craft.strong_stuff, summary: "Your venoms are much worse to meet and last for more blows.", lends: {venom: 50, doses: 3}}
+clear_draught: {name: Clear Draught, skill: craft.brewing, at: 50, after: craft.two_bottles, summary: "Nothing you didn't want gets into what you brew.", lends: {clear_draught: 1}}
+
+# --- Trade
+good_company: {name: Good Company, skill: craft.trade, at: 15, summary: "People give you a better price.", lends: {haggle: 6}}
+fair_word: {name: Fair Word, skill: craft.trade, at: 22, after: craft.good_company, summary: "People tell you things they wouldn't tell others.", lends: {haggle: 3}}
+open_door: {name: Open Door, skill: craft.trade, at: 30, after: craft.good_company, summary: "Any merchant will take anything.", lends: {open_door: 1}}
+packed_well: {name: Packed Well, skill: craft.trade, at: 40, after: craft.open_door, summary: "You can carry a good deal more.", lends: {capacity: 40}}
+long_purse: {name: Long Purse, skill: craft.trade, at: 50, after: craft.fair_word, summary: "Merchants find more money for you.", lends: {long_purse: 100, haggle: 6}}
+
+# Smithing, for the devoted: one or the other
+sure_hand: {name: Sure Hand, skill: craft.smithing, at: 60, instead_of: craft.long_stone, summary: "What you forge comes out better still.", lends: {craft: 15}}
+long_stone: {name: Long Stone, skill: craft.smithing, at: 60, instead_of: craft.sure_hand, summary: "Honing does far more for a thing than forging did.", lends: {hone: 80}}
+
+# Binding, for the devoted: one or the other
+hard_knot: {name: Hard Knot, skill: craft.binding, at: 60, instead_of: craft.third_strand, summary: "What you bind is stronger than anyone has managed before.", lends: {binding: 50}}
+third_strand: {name: Third Strand, skill: craft.binding, at: 60, instead_of: craft.hard_knot, summary: "You can bind one more thing into anything.", lends: {bindings: 1}}
+
+# Brewing, for the devoted: one or the other
+black_bottle: {name: Black Bottle, skill: craft.brewing, at: 60, instead_of: craft.full_shelf, summary: "Whatever you brew is much stronger.", lends: {brewing: 50}}
+full_shelf: {name: Full Shelf, skill: craft.brewing, at: 60, instead_of: craft.black_bottle, summary: "You get one more bottle of whatever you brew.", lends: {bottles: 1}}
+
+# Trade, for the devoted: one or the other
+silver_tongue: {name: Silver Tongue, skill: craft.trade, at: 60, instead_of: craft.broad_back, summary: "People pay you more than they meant to.", lends: {haggle: 10, long_purse: 100}}
+broad_back: {name: Broad Back, skill: craft.trade, at: 60, instead_of: craft.silver_tongue, summary: "You can carry what a mule would think twice about.", lends: {capacity: 80}}

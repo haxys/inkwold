@@ -1,0 +1,6 @@
+store:
+  name: The Watch store
+  keeper: watch.nan
+  sells: {craft.iron_sword: 4, craft.iron_shield: 4, craft.mail: 2, craft.steel_sword: 1, craft.steel_shield: 1, craft.helm: 2, craft.greaves: 1, craft.red_tonic: 10}
+  buys: [weapon, armour, metal, hide]
+  silver: 450

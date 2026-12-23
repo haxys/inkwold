@@ -1,0 +1,37 @@
+ring:
+  name: What He Has He Keeps
+  summary: Somebody opened the barrow in the fen, and what was in it is up and about.
+  lead: A woman called Mother Teal lives on stilts in the fen, and she is looking for somebody to be right at.
+  stages:
+    find:
+      journal: "The barrow in the fen has been opened, and a ring taken. Mother Teal says that he was no trouble for nine hundred years. She says to look for somebody with cold hands, or a new spade, or a boy."
+      hint: Ask around in Back Lane. Granny Ott has a row of rings on nails in her kitchen, and one has frost on it.
+      at: hold.kitchen
+      advance:
+        - {when: {flag: ring_sold}, to: sold}
+        - {when: {has: fen.ring}, to: return}
+    return:
+      shared: true
+      journal: "You have the ring. It wants to go back on a finger in the barrow, and the owner of the finger may be standing up. Corvin would also give you a great deal for it."
+      hint: East through the fen to the still pool, south, and in. You don't have to win. You only have to reach the shelf, and “put ring back”. If you have lost it, Granny Ott will know where it got to.
+      at: fen.chamber
+      advance:
+        - {when: {flag: ring_sold}, to: sold}
+        - {when: {flag: ring_returned}, to: tell}
+    tell:
+      shared: true
+      do: [{set: ring_returned}]
+      journal: The hand has lain down. Mother Teal will have felt it, but she will want to be told.
+      hint: Go to the Stilt House, north of the causeway.
+      at: fen.stilts
+      advance:
+        - {when: {flag: told_teal}, to: quiet}
+    quiet:
+      shared: true
+      journal: It is quiet in the fen. Something still walks in the barrow at night, but Mother Teal says that it is only stretching its legs.
+      ending: what he had he keeps
+      do: [{pay: 50}, {give: craft.shard}, {give: craft.grave_dust}, {give: craft.grave_dust}, {practise: {skill: ways.warding, amount: 30}}]
+    sold:
+      journal: Corvin has sold the ring south, to someone who will find out. The frost has gone from Granny Ott's kitchen. In the fen there is a hand that points, and it has started to point south.
+      ending: a cold bargain
+      do: [{warm: {npc: fen.teal, by: -40}}]

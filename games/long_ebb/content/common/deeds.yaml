@@ -1,0 +1,65 @@
+# Things people do that others talk about. 'worse' is what a retelling may turn it into.
+
+gave:
+  say: "{who} gave {what} away at {where}"
+  weight: 3
+took:
+  say: "{who} took {what} from {where}"
+  alone: "{who} took something"
+  weight: -12
+  worse: common.stole
+stole:
+  say: "{who} stole {what} from {where}"
+  alone: "{who} stole something"
+  weight: -30
+helped:
+  say: "{who} helped {what}"
+  alone: "{who} helped"
+  weight: 12
+short_weighed:
+  say: "{who} sold short weight in {what}"
+  alone: "{who} sold short weight"
+  weight: -25
+  worse: common.stole
+thinned:
+  say: "{who} thinned {what} with chalk"
+  alone: "{who} thinned the goods"
+  weight: -35
+led_astray:
+  say: "{who} led {what} out on a turning tide"
+  alone: "{who} led someone out on a turning tide"
+  weight: -40
+  worse: common.left_to_drown
+left_to_drown:
+  say: "{who} left {what} to drown"
+  alone: "{who} left someone to drown"
+  weight: -50
+warned:
+  say: "{who} warned {what} about the tide"
+  alone: "{who} gave warning"
+  weight: 20
+falsified:
+  say: "{who} falsified {what}"
+  alone: "{who} falsified the records"
+  weight: -45
+shut_out_the_sea:
+  say: "{who} shut {what} out of the harbour"
+  alone: "{who} shut out the sea"
+  weight: -20
+confessed:
+  say: "{who} owned up to {what}"
+  alone: "{who} confessed"
+  weight: 25
+sheltered:
+  say: "{who} sheltered {what} from the tide"
+  alone: "{who} sheltered someone"
+  weight: 20
+flouted:
+  say: "{who} flouted the compact on “{what}”"
+  alone: "{who} flouted the compact"
+  weight: -18
+  worse: common.took
+quarrelled:
+  say: "{who} quarrelled with {what} at {where}"
+  alone: "{who} picked a quarrel"
+  weight: -6

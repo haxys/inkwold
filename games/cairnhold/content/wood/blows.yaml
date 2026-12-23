@@ -1,0 +1,15 @@
+charge: {name: charge, tell: "lowers its head and paws the mud, looking at your knees", hit: ram, force: 44, block: false}
+gore: {name: gore, tell: swings its broken tusk back, hit: gore, force: 32}
+root: {name: trampling, tell: "stops, breathes in, and gathers its whole weight over its front feet", hit: trample, force: 60, shove: true}
+fang: {name: bite, tell: lifts its front legs, hit: bite, force: 20, venom: 3}
+drop: {name: drop, tell: runs up its web and hangs there over you, hit: drop on, force: 34, block: false}
+wrap: {name: wrapping, tell: "begins to turn, round and round, and the web tightens", hit: bind, force: 46, shove: true}
+slash: {name: slash, tell: draws the knife back, hit: slash, force: 30}
+dust: {name: thrown dust, tell: reaches into a pocket and closes a fist on something, hit: blind, force: 24, block: false}
+backstab: {name: backstab, tell: "steps wide, breathing out, to get behind you", hit: stab, force: 52, shove: true}
+
+# The thornback sow
+toss: {name: toss, tell: "puts her snout under something that isn't there, and lifts", hit: toss, force: 78}
+roll: {name: roll, tell: "starts to lie down, on everybody", hit: roll over, force: 72, block: false, wide: true}
+pin: {name: pinning, tell: "looks at you sideways, and picks a tree to put you against", hit: pin, force: 51, block: false, holds: 20, crush: 5}
+stampede: {name: stampede, tell: "gets all four feet under her, and the ground shifts", hit: go straight over, force: 158, shove: true, shoves: 2}

@@ -1,0 +1,10 @@
+gull:
+  name: herring gull
+  description: It wants something.
+  pronouns: it
+  home: shore.sand
+  many: true
+keeper:
+  name: Ness
+  description: Out of the wind.
+  home: shore.hut

@@ -1,0 +1,21 @@
+moth:
+  name: ember moth
+  nouns: [insect]
+  description: As wide as your arms. Each wing has an eye on it, and each eye has a flame in it.
+  pronouns: it
+  many: true
+  home: mine.glow
+dace:
+  name: Dace Orrin
+  short: Dace
+  description: "Small, bright-eyed and grey with rock dust. They have been missing since the autumn and look very well on it."
+  pronouns: they
+  role: missing
+  nouns: [miner]
+  home: mine.seam
+  dialogue: mine.dace
+  routine:
+    - {from: "07:00", at: mine.seam, doing: "tapping the wall, and listening to it"}
+    - {from: "22:00", at: mine.seam, doing: "asleep under a neat blanket", asleep: true}
+  idle:
+    - licks a stone and nods

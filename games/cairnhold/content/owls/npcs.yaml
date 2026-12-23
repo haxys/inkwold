@@ -1,0 +1,23 @@
+wren:
+  name: Silas Wren
+  short: Wren
+  description: Thin, mild and forgettable. You have to look at him twice, and the second time he has moved.
+  pronouns: he
+  role: chief of the Owls
+  nouns: [chief, man, silas, smuggler]
+  home: owls.den
+  dialogue: owls.wren
+  idle:
+    - crosses something out, and burns the corner of the list that it was on
+    - hands you back your own purse, says “habit,” and goes on reading
+dot:
+  name: Dot
+  description: Eleven, inky and unimpressed. She has a pencil behind each ear and a third that she is using.
+  pronouns: she
+  role: the Owls' bookkeeper
+  nouns: [girl, bookkeeper, child]
+  home: owls.loft
+  dialogue: owls.dot
+  idle:
+    - adds up a column, frowns at it, and adds it up downwards
+    - says “nine for the boat” to nobody

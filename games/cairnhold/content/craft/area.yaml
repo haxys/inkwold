@@ -1,0 +1,4 @@
+craft:
+  name: Craft
+  summary: Materials, gear, recipes, boons and brews. It has no rooms.
+  order: 91

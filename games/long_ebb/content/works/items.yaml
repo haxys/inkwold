@@ -1,0 +1,30 @@
+roe_page:
+  name: copied ledger page
+  nouns: [page, ledger]
+  description: In your own hand. It gets worse as it goes down.
+  text: "ROE, C. Lent, 11. Repaid, 40. Owing, 16."
+  bulk: 0
+  tags: [keepsake]
+clear_disc:
+  name: disc of clear glass
+  plural: discs of clear glass
+  nouns: [disc]
+  description: You find it by its edge. Through it, everything looks exactly as it is, which is unsettling.
+  tags: [keepsake]
+tide_lens:
+  name: tide lens
+  nouns: [lens]
+  description: A ribbed lens as wide as a dinner plate, wrapped in a blanket. It throws a lamp's light two miles.
+  bulk: 4
+  tags: [keepsake]
+goblet:
+  name: crooked goblet
+  nouns: [cup]
+  description: Somebody's first try. It leans, but it holds.
+lamp_chimney:
+  name: lamp chimney
+  description: Thin as breath, and wrapped in straw.
+rake:
+  name: salt rake
+  description: Eleven feet of ash with a board at the end. It isn't going anywhere with you.
+  bulk: 14

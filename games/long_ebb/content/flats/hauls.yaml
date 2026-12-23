@@ -1,0 +1,4 @@
+wood: {carrier: wreck.kit, from: flats.wrack, to: works.boiling, item: common.wood, load: 16}
+mussels: {carrier: flats.ruan, from: flats.beds, to: lowtown.kettle, item: common.mussels, load: 10}
+kelp: {carrier: flats.ruan, from: flats.beds, to: works.glasshouse, item: common.kelp, load: 4}
+sand: {carrier: flats.ruan, from: flats.ribs, to: works.glasshouse, item: common.grey_sand, load: 4}

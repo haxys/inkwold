@@ -1,0 +1,233 @@
+marn:
+  start:
+    - {when: {has: works.roe_page}, go: page}
+    - {go: hello}
+  nodes:
+    hello:
+      say: A new pair of hands. Splendid. There's a shift going in the boiling shed, five tallies, whenever there's wood to burn and room for the salt. What did your people do?
+      options:
+        - {text: "What does the salt pay for?", go: pays}
+        - {text: "The brine's getting weaker.", when: {visited: works.brine_house}, go: brine}
+        - {text: "What do you think of the sea?", go: sea}
+        - {text: "I'll look around."}
+    pays:
+      say: Flour. Lamp oil. The surgeon. That stair. People get sentimental about bread, but bread is only salt that's been for a walk.
+    brine:
+      say: It is a wet year. I've four years of orders and I'll fill them, wet or not. If you go about saying the word "weaker" in front of my buyers I shall want to know why.
+      do: [{warm: -5}]
+    sea:
+      say: I think it's a long way off, and that it's a very good reason to finish the pump repairs quietly. Did I say pumps? Drains.
+      do: [{set: marn_said_pumps}]
+      options: [{text: "Pumps?", go: pumps}, {text: "Drains. Right."}]
+    pumps:
+      say: Good afternoon.
+      do: [{warm: -8}]
+    page:
+      say: That's my handwriting you've been practising. What do you suppose you'll do with it?
+      options:
+        - text: "Strike out what Cal owes, or I read it in the moot."
+          do: [{take: works.roe_page}, {set: cal_debt_struck}, {warm: {by: 25, npc: works.cal}}, {warm: {by: 25, npc: works.bettany}}, {warm: -25}]
+          go: struck
+        - text: "Give it back to you. For a price."
+          do: [{take: works.roe_page}, {pay: 20}, {warm: 5}]
+          go: sold
+        - {text: "Nothing, yet."}
+    struck:
+      say: Eleven lent, forty back. I'd call that settled. I would also call it a pity we shan't be friends.
+    sold:
+      say: There. You see? Everything's cheaper than people think.
+  topics:
+    - words: [roe, cal]
+      say: Strong back. Poor head for figures.
+    - words: [crane, warden]
+      say: The Warden and I both understand what a frightened town costs.
+      do: [{set: marn_on_crane}]
+  unknown: I'd have to look that up, and I shan't.
+ivo:
+  start:
+    - {when: {quest: {quest: works.clear_glass, stage: credit}}, go: credit}
+    - {when: [{quest: {quest: works.clear_glass, stage: gather}}, {has: {item: common.sand, count: 2}}, {has: common.ash}], go: have}
+    - {when: {quest: {quest: works.clear_glass, stage: gather}}, go: waiting}
+    - {go: hello}
+  nodes:
+    hello:
+      say: Hot. Mind your sleeve. What?
+      options:
+        - {text: "Glass blanks?", go: blanks}
+        - {text: "What's that you're making?", when: {not: {quest: works.clear_glass}}, go: lens}
+        - {text: "Nothing. Sorry."}
+    blanks:
+      say: On the shelf. Four or so. Press it to old salt, don't breathe. It keeps one thing. Choose the thing.
+    lens:
+      say: Lens. For Edda, on the stilts. Hers cracked. Can't see it past the second marker now. People walk to that light. Need clear sand, two scoops, from the outer ribs. Jar of kelp ash. What's on my shelf is grey. Does for jars. No time to go.
+      options:
+        - {text: "I'll fetch it.", do: [{begin: works.clear_glass}], go: fetch}
+        - {text: "Can't you buy it?", go: buy}
+    buy:
+      say: From who? You're looking at who.
+    fetch:
+      say: Good. Straight down past the shell road. White sand. If it's grey, wrong sand. If it's wet, wrong time.
+    waiting:
+      say: Two sand. One ash. Not grey.
+      options: [{text: "Soon."}]
+    have:
+      say: That's it. That's white. Give it here.
+      options:
+        - text: Hand over the sand and ash.
+          acts: sets the sand and the ash down by the furnace
+          do: [{take: {item: common.sand, count: 2}}, {take: common.ash}, {announce: "Ivo and Wren work without a word between them. He gathers, she shades, he turns, she says “now”. It takes an hour and feels like a held breath."}, {advance: {quest: works.clear_glass, stage: credit}}, {warm: 10}, {warm: {by: 5, npc: works.wren}}]
+          go: credit
+        - {text: "Not just yet."}
+    credit:
+      say: Clearest I've had out of that fire. Goes out with a maker's mark in the rim. My mark's been on every pane in this town. Thirty years.
+      options:
+        - {text: "Put your mark on it.", do: [{advance: {quest: works.clear_glass, stage: ivo}}], go: mine}
+        - {text: "It's Wren's glass. You know it is.", when: {any: [{watched: works.wrens_glass}, {flag: wren_told}]}, do: [{advance: {quest: works.clear_glass, stage: wren}}], go: hers}
+        - {text: "Why not both marks?", when: {regard: 10}, do: [{advance: {quest: works.clear_glass, stage: both}}], go: both}
+        - {text: "Let me talk to Wren."}
+    mine:
+      say: Right. Yes. ...She held the shade. I'll tell people she held the shade.
+    hers:
+      say: "...Washed it twice. I'd never have thought of twice. I said “we”, didn't I. I heard it come out. Give her the graver. WREN! Come and spoil my rim."
+    both:
+      say: Two marks. Looks crowded. ...Looks like a workshop. Go on, then.
+  topics:
+    - words: [lens, sand, ash, edda]
+      say: White sand, two scoops, off the outer ribs. Grey's no good, grey's bottles. And ash. Then I could make her something to see by.
+    - words: [wren, apprentice]
+      say: Good hands. Better head. She'll be gone in a year, and I'll be glad and I'll hate it.
+    - words: [salt, cast, blank]
+      say: Salt holds it. Glass copies it. Don't ask me how. I asked once and got a lecture from Venn.
+  unknown: Don't know. Glass, I know.
+wren:
+  start: hello
+  nodes:
+    hello:
+      say: Careful, you're about to put your elbow on something you can't see.
+      options:
+        - {text: "Is that your glass?", go: mine}
+        - {text: "Would you leave Sill?", go: leave}
+        - {text: "I'll move my elbow."}
+    mine:
+      say: It's the workshop's glass. That's how it works. The apprentice finds it out and the workshop did it.
+      options:
+        - {text: "But you did find it out.", do: [{set: wren_told}, {warm: 10}], go: found}
+        - {text: "That seems to be how it works."}
+    found:
+      say: You wash the ash twice. That's all. It's a stupid little thing, and I found it at two in the morning, and I'd like it to have been me. If the lens goes out with his mark, nobody will ever know, and I'll be fine.
+    leave:
+      say: Inland they've sand that's never been wet. I've a letter from a works there. I keep it in the notebook under T for tomorrow.
+  topics:
+    - words: [ivo]
+      say: He taught me everything except how to say it was mine.
+    - words: [lune, teacher]
+      say: I measured the third marker when I was eleven. I've still got the numbers. They were the first true thing I ever made.
+  unknown: I could look into it. I mean that. I'd enjoy it.
+bettany:
+  start:
+    - {when: {flag: cal_debt_struck}, go: struck}
+    - {go: hello}
+  nodes:
+    hello:
+      say: Talk to my back. If I turn round it'll catch.
+      options:
+        - {text: "Is the work hard?", go: hard}
+        - {text: "Nessa says Cal's cuffs come in white.", when: {flag: cuffs_clue}, go: cuffs}
+        - {text: "What's wrong with the sluice?", go: sluice}
+        - {text: "I'll leave you to it."}
+    hard:
+      say: Five tallies a pan. Our youngest had lungs last winter, and the surgeon's free but the medicine isn't. That's how hard.
+    cuffs:
+      say: "She stops raking. The pan begins to catch. “Whatever you think you know,” she says, “he can't sleep. So you needn't think you'd be telling us anything.”"
+      do: [{set: bettany_knows}]
+    sluice:
+      say: Won't seat. There's weight on the other side that wasn't there. I told Marn. He says it's silt. I've met silt.
+    struck:
+      say: She turns round. The pan catches, and she lets it. "Sixteen," she says. "I'd got used to it being there. Like a tooth."
+      do: [{warm: 5}]
+  topics:
+    - words: [cal, husband]
+      say: He'd carry you home if you asked, and apologise for the bumping.
+    - words: [marn, debt, loan]
+      say: He was very kind about it. You want to watch that.
+      do: [{set: heard_of_debt}]
+  unknown: No idea. Pass me that rake.
+cal:
+  start:
+    - {when: [{flag: cal_swore}], go: after}
+    - {when: [{watched: works.chalking}, {quest: lowtown.short_weight}, {not: {quest_done: lowtown.short_weight}}], go: caught}
+    - {when: {quest: {quest: lowtown.short_weight, ending: exposed}}, go: exposed}
+    - {go: hello}
+  nodes:
+    hello:
+      say: Sorry. Am I in your way? I'll be in your way wherever I stand, it's the yoke.
+      options:
+        - {text: "What are you carrying?", go: carrying}
+        - {text: "You've got something on your cuffs.", go: cuffs}
+        - {text: "No, you're fine."}
+    carrying:
+      say: Salt up, flour down. I stop at the yard to ease my back. That's the whole of my life, that, there and there.
+    cuffs:
+      say: Salt. It's just, it's salt, off the pans. Excuse me.
+      do: [{set: cuffs_clue}]
+    caught:
+      say:
+        - It was in the wall, then. I thought about the wall. I thought, nobody reads that wall, it's only a yard.
+        - when: {flag: heard_of_debt}
+          text: You know about Marn. You know it was eleven.
+      options:
+        - text: "Stop now, and I won't say your name."
+          do: [{set: cal_swore}, {warm: 20}]
+          go: swore
+        - text: "Your debt is gone. Marn struck it out. So stop."
+          when: {flag: cal_debt_struck}
+          do: [{set: cal_swore}, {warm: 40}, {warm: {by: 20, npc: works.bettany}}]
+          go: free
+        - text: "I could forget it. For ten tallies."
+          do: [{set: cal_swore}, {set: cal_paid}, {pay: 10}, {warm: -40}, {warm: {by: -40, npc: works.bettany}}]
+          go: paid
+        - {text: "I have to think about this."}
+    swore:
+      say: I'll stop. I'd have stopped every day if somebody'd asked me. You'll tell Grete it's done? You needn't say who. She'll know there's a who.
+    free:
+      say: He puts the load down, all of it, and stands there with nothing on his shoulders. He looks as if he might float off. "I'll tell her myself, one day," he says. "Not today. I'd like today."
+    paid:
+      say: He counts it into your hand from the small bag with the string. It takes a while. He gets to ten.
+    after:
+      say: Clean cuffs. Look.
+      options: [{text: "I see them."}]
+    exposed:
+      say: I carried her oven, you know. She'd got the light end. ...No, you were right. I'd have liked it to be anyone else who was right.
+      options: [{text: "I'm sorry, Cal."}, {text: "Say nothing.", acts: says nothing}]
+  topics:
+    - words: [flour, sacks, chalk, bread]
+      say: I carry it. What's in it is between Oda and Grete.
+    - words: [marn, debt, loan]
+      say: I borrowed eleven for the medicine. I pay it every week. It goes up. I'm not good at sums, so I may have it wrong.
+      do: [{set: heard_of_debt}]
+    - words: [grete]
+      say: She gives me the end off every loaf. Every day. I eat it, too.
+  unknown: I only carry things.
+sef:
+  start: hello
+  nodes:
+    hello:
+      say: If it's iron I can fix it. If it's not, I can hit it.
+      options:
+        - {text: "Whose ships were these?", go: ships}
+        - {text: "Could you mend a pump?", when: {any: [{flag: marn_said_pumps}, {flag: knows_the_sill}]}, go: pump}
+        - {text: "Is there a trick to that hatch by the third marker?", when: {flag: knows_the_stair}, go: hatch}
+        - {text: "Not today."}
+    ships:
+      say: Nine in the harbour the night it went. Eight broke their backs. The Constance leaned over like she'd been told to and kept every rivet. Seventy-odd men walked home inland. The Captain didn't.
+    pump:
+      say: Who's asking? Marn's had me cast the same bearing four times this year. I said, what's it for. He said, a drain. That bearing would drain the sky.
+      do: [{set: sef_on_pumps}]
+    hatch:
+      say: Left-hand thread. Company did it on purpose, so you'd have to be Company. Lean on it.
+  topics:
+    - words: [clapper, bell]
+      say: Cast that clapper myself. If Kit's got it, it's because Kit's got a reason. Kit doesn't lift anything heavy without one.
+    - words: [captain, maar]
+      say: I eat there most nights. You get used to holding your plate.
+  unknown: Couldn't tell you. Ask Hob, then don't believe him.

@@ -1,0 +1,55 @@
+starting:
+  title: Your first night
+  keywords: [start, begin, tutorial, first, how]
+  when: {not: {on_shift: {after: 60}}}
+  body: >-
+    Sign in at the lobby desk. Fetch a few records from the library. In the studio, “air” one, “cue”
+    another behind it, and go on doing that until six. A night takes about twelve minutes. Everything else
+    is up to you, and the telephone.
+
+shift:
+  title: The shift
+  keywords: [night, sign, log, end, ending, six, again]
+  mechanics: [shift]
+  body: >-
+    The night begins when somebody signs the log and ends at six, or sooner. Friends can sign in too
+    and share the work, and you will all share how it ends. There is more than one way for it to
+    end. Sign the log again for another night. You'll remember what you found out.
+
+on_air:
+  title: On the air
+  keywords: [record, cue, air, mic, microphone, play, board, music, talk]
+  mechanics: [on_the_air]
+  when: {at: station.studio}
+  body: >-
+    “Cue” a record that you have with you, and it starts by itself when the last one ends. “Air” starts
+    it now. “Mic” opens the microphone, and then whatever anyone says in the studio goes out. “Board”
+    reads you the meters. A few minutes of quiet does no harm. More than that is dead air.
+
+signal:
+  title: What's on the signal
+  keywords: [voice, silence, dead, quiet, needle, ghost, midge, whisper]
+  mechanics: [signal]
+  when: {signal: 20}
+  body: >-
+    When nothing is going out, something else starts to. The Signal gauge shows how much. Talking
+    drives it back, and so does loud music. Silence lets it speak. It knows things you may
+    want to hear, so how quiet you let it get is your choice. If the gauge fills, the night is over.
+
+telephone:
+  title: The telephone
+  keywords: [phone, call, caller, line, patch, hang, request]
+  mechanics: [telephone]
+  body: >-
+    When the button lights, “phone” picks it up. Talk to whoever it is, and “hang up” when you're
+    done. Most callers want a certain kind of record: read the sleeves to find one that suits. “Patch”
+    puts a caller on the air, and then they are the live voice.
+
+teletype:
+  title: The wire
+  keywords: [news, teletype, wire, bulletin, strip, broadcast, read]
+  mechanics: [teletype]
+  when: {at: station.newsroom}
+  body: >-
+    News comes in on the teletype upstairs. “Wire” reads it there, and “broadcast” reads a strip out
+    from the studio. People act on what they hear, so look at the date.
