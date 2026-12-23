@@ -10,8 +10,7 @@ main() {
     uv=$(find_uv)
     if [ -z "$uv" ]; then
         echo 'Inkwold needs uv, which looks after Python for it. Installing uv first.'
-        script=$(curl -LsSf 'https://astral.sh/uv/@UV@/install.sh')
-        printf '%s\n' "$script" | sh
+        { script=$(curl -LsSf 'https://astral.sh/uv/@UV@/install.sh') && printf '%s\n' "$script" | sh; } || true
         uv=$(find_uv)
         [ -n "$uv" ] || stop 'uv could not be installed. See https://docs.astral.sh/uv, then run this again.'
     fi

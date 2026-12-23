@@ -16,7 +16,7 @@
     $uv = Find-Uv
     if (-not $uv) {
         Write-Host 'Inkwold needs uv, which looks after Python for it. Installing uv first.'
-        Invoke-RestMethod 'https://astral.sh/uv/@UV@/install.ps1' | Invoke-Expression
+        try { Invoke-RestMethod 'https://astral.sh/uv/@UV@/install.ps1' | Invoke-Expression } catch { Write-Host $_ }
         $uv = Find-Uv
         if (-not $uv) { throw 'uv could not be installed. See https://docs.astral.sh/uv, then run this again.' }
     }

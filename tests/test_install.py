@@ -71,6 +71,18 @@ def install(release: Path, surroundings: dict[str, str], where: Path) -> str:
     return run(words, surroundings, where)
 
 
+@pytest.mark.skipif(WINDOWS, reason="install.sh is for the others")
+def test_it_says_so_when_uv_cannot_be_fetched(release: Path, tmp_path: Path) -> None:
+    curl = tmp_path / "curl"
+    curl.write_text("#!/bin/sh\necho 'curl: (22) 403' >&2\nexit 22\n", "utf-8")
+    curl.chmod(0o755)
+    bare = {"PATH": f"{tmp_path}:/usr/bin:/bin", "HOME": str(tmp_path)}
+    words = ["sh", str(release / "install.sh")]
+    done = subprocess.run(words, env=bare, capture_output=True, text=True, check=False)
+    assert done.returncode == 1
+    assert "uv could not be installed" in done.stderr
+
+
 def test_it_installs_makes_worlds_updates_and_leaves(
     release: Path, surroundings: dict[str, str], tmp_path: Path
 ) -> None:
