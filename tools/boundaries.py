@@ -22,6 +22,7 @@ LAYERS = (
     "studio",
     "server",
     "worlds",
+    "updating",
     "cli",
 )
 """The parts of the engine, lowest first. Each may import only itself and those before it."""

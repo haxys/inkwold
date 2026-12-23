@@ -267,7 +267,14 @@ def build_parser() -> argparse.ArgumentParser:
     worlds = commands.add_parser("worlds", help="list your worlds and the examples")
     worlds.set_defaults(run=_worlds)
     newer = commands.add_parser("update", help="install the newest Inkwold")
-    newer.set_defaults(run=lambda args: update())
+    newer.add_argument(
+        "--from",
+        dest="place",
+        default="",
+        metavar="ADDRESS[@BRANCH]",
+        help="follow the releases of this repository, or one of its branches, from now on",
+    )
+    newer.set_defaults(run=lambda args: update(args.place))
     return parser
 
 

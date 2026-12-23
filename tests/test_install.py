@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 import os
+import shutil
 import subprocess
 import sys
 import threading
 import time
+import zipfile
 from collections.abc import Iterator
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -16,26 +18,36 @@ import psutil
 import pytest
 
 from tools.load import free_port
-from tools.release import build
+from tools.release import ROOT, build
 
 pytestmark = pytest.mark.slow
 WINDOWS = sys.platform == "win32"
 
 
+REPO, COMMIT = "/who/inkwold", "c" * 40
+
+
 class Quiet(SimpleHTTPRequestHandler):
-    """Answers as the releases page does, with a version newer than any there is."""
+    """Answers as GitHub does, with a release newer than any there is, and a branch called dev."""
 
     def do_GET(self) -> None:
-        if self.path == "/latest":
+        self.path = self.path.removeprefix(REPO)
+        if self.path == "/releases/latest":
             self.send_response(302)
-            self.send_header("Location", "/tag/v999.0")
+            self.send_header("Location", f"{REPO}/releases/tag/v999.0")
             self.end_headers()
-        elif self.path.startswith("/tag/"):
-            self.send_response(200)
-            self.end_headers()
+        elif self.path.startswith("/releases/tag/"):
+            self._say(b"")
+        elif self.path.startswith(".git/info/refs"):
+            self._say(f"003c{COMMIT} refs/heads/dev\n0000".encode())
         else:
-            self.path = self.path.removeprefix("/latest/download")
+            self.path = "/" + self.path.rsplit("/", 1)[-1]
             super().do_GET()
+
+    def _say(self, words: bytes) -> None:
+        self.send_response(200)
+        self.end_headers()
+        self.wfile.write(words)
 
     def log_message(self, format: str, *args: object) -> None:
         pass
@@ -47,9 +59,17 @@ def release(tmp_path_factory: pytest.TempPathFactory) -> Iterator[Path]:
     out = tmp_path_factory.mktemp("release") / "dist"
     server = ThreadingHTTPServer(("127.0.0.1", 0), partial(Quiet, directory=str(out)))
     threading.Thread(target=server.serve_forever, daemon=True).start()
-    address = f"http://127.0.0.1:{server.server_port}"
-    build(out, address, address)
-    (out / "address").write_text(address, "utf-8")
+    repo = f"http://127.0.0.1:{server.server_port}{REPO}"
+    build(out, f"{repo}/releases/latest/download", f"{repo}/releases/download/v{{version}}")
+    (out / "repo").write_text(repo, "utf-8")
+    # The branch, as GitHub packs it: everything is in one folder.
+    with zipfile.ZipFile(out / f"{COMMIT}.zip", "w") as pack:
+        listed = subprocess.run(
+            ["git", "ls-files"], cwd=ROOT, capture_output=True, text=True, check=True
+        )
+        for name in listed.stdout.splitlines():
+            pack.write(ROOT / name, f"inkwold-{COMMIT}/{name}")
+    shutil.copy(ROOT / "uv.lock", out / "uv.lock")
     yield out
     server.shutdown()
 
@@ -120,23 +140,25 @@ def test_it_installs_makes_worlds_updates_and_leaves(
 def test_it_updates_itself(release: Path, surroundings: dict[str, str], tmp_path: Path) -> None:
     install(release, surroundings, tmp_path)
     command = str(Path(surroundings["UV_TOOL_BIN_DIR"]) / ("inkwold.exe" if WINDOWS else "inkwold"))
-    old = next(Path(surroundings["UV_TOOL_DIR"]).rglob("engine/updating.py"))
-    text = old.read_text("utf-8")
-    old.write_text(f"{text}\n# From before the update.\n", "utf-8")
-    address = (release / "address").read_text("utf-8")
-    said = run([command, "update"], {**surroundings, "INKWOLD_RELEASES": address}, tmp_path)
-    assert "to 999.0" in said
-    until = time.monotonic() + 120
-    while not old.exists() or old.read_text("utf-8") != text:
-        assert time.monotonic() < until, "nothing was updated"
-        time.sleep(0.5)
-    while True:  # On Windows the installer may still be finishing.
-        try:
-            assert "cairnhold" in run([command, "worlds"], surroundings, tmp_path)
-            break
-        except AssertionError, OSError:
-            assert time.monotonic() < until
+    repo = (release / "repo").read_text("utf-8")
+    noted = "inkwold-*.dist-info/direct_url.json"
+
+    def updated(*words: str, comes_from: str) -> str:
+        said = run([command, "update", *words], surroundings, tmp_path)
+        until = time.monotonic() + 150  # On Windows it goes on after the command has ended.
+        while time.monotonic() < until:
             time.sleep(1)
+            for note in Path(surroundings["UV_TOOL_DIR"]).rglob(noted):
+                if comes_from in note.read_text("utf-8"):
+                    time.sleep(5 if WINDOWS else 0)
+                    assert "cairnhold" in run([command, "worlds"], surroundings, tmp_path)
+                    return said
+        raise AssertionError(f"not updated from {comes_from}: {said}")
+
+    said = updated("--from", f"{repo}@dev", comes_from=f"/archive/{COMMIT}.zip")
+    assert "follows the branch dev" in said
+    assert "newest of dev already" in run([command, "update"], surroundings, tmp_path)
+    assert "to 999.0" in updated("--from", repo, comes_from="/releases/download/")
 
 
 @pytest.mark.skipif(not WINDOWS, reason="only Windows holds on to a program that is running")

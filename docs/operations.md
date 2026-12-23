@@ -108,6 +108,17 @@ Stop every world, then run `inkwold update`. On Windows it goes on in a window o
 while it runs. Running the [installer's line](../README.md#install-it) again does the same. Take a backup first if anyone plays there. Worlds and
 saves stay as they are. After a new major version, run `inkwold check` before you open a world to others.
 
+To try what is coming, follow a branch. Every update after that goes to its newest commit, until you go back to the releases:
+
+```sh
+inkwold update --from https://github.com/haxys/inkwold@dev
+inkwold update --from https://github.com/haxys/inkwold
+```
+
+A branch may hold work that isn't finished, and saves it has written may not open in an older version. Back up before you change
+over. The address can be of any repository on GitHub that Inkwold can be installed from, and whatever is there runs as you, so name only those
+you trust.
+
 ## Publishing a release
 
 This is for whoever keeps the repository. Set `version` in `pyproject.toml`, then push a tag that matches it, such as `v0.9.1`. The
