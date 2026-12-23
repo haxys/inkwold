@@ -37,7 +37,7 @@ The whole of the code was then refactored: the engine, the browser client, the t
 reaches the engine. Nothing players see was meant to change, and that was checked against the code from before:
 its recordings replay to the same end, and saves it left behind wake up the same. Two old faults came to light
 and were fixed: a mistyped action such as *rign bell* now gets a suggestion, and a memory in The Long Ebb whose title has
-*that* in it can be asked for by name. The version is 0.9.0 until its owner calls it 1.0.0.
+*that* in it can be asked for by name. The version stays below 1.0.0 until its owner says otherwise.
 
 After that the engine was made ready for a bigger multiplayer game. It is described in decisions 19 and 20. Saves from
 before open and are brought up to date. Left for when a world is opened to strangers: ignoring and reporting people, getting back in

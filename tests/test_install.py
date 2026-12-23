@@ -6,6 +6,7 @@ import os
 import subprocess
 import sys
 import threading
+import time
 from collections.abc import Iterator
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -22,6 +23,20 @@ WINDOWS = sys.platform == "win32"
 
 
 class Quiet(SimpleHTTPRequestHandler):
+    """Answers as the releases page does, with a version newer than any there is."""
+
+    def do_GET(self) -> None:
+        if self.path == "/latest":
+            self.send_response(302)
+            self.send_header("Location", "/tag/v999.0")
+            self.end_headers()
+        elif self.path.startswith("/tag/"):
+            self.send_response(200)
+            self.end_headers()
+        else:
+            self.path = self.path.removeprefix("/latest/download")
+            super().do_GET()
+
     def log_message(self, format: str, *args: object) -> None:
         pass
 
@@ -34,6 +49,7 @@ def release(tmp_path_factory: pytest.TempPathFactory) -> Iterator[Path]:
     threading.Thread(target=server.serve_forever, daemon=True).start()
     address = f"http://127.0.0.1:{server.server_port}"
     build(out, address, address)
+    (out / "address").write_text(address, "utf-8")
     yield out
     server.shutdown()
 
@@ -99,6 +115,28 @@ def test_it_installs_makes_worlds_updates_and_leaves(
     run(["uv", "tool", "uninstall", "inkwold"], surroundings, tmp_path)
     assert not Path(command).exists()
     assert (tmp_path / "my_valley/content").is_dir()
+
+
+def test_it_updates_itself(release: Path, surroundings: dict[str, str], tmp_path: Path) -> None:
+    install(release, surroundings, tmp_path)
+    command = str(Path(surroundings["UV_TOOL_BIN_DIR"]) / ("inkwold.exe" if WINDOWS else "inkwold"))
+    old = next(Path(surroundings["UV_TOOL_DIR"]).rglob("engine/updating.py"))
+    text = old.read_text("utf-8")
+    old.write_text(f"{text}\n# From before the update.\n", "utf-8")
+    address = (release / "address").read_text("utf-8")
+    said = run([command, "update"], {**surroundings, "INKWOLD_RELEASES": address}, tmp_path)
+    assert "to 999.0" in said
+    until = time.monotonic() + 120
+    while not old.exists() or old.read_text("utf-8") != text:
+        assert time.monotonic() < until, "nothing was updated"
+        time.sleep(0.5)
+    while True:  # On Windows the installer may still be finishing.
+        try:
+            assert "cairnhold" in run([command, "worlds"], surroundings, tmp_path)
+            break
+        except AssertionError, OSError:
+            assert time.monotonic() < until
+            time.sleep(1)
 
 
 @pytest.mark.skipif(not WINDOWS, reason="only Windows holds on to a program that is running")

@@ -21,6 +21,7 @@ from engine.server.observe import configure_logging
 from engine.server.telnet import start_terminal
 from engine.server.web import create_app
 from engine.store import Store
+from engine.updating import UpdateError, update
 from engine.worlds import (
     World,
     WorldError,
@@ -265,6 +266,8 @@ def build_parser() -> argparse.ArgumentParser:
     copy.set_defaults(run=_clone)
     worlds = commands.add_parser("worlds", help="list your worlds and the examples")
     worlds.set_defaults(run=_worlds)
+    newer = commands.add_parser("update", help="install the newest Inkwold")
+    newer.set_defaults(run=lambda args: update())
     return parser
 
 
@@ -274,7 +277,7 @@ def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")  # type: ignore[union-attr]
     try:
         raise SystemExit(args.run(args))
-    except WorldError as error:
+    except (WorldError, UpdateError) as error:
         print(error)
         raise SystemExit(1) from None
 

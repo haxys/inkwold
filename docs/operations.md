@@ -104,11 +104,12 @@ longer knows are dropped with a warning in the log. The end of a recording made 
 
 ## Updating
 
-Stop every world, then run the [installer's line](../README.md#install-it) again. Take a backup first if anyone plays there. Worlds and
+Stop every world, then run `inkwold update`. On Windows it goes on in a window of its own, because a program there can't replace itself
+while it runs. Running the [installer's line](../README.md#install-it) again does the same. Take a backup first if anyone plays there. Worlds and
 saves stay as they are. After a new major version, run `inkwold check` before you open a world to others.
 
 ## Publishing a release
 
-This is for whoever keeps the repository. Set `version` in `pyproject.toml`, then push a tag that matches it, such as `v0.9.0`. The
+This is for whoever keeps the repository. Set `version` in `pyproject.toml`, then push a tag that matches it, such as `v0.9.1`. The
 release workflow runs the installers on Windows, Mac and Linux, and publishes the package with them if they all work.
 `uv run python -m tools.release owner/repo` makes the same files in `dist/` without publishing anything.

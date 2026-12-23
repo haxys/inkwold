@@ -36,7 +36,8 @@ inkwold serve cairnhold
 Open <http://127.0.0.1:8000>, type a name, and step in. Terminal players can `telnet 127.0.0.1 4000`. Press Ctrl+C to
 stop. Everything is saved, and the next start carries on from there.
 
-Run the same line again to update, with your worlds stopped. `uv tool uninstall inkwold` removes it. Neither touches worlds or saves.
+`inkwold update` installs the newest version. Stop your worlds first. (0.9.0 came before that command, so run the install line again
+instead.) `uv tool uninstall inkwold` removes it. Neither touches worlds or saves.
 
 ## Make your own
 
