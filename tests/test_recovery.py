@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import json
 import shutil
+import socket
 from itertools import pairwise
 from pathlib import Path
 
@@ -12,7 +13,7 @@ import pytest
 from ruamel.yaml import YAML
 from websockets.exceptions import InvalidStatus
 
-from engine.cli import main
+from engine.cli import main, taken
 from engine.inputs import Join, Leave, Say, Tick
 from engine.replay import Recorder, replay
 from engine.server.host import Host, HostOptions
@@ -282,3 +283,15 @@ def test_a_server_that_cannot_start_says_why(
         main()
     assert stop.value.code == 1
     assert "the attic is full" in capsys.readouterr().out
+
+
+def test_a_port_left_a_moment_ago_is_free_and_one_in_use_is_not() -> None:
+    with socket.create_server(("127.0.0.1", 0)) as server:
+        port = server.getsockname()[1]
+        assert taken("127.0.0.1", port)
+        caller = socket.create_connection(("127.0.0.1", port))
+        answered, _ = server.accept()
+        answered.close()  # Whoever hangs up first keeps the port waiting for a minute.
+        assert caller.recv(1) == b""
+        caller.close()
+    assert not taken("127.0.0.1", port)

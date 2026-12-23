@@ -42,7 +42,7 @@ def _serve(args: argparse.Namespace) -> int:
     file = None if args.log == "-" else Path(args.log or args.data / f"{world.name}.log")
     configure_logging(file)
     for port in filter(None, (args.port, args.telnet)):
-        if _taken(args.host, port):
+        if taken(args.host, port):
             option = "--port" if port == args.port else "--telnet"
             print(f"Port {port} is in use by another program. Choose another with {option}.")
             return 1
@@ -62,8 +62,13 @@ def _serve(args: argparse.Namespace) -> int:
     return 0
 
 
-def _taken(host: str, port: int) -> bool:
+def taken(host: str, port: int) -> bool:
+    """Whether another program is listening there."""
     with socket.socket(socket.AF_INET6 if ":" in host else socket.AF_INET) as probe:
+        # Elsewhere than on Windows, a port someone was just connected to is held for a minute more.
+        # The server may have it by then, so it is not taken. On Windows this would share it.
+        if sys.platform != "win32":
+            probe.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
         try:
             probe.bind((host, port))
         except OSError:
