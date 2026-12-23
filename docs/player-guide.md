@@ -86,7 +86,7 @@ them, and `play as Ada` changes back. `delete character Nell` takes one away for
 have confirmed it. You can't delete whoever you are playing.
 
 Close the window when you like. You come back to the same spot in the same conversation. Type
-`password` to set one, if you want to come back from another device.
+`password` to set one, if you want to come back from another device. In a plain terminal you need one to come back at all.
 
 ## Dead Air
 

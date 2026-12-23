@@ -54,6 +54,9 @@ PULSE_VIEW_TICKS = 5
 class Client(Protocol):
     """How a session reaches the person at the other end."""
 
+    remembers: bool
+    """Whether it can bring somebody back later without a password."""
+
     def send(self, message: dict[str, Any]) -> None: ...
     def close(self) -> None: ...
 
@@ -70,6 +73,8 @@ class Session:
         self.sandbox: Simulation | None = None
         self.wizard: Any = None
         self.watching = False
+        self.leaving = False
+        """Whether they have been told that they can't come back, and may go."""
         self._typing = Bucket(rate=6, burst=25)
         self._asking = Bucket(rate=15, burst=40)
         self._sent: dict[str, str] = {}
@@ -91,6 +96,11 @@ class Session:
     def author(self) -> Author:
         account = self.account
         return Author(account.display, tuple(account.grants)) if account else Author("", ())
+
+    @property
+    def stranded(self) -> bool:
+        """Whether leaving now would lose their characters, with nothing to come back with."""
+        return bool(self.account and not self.account.password and not self.client.remembers)
 
     @property
     def names(self) -> list[str]:
@@ -221,7 +231,7 @@ class Session:
             return
         self._try_door()
         accounts = self.host.accounts
-        if accounts.exists(message.name):
+        if accounts.needs_password(message.name):
             if not message.password:
                 self.client.send({"t": "password_needed", "name": message.name.strip()})
                 return
@@ -231,6 +241,9 @@ class Session:
         said, names = message.name.strip().casefold(), self.host.store.characters(account)
         character = next(name for name in names if name.casefold() == said)
         self._enter(account, character, accounts.issue_token(account), 0)
+        if self.stranded:
+            words = f"Until you set one with “password”, you can't come back as {character}."
+            self.show(Line("told", [text(words)], "notice"))
 
     def play_as(self, character: str) -> None:
         """Leave whoever they are playing where they are, and be someone else."""
@@ -239,6 +252,7 @@ class Session:
             raise TurnedAway("Say who you are first.")
         self.sandbox = self.wizard = None
         self.host.depart(self, at_once=True)
+        self.player = None
         self._sent.clear()
         known = player_id(character) in self.world.entities
         self._enter(account, character, None, 0)

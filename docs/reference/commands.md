@@ -128,7 +128,7 @@ With nothing on the go, it says where something might be starting.
 
 **password.** Set a password so you can come back from anywhere.  
 You will be asked for it separately, so it never appears on screen.  
-`password`.
+`password`, `password <attempt>`.
 
 **quit.** Leave. Your place is kept.  
 `quit`. *Also:* logout, log out.

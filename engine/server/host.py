@@ -76,7 +76,7 @@ class Host:
         self.library = Library(game)
         self.simulation = wake(game, self.store, self.library, options.seed)
         self._ledger = Ledger()
-        self.accounts = Accounts(self.store, self._characters)
+        self.accounts = Accounts(self.store, self._characters, game.parser.vocabulary.names)
         first = {("room", game.settings.start_room): "New players start there."}
         self.studio = Studio(
             self.store, game.content_root, lambda: self.content, first, options.locked
@@ -179,7 +179,8 @@ class Host:
             )
         for player, lines in batches.items():
             session = self.sessions.get(player)
-            if session and session.sandbox is None:
+            # Whoever is still coming in gets everything at once when they are.
+            if session and session.player and session.sandbox is None:
                 session.client.send({"t": "lines", "lines": lines})
             self.mark(player, soon=False)
 

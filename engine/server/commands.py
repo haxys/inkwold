@@ -21,12 +21,16 @@ FOR_GOOD = "for good"
 
 @command(
     "password",
+    "",
+    "{attempt:words}",
     help="Set a password so you can come back from anywhere.",
     group="You",
     details="You will be asked for it separately, so it never appears on screen.",
     layer="session",
 )
 def password(turn: SessionTurn) -> None:
+    if turn.has("attempt"):
+        turn.tell("Type “password” by itself. You are asked for it separately, out of sight.")
     turn.session.client.send({"t": "ask_password"})
 
 
@@ -38,8 +42,18 @@ def password(turn: SessionTurn) -> None:
     layer="session",
 )
 def quit_(turn: SessionTurn) -> None:
-    turn.tell("Your place will be kept.", "quiet")
-    turn.session.dismiss("See you soon.")
+    session = turn.session
+    if session.stranded and not session.leaving:
+        session.leaving = True
+        turn.tell(
+            "You have no password, so you couldn't come back. Type “password” to set one, or "
+            f"“quit” again to leave {session.character} for good.",
+            "warning",
+        )
+        return
+    if not session.stranded:
+        turn.tell("Your place will be kept.", "quiet")
+    session.dismiss("See you soon.")
 
 
 @command(

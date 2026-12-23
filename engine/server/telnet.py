@@ -72,6 +72,7 @@ class TerminalClient:
     """Speaks to a terminal. Structured views are for browsers and are ignored here."""
 
     forms = False
+    remembers = False
 
     def __init__(self, writer: asyncio.StreamWriter) -> None:
         self.writer = writer
@@ -79,6 +80,7 @@ class TerminalClient:
         """What the next line answers: name, password, new_password or nothing (playing)."""
         self.name = ""
         self.colour = True
+        self._echoing = True
 
     def write(self, value: str) -> None:
         if self.writer.is_closing():
@@ -115,7 +117,8 @@ class TerminalClient:
             case "refused":
                 self.asking = "name"
                 self.echo(True)
-                self.write(f"\r\n{message['message']}\r\nWhat is your name? ")
+                said = "\r\n".join(textwrap.wrap(message["message"], WIDTH))
+                self.write(f"\r\n{said}\r\nWhat is your name? ")
             case "bye":
                 self.write(f"\r\n{message['message']}\r\n")
 
@@ -123,6 +126,10 @@ class TerminalClient:
         self.write("\r\n" + "\r\n".join(render(line, self.colour) for line in lines) + "\r\n> ")
 
     def echo(self, on: bool) -> None:
+        """Have the terminal show what is typed, or not. It is told only when that changes."""
+        if on == self._echoing:
+            return
+        self._echoing = on
         self.writer.write(bytes([IAC, WONT if on else WILL, ECHO]))
 
     def close(self) -> None:

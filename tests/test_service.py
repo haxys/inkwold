@@ -11,7 +11,7 @@ import pytest
 
 from engine.replay import Recorder, replay
 from engine.server.host import Host, HostOptions
-from tests.servers import service
+from tests.servers import Service, service
 from tests.support import bench_game
 
 
@@ -148,6 +148,94 @@ async def test_pages_metrics_and_headers(tmp_path: Path) -> None:
         metrics, _ = await asyncio.to_thread(fetch, "/metrics")
         assert "inkwold_players 1" in metrics
         assert json.loads((await asyncio.to_thread(fetch, "/health"))[0])["ok"]
+
+
+class Terminal:
+    """A plain terminal, which knows only what it is sent."""
+
+    def __init__(self, reader: asyncio.StreamReader, writer: asyncio.StreamWriter) -> None:
+        self.reader, self.writer = reader, writer
+
+    @classmethod
+    async def open(cls, world: Service) -> Terminal:
+        return cls(*await asyncio.open_connection("127.0.0.1", world.terminal))
+
+    async def expect(self, words: str) -> str:
+        """Everything up to and including some words."""
+        async with asyncio.timeout(5):
+            return (await self.reader.readuntil(words.encode())).decode("utf-8", "ignore")
+
+    def type(self, words: str) -> None:
+        self.writer.write(f"{words}\r\n".encode())
+
+    async def rest(self) -> str:
+        """What is still said before the connection closes."""
+        async with asyncio.timeout(5):
+            return (await self.reader.read()).decode("utf-8", "ignore")
+
+
+async def test_a_terminal_is_told_where_it_is_once(tmp_path: Path) -> None:
+    async with service(tmp_path) as world:
+        cy = await Terminal.open(world)
+        await cy.expect("What is your name?")
+        cy.type("Cy")
+        await cy.expect("password")
+        cy.type("time")
+        cy.type("quit")
+        cy.type("quit")
+        said = await cy.rest()
+        assert "Ways out" not in said
+
+
+async def test_nobody_leaves_a_terminal_for_good_without_being_told(tmp_path: Path) -> None:
+    async with service(tmp_path) as world:
+        cy = await Terminal.open(world)
+        await cy.expect("What is your name?")
+        cy.type("Cy")
+        await cy.expect("can't come back as Cy")
+        cy.type("quit")
+        await cy.expect("again to leave Cy for good")
+        cy.type("quit")
+        assert "will be kept" not in await cy.rest()
+
+        back = await Terminal.open(world)
+        await back.expect("What is your name?")
+        back.type("Cy")
+        await back.expect("no password was ever")
+        await back.expect("What is your name?")
+        back.type("Dov")
+        await back.expect("can't come back as Dov")
+        back.type("password")
+        await back.expect("New password:")
+        back.type("correct horse")
+        await back.expect("Your password is set")
+        back.type("quit")
+        assert "Your place will be kept" in await back.rest()
+
+        again = await Terminal.open(world)
+        await again.expect("What is your name?")
+        again.type("Dov")
+        await again.expect("Password:")
+        again.type("correct horse")
+        await again.expect("Ways out")
+        again.writer.close()
+
+
+async def test_a_password_typed_on_the_line_is_not_kept(tmp_path: Path) -> None:
+    async with service(tmp_path) as world:
+        ada = await world.join("Ada")
+        await ada.type("password correct horse", "asked for it separately")
+        await ada.message("ask_password")
+        world.host.scrollback.save(world.host.sessions)
+        kept = b"".join(path.read_bytes() for path in (tmp_path / "var").iterdir())
+        assert b"correct horse" not in kept
+
+
+async def test_what_you_can_do_is_not_a_name(tmp_path: Path) -> None:
+    async with service(tmp_path) as world:
+        player = await world.connect()
+        await player.send(t="start", name="Look")
+        assert "something you can do" in (await player.message("refused"))["message"]
 
 
 async def test_plain_terminals_can_play(tmp_path: Path) -> None:

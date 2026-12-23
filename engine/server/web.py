@@ -47,6 +47,7 @@ class SocketClient:
     """Queues messages for one socket so a slow reader never holds up the world."""
 
     forms = True
+    remembers = True
 
     def __init__(self, socket: WebSocket) -> None:
         self.socket = socket

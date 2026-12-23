@@ -74,8 +74,15 @@ def fingerprint(token: str) -> str:
 
 
 class Accounts:
-    def __init__(self, store: Store, characters: Callable[[], Iterable[str]]) -> None:
+    def __init__(
+        self,
+        store: Store,
+        characters: Callable[[], Iterable[str]],
+        commands: Callable[[], Iterable[str]] = lambda: (),
+    ) -> None:
         self.store = store
+        self._commands = commands
+        """The words that do something, which people type before they have said who they are."""
         self._characters = characters
         """The names of everyone in the world who is not a player."""
         self._hasher = PasswordHasher()
@@ -86,14 +93,27 @@ class Accounts:
         name = name.strip()
         if not NAME.fullmatch(name):
             raise TurnedAway("Names are 2 to 16 letters. A - or ' may go between two of them.")
+        if name.casefold() in self._commands():
+            raise TurnedAway(
+                f"“{name}” is something you can do once you are in. Say what to call you first."
+            )
         # Any word of a character's name is a way to address them, so no word of it is free.
         spoken = " ".join(self._characters()).casefold()
         if name.casefold() in RESERVED | set(re.findall(r"[\w'-]+", spoken)):
             raise TurnedAway("That name belongs to someone else. Try another.")
         return name[0].upper() + name[1:]
 
-    def exists(self, name: str) -> bool:
-        return self.store.account(name.strip()) is not None
+    def needs_password(self, name: str) -> bool:
+        """Whether this name is somebody's already, and can be come back to with a password."""
+        account = self.store.account(name.strip())
+        if account is None:
+            return False
+        if not account.password:
+            raise TurnedAway(
+                "That name is taken, and no password was ever set for it. If it is yours, go "
+                "back to the browser you began in. Otherwise choose another."
+            )
+        return True
 
     async def create(self, name: str, password: str = "") -> Account:
         name = self.check_name(name)

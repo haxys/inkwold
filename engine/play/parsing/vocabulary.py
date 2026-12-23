@@ -37,6 +37,10 @@ class Vocabulary:
         # so a game can have a "pick" of its own although the engine reads it as "take".
         self._verbs.sort(key=lambda pair: (-len(pair[0]), " ".join(pair[0]) != pair[1].name))
 
+    def names(self) -> set[str]:
+        """What each command that anyone may use is called."""
+        return {name for name, command in self.commands.items() if not command.needs}
+
     def also(self, name: str, *verbs: str) -> None:
         """Let more words mean a command that is there."""
         known = self.commands.pop(name, None)
