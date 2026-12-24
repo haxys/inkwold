@@ -182,6 +182,14 @@ class Stocked(Component):
 
 
 @dataclass(slots=True)
+class Issued(Component):
+    """What someone last took of each thing that a room gives out one of to each person."""
+
+    items: dict[str, str] = field(default_factory=dict)
+    """Kind of item to the id of the one they took."""
+
+
+@dataclass(slots=True)
 class Settled(Component):
     """When a room was first seen to be short of each kind of creature it keeps."""
 
@@ -273,6 +281,7 @@ ENGINE_COMPONENTS: dict[str, type[Component]] = {
     "bonds": Bonds,
     "memory": Memory,
     "stocked": Stocked,
+    "issued": Issued,
     "settled": Settled,
     "haunt": Haunt,
     "levels": Levels,

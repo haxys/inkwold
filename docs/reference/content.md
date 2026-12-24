@@ -45,6 +45,8 @@ The least it can be:
 | `stock.*.count` | number | 1 | How many to keep here. |
 | `stock.*.every` | number | 0 | Minutes between refills. 0 never refills. |
 | `stock.*.always` | true or false | False | Replace it the moment it is taken, so that everyone can have one. |
+| `stock.*.one_each` | true or false | False | Only for someone who has none with them. Taking another brings back the last one they took, if it was left lying somewhere. Spares put down here are cleared away. |
+| `stock.*.put_back` | text, or passages with `when` |  | What whoever puts down a spare reads as it is cleared away. |
 | `residents` | list of group |  | Kinds of creature that live here, and how soon others take the place of any that are gone. |
 | `residents.*.npc` | npc id | required | Which kind. It needs 'many: true'. |
 | `residents.*.count` | number | 1 | How many to keep here. |

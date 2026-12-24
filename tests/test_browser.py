@@ -537,3 +537,31 @@ async def test_one_letter_and_tab_answer_a_blow(tmp_path: Path) -> None:
             await expect(quick).to_be_hidden(timeout=60_000)
         assert await page.locator("#log [role=alert]").count() >= 2
         assert not await page.locator("#log p:first-child button:not([tabindex='-1'])").count()
+
+
+async def test_a_stack_can_be_dropped_one_or_all_at_once(tmp_path: Path) -> None:
+    async with opened(tmp_path, "cairnhold") as (world, browser):
+        page = await enter(world, browser, "Ada")
+        for _ in range(4):
+            world.host.simulation.world.spawn("craft.iron_bar", "player/ada")
+        await page.keyboard.type("look")
+        await page.keyboard.press("Enter")
+        mine, log = page.locator("#inventory"), page.locator("#log")
+        await mine.get_by_role("button", name="Drop one iron bar").click()
+        await expect(mine).to_contain_text("3 iron bars")
+        await expect(log).to_contain_text("Drop one iron bar")
+        await mine.get_by_role("button", name="Drop all 3 iron bars").click()
+        await expect(mine).not_to_contain_text("iron bar")
+        lying = page.locator("#items")
+        await lying.get_by_role("button", name="Take all 4 iron bars").click()
+        await expect(mine).to_contain_text("4 iron bars")
+        await expect(mine.get_by_role("button", name="Drop 4 iron bars")).to_have_count(0)
+        for thing in ("sword", "shield", "coat"):
+            await lying.get_by_role("button", name=re.compile(f"Take .*{thing}")).click()
+        await expect(mine).to_contain_text("quilted coat")
+        await lying.get_by_role("button", name="Take plain sword").click()
+        await expect(log).to_contain_text("You have a plain sword already.")
+        await page.screenshot(path="/tmp/stack.png")
+        await mine.get_by_role("button", name="Drop plain sword").click()
+        await expect(log).to_contain_text("Ide puts what you don't need back on the rack.")
+        await expect(lying).not_to_contain_text("2 plain swords")

@@ -13,7 +13,7 @@ gatehouse:
     gate: Oak, a hand thick. There are long parallel scratches in the outside of it, low down.
     scratches: Four at a time. Something has been trying the gate.
     brazier: Coals, and a dented pan of something that might be tea.
-    rack, arms: Swords, shields and coats, all of them somebody else's once.
+    rack, arms: Swords, shields and coats, all of them somebody else's once. There is one of each for whoever has none.
   exits:
     north: pass.road
     east: hold.hearth
@@ -21,9 +21,9 @@ gatehouse:
     west: hold.square
     up: hold.wall
   stock:
-    - {item: hold.sword, always: true}
-    - {item: hold.shield, always: true}
-    - {item: hold.coat, always: true}
+    - {item: hold.sword, always: true, one_each: true, put_back: "Ide puts what you don't need back on the rack."}
+    - {item: hold.shield, always: true, one_each: true, put_back: "Ide puts what you don't need back on the rack."}
+    - {item: hold.coat, always: true, one_each: true, put_back: "Ide puts what you don't need back on the rack."}
   actions:
     burn:
       label: Burn the colours

@@ -152,6 +152,14 @@ class Stock(Part):
         default=False,
         description="Replace it the moment it is taken, so that everyone can have one.",
     )
+    one_each: bool = Field(
+        default=False,
+        description="Only for someone who has none with them. Taking another brings back the last "
+        "one they took, if it was left lying somewhere. Spares put down here are cleared away.",
+    )
+    put_back: Prose = Field(
+        default=(), description="What whoever puts down a spare reads as it is cleared away."
+    )
 
 
 StockField = Annotated[Stock, BeforeValidator(lambda v: {"item": v} if isinstance(v, str) else v)]

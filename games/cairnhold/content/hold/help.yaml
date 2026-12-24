@@ -33,7 +33,8 @@ gear:
   mechanics: [wearing]
   body: >-
     A sword in your pack is only heavy. “Hold” it to use it, and “wear” a coat to be glad of it. Whatever was
-    there before comes off. “Inventory” lists what you have on.
+    there before comes off. “Inventory” lists what you have on. The rack at the gate has a plain sword, a shield and a coat for
+    anyone without. If you lose one, go back for another.
 
 ring:
   title: Fighting other people

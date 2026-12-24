@@ -56,7 +56,8 @@ Drafted
 
 A thing's name goes without "a" or "the", which the game adds. `stock` puts a thing in a room. `every` brings back another, that many minutes after the last was
 taken. Use `always: true` in
-place of `every` for something each new player needs, and there is another as soon as one is taken. The `+` adds to a list. `keepsake` is a tag that The Long Ebb understands: the tide never takes
+place of `every` for something each new player needs, and there is another as soon as one is taken. Add `one_each: true`, and only
+someone who has none with them can take it. If they lose theirs they can have another, and spares that are put down there are cleared away. The `+` adds to a list. `keepsake` is a tag that The Long Ebb understands: the tide never takes
 it.
 
 ### 3. A person
@@ -265,7 +266,7 @@ Definitions are what you write. The world is full of things made from them.
 | --- | --- |
 | A name, description, dialogue, rule or exit | Everyone sees it at once |
 | An NPC's routine or needs | They set off at their next thought, within a few seconds |
-| Room `stock` | New stock appears. Things already lying about stay |
+| Room `stock` | New stock appears. Things already lying about stay, except spares of what is `one_each` |
 | Room `residents` | More creatures come if there are too few. Those already there stay |
 | A quest's stages | Players in a stage that still exists stay in it. If it is gone, the journal says they have lost the thread |
 | You delete an item | Copies of it vanish from the world and from pockets |
