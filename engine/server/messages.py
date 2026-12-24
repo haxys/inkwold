@@ -6,7 +6,7 @@ from typing import Annotated, Any, Literal
 
 from pydantic import BaseModel, Field, TypeAdapter
 
-from engine.play.parsing.parser import MAX_LINE
+from engine.play.parsing.parser import MAX_INPUT, MAX_LINE
 
 MAX_MESSAGE = 8_000
 MAX_BUILDER_MESSAGE = 200_000
@@ -33,6 +33,13 @@ class Typed(BaseModel):
     text: str = Field(max_length=MAX_LINE)
 
 
+class Redraw(BaseModel):
+    """Ask for the sheet that is open again, with the command that shows it. Nobody typed this."""
+
+    t: Literal["redraw"]
+    text: str = Field(max_length=MAX_INPUT)
+
+
 class Complete(BaseModel):
     t: Literal["complete"]
     text: str = Field(max_length=MAX_LINE)
@@ -57,6 +64,6 @@ class SaveForm(BaseModel):
 
 
 Message = Annotated[
-    Hello | Start | Typed | Complete | Password | SaveForm, Field(discriminator="t")
+    Hello | Start | Typed | Redraw | Complete | Password | SaveForm, Field(discriminator="t")
 ]
 MESSAGES: TypeAdapter[Any] = TypeAdapter(Message)

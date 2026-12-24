@@ -1,6 +1,7 @@
 // A sheet is a page of its own over the story. Its lines come one after another, and "open" starts it
 // again, so that pressing something on it redraws it. The focus stays on what was pressed.
-// While it is open, it says what has just happened and asks for itself again.
+// While it is open, it says what has just happened and asks for itself again. When there is no longer
+// a sheet to show, as once a choice is made, the server says so and it closes.
 import { $, el, spanNode } from "/static/dom.js";
 import { send } from "/static/link.js";
 
@@ -9,8 +10,9 @@ export function refreshSheet(line) {
   if (!$("sheet").open) return;
   $("sheet-news").replaceChildren(...line.spans.map(spanNode));
   clearTimeout(sheetTimer);
-  if (sheetAgain) sheetTimer = setTimeout(() => $("sheet").open && send({ t: "line", text: sheetAgain }), 300);
+  if (sheetAgain) sheetTimer = setTimeout(() => $("sheet").open && send({ t: "redraw", text: sheetAgain }), 300);
 }
+export const closeSheet = () => $("sheet").close();
 $("sheet").addEventListener("click", (event) => { pressed = event.target.closest("[data-cmd]")?.dataset.cmd ?? pressed; });
 $("sheet").addEventListener("close", () => { pressed = null; sheetAgain = ""; $("sheet-news").replaceChildren(); $("input").focus(); });
 export function addToSheet({ data, spans, tone }) {

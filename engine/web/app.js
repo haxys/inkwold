@@ -7,6 +7,7 @@ import { editorBack, editorRefused, editorSaved, openEditor } from "/static/edit
 import { connect, connected, leaving, send } from "/static/link.js";
 import { keep, recall, remembering } from "/static/memory.js";
 import { askPassword } from "/static/settings.js";
+import { closeSheet } from "/static/sheet.js";
 import { addLine, catchUp, follow, lastSeen } from "/static/transcript.js";
 import { drawView } from "/static/view.js";
 
@@ -24,6 +25,7 @@ function receive(message) {
       return $("password").focus();
     case "refused": $("door-note").textContent = message.message; return;
     case "lines": return message.lines.forEach(addLine);
+    case "sheet_over": return closeSheet();
     case "view": $("playtest").hidden = !message.playtest; return drawView(message.parts);
     case "complete": return showCompletions(message);
     case "ask_password": return askPassword();

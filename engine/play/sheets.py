@@ -31,7 +31,8 @@ def show_sheet(
     """Show someone a sheet. Showing another, or the same again, takes its place.
 
     ``again`` is the command that shows it. While the sheet is open, a browser uses it to keep the
-    sheet up to date as things happen, and shows the latest of them at the top.
+    sheet up to date as things happen, and shows the latest of them at the top. Once the command
+    answers with anything but a sheet, the browser closes it.
     """
     opened = {"sheet": "open", "again": again}
     world.show(player, Line("sheet", [strong(title)], "place", opened))

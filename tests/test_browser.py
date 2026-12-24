@@ -501,6 +501,20 @@ async def test_a_sheet_opens_over_the_story_and_redraws(
         await expect(sheet).to_be_hidden()
 
 
+async def test_a_sheet_closes_once_there_is_nothing_more_to_show_on_it(tmp_path: Path) -> None:
+    async with opened(tmp_path, "cairnhold") as (world, browser):
+        page = await enter(world, browser, "Ada")
+        await page.keyboard.type("past")
+        await page.keyboard.press("Enter")
+        sheet, log = page.locator("#sheet"), page.locator("#log")
+        await expect(sheet).to_contain_text("Hedge healer")
+        await sheet.locator('[data-cmd="past hedge healer"]').click()
+        await expect(sheet).to_be_hidden()
+        await expect(page.locator("#input")).to_be_focused()
+        await page.wait_for_timeout(1500)  # Long enough to have asked several times over.
+        assert (await log.inner_text()).count("You were a hedge healer.") == 1
+
+
 async def test_one_letter_and_tab_answer_a_blow(tmp_path: Path) -> None:
     async with opened(tmp_path, "cairnhold") as (world, browser):
         page = await enter(world, browser, "Ada")

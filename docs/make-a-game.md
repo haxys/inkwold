@@ -415,6 +415,8 @@ A game asks for these in `build`, and gets nothing it doesn't ask for:
 
 `show_sheet(world, player, "Tides", [Section("Today", rows)])` puts rows, like a panel's, on a page over the story, and
 prints them in a terminal. What is pressed on it is a command, which can show the sheet again to redraw it.
+Give the command that shows it as `again`, and a browser keeps it up to date, and closes it once that command no longer
+shows a sheet.
 `game.add_shortcut("Tides", "chart")` puts a button for a command at the top of the screen.
 
 `game.add_slot(choice_slot("tune", "a tune", choices, "Nobody knows “{}”."))` lets a command ask for one of a list,

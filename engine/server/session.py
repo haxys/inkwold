@@ -28,6 +28,7 @@ from engine.server.messages import (
     Complete,
     Hello,
     Password,
+    Redraw,
     SaveForm,
     Start,
     Typed,
@@ -185,6 +186,8 @@ class Session:
                     await self._start(message)
                 case Typed():
                     self._typed(message.text)
+                case Redraw():
+                    self._redraw(message.text)
                 case Complete():
                     self._complete(message.text)
                 case Password():
@@ -314,6 +317,24 @@ class Session:
         else:
             self.submit(Say(player=self.player, text=words))
         self.host.mark(self.player)
+
+    def _redraw(self, words: str) -> None:
+        """Show an open sheet as it is now, or say that there is no longer a sheet to show.
+
+        Whatever the command said instead is left out, since the player didn't ask.
+        """
+        if self.player is None or self.wizard is not None or not self._asking.take():
+            return
+        item = Say(player=self.player, text=words)
+        heard = self.sandbox.apply(item) if self.sandbox else self.host.apply(item)
+        mine = [each.line for each in heard if each.to == self.player]
+        if not any(line.data.get("sheet") == "open" for line in mine):
+            heard = [each for each in heard if each.to != self.player]
+            self.client.send({"t": "sheet_over"})
+        if self.sandbox:
+            self.hear(heard)
+        else:
+            self.host.deliver(heard)
 
     def _complete(self, words: str) -> None:
         if self.player is None or not self._asking.take():

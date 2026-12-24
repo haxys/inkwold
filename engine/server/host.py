@@ -160,6 +160,10 @@ class Host:
 
     def submit(self, item: Input) -> None:
         """Journal an input, apply it, and pass on what players perceive."""
+        self.deliver(self.apply(item))
+
+    def apply(self, item: Input) -> list[Delivery]:
+        """Journal an input and apply it. Whoever calls this passes on what players perceive."""
         self.store.log(item)
         if self.recorder:
             self.recorder.write(item)
@@ -168,8 +172,8 @@ class Host:
         name = "tick" if isinstance(item, Tick) else "command"
         self.metrics.time(name, time.perf_counter() - started)
         self.metrics.count(f"input_{item.model_dump()['type']}")
-        self.deliver(deliveries)
         self._soon_flush()
+        return deliveries
 
     def deliver(self, deliveries: Iterable[Delivery]) -> None:
         batches: dict[str, list[dict[str, Any]]] = {}

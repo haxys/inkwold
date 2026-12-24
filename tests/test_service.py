@@ -9,6 +9,7 @@ from pathlib import Path
 
 import pytest
 
+from engine.game import load_game
 from engine.replay import Recorder, replay
 from engine.server.host import Host, HostOptions
 from tests.servers import Service, service
@@ -113,6 +114,19 @@ async def test_passwords_tokens_and_limits(tmp_path: Path) -> None:
         for index in range(60):
             await again.send(t="line", text=f"say {index}")
         await again.until(lambda: "Slow down a little." in again.lines)
+
+
+async def test_an_open_sheet_is_redrawn_until_there_is_none(tmp_path: Path) -> None:
+    async with service(tmp_path, load_game("cairnhold")) as world:
+        ada = await world.join("Ada")
+        await ada.send(t="redraw", text="past")
+        await ada.until(lambda: "Who were you?" in ada.lines)
+        assert "sheet_over" not in {message["t"] for message in ada.messages}
+        await ada.type("past hedge healer", "You were a hedge healer.")
+        await ada.send(t="redraw", text="past")
+        await ada.message("sheet_over")
+        await ada.type("say hi", "You say")
+        assert sum("You were a hedge healer." in line for line in ada.lines) == 1
 
 
 @pytest.mark.parametrize("payload", ["nonsense", "{}", '{"t":"line"}', '{"t":"form"}', "[" * 5000])
