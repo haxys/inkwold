@@ -561,7 +561,6 @@ async def test_a_stack_can_be_dropped_one_or_all_at_once(tmp_path: Path) -> None
         await expect(mine).to_contain_text("quilted coat")
         await lying.get_by_role("button", name="Take plain sword").click()
         await expect(log).to_contain_text("You have a plain sword already.")
-        await page.screenshot(path="/tmp/stack.png")
         await mine.get_by_role("button", name="Drop plain sword").click()
         await expect(log).to_contain_text("Ide puts what you don't need back on the rack.")
         await expect(lying).not_to_contain_text("2 plain swords")
