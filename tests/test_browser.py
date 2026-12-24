@@ -366,6 +366,26 @@ async def test_a_builder_adds_to_cairnhold_without_any_python(tmp_path: Path) ->
         await say(bo, "unmake fox ruff", "You can bind things of cunning now.")
 
 
+async def test_a_save_is_not_called_done_until_it_is(tmp_path: Path) -> None:
+    async with opened(tmp_path) as (world, browser):
+        page = await enter(world, browser, "Ada")
+        account = world.host.store.account("Ada")
+        assert account is not None
+        world.host.set_grants(account, ["builder:*"])
+        await page.locator("#input").fill("build edit item landing.crate")
+        await page.keyboard.press("Enter")
+        await page.locator("#as-text").click()
+        text, found = page.locator("#editor-text"), page.locator("#editor-problems")
+        save = page.get_by_role("button", name="Save draft")
+        await text.fill("{name: tin crate, description: Dented.}")
+        await save.click()
+        await expect(found).to_contain_text("Draft saved")
+        await page.evaluate("() => { WebSocket.prototype.send = () => {}; }")  # Lost on the way.
+        await text.fill("{name: tin crate, description: Dented twice.}")
+        await save.click()
+        await expect(found).to_have_text("Saving…")
+
+
 async def test_the_form_loses_nothing_that_was_typed(tmp_path: Path) -> None:
     async with opened(tmp_path) as (world, browser):
         page = await enter(world, browser, "Ada")

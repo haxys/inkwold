@@ -132,6 +132,7 @@ function save(then = null) {
   }
   waiting = send(body) === false;
   if (waiting) problems("The connection is down, so this is not saved yet. It will be saved when the connection is back.");
+  else say("Saving…");  // What was said of the last save is not true of this one.
 }
 $("editor-form").addEventListener("submit", (event) => { event.preventDefault(); save(); });
 const after = (cmd) => () => save((ok) => { if (ok) { $("editor").close(); run(cmd()); } });
