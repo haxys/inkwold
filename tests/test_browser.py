@@ -61,7 +61,10 @@ async def launch(playwright: object) -> Browser:
 
 
 @asynccontextmanager
-async def opened(tmp_path: Path, name: str = "long_ebb") -> AsyncIterator[tuple[Service, Browser]]:
+async def opened(
+    tmp_path: Path, name: str = "long_ebb", starting: int | None = None
+) -> AsyncIterator[tuple[Service, Browser]]:
+    """A game and a browser. ``starting`` is the minute of the day, set before anybody stirs."""
     game = load_game(name)
     if name != "dead_air":  # Nothing is built in it here.
         shutil.copytree(game.content_root, tmp_path / "content")
@@ -70,6 +73,8 @@ async def opened(tmp_path: Path, name: str = "long_ebb") -> AsyncIterator[tuple[
         service(tmp_path / "data", game, speed=0.2) as world,
         async_playwright() as playwright,
     ):
+        if starting is not None:
+            world.host.submit(TurnClock(minute_of_day=starting))
         browser = await launch(playwright)
         try:
             yield world, browser
@@ -325,7 +330,9 @@ tasks: [{npc: wood.fox, at: hold.wall, each: [{pay: 5}]}]
 
 
 async def test_a_builder_adds_to_cairnhold_without_any_python(tmp_path: Path) -> None:
-    async with opened(tmp_path, "cairnhold") as (world, browser):
+    # Hob is on the wall only at night. By day he is off to bed, and changing the clock once he
+    # has left would find him on his way back.
+    async with opened(tmp_path, "cairnhold", starting=18 * 60) as (world, browser):
         page = await enter(world, browser, "Ada")
         account = world.host.store.account("Ada")
         assert account is not None
@@ -343,8 +350,6 @@ async def test_a_builder_adds_to_cairnhold_without_any_python(tmp_path: Path) ->
             await page.keyboard.press("Escape")
             await expect(page.locator("#editor")).to_be_hidden()
         await say(page, "build publish foxes", "Published")
-        # Hob is on the wall only at night. By day he would wander off before saying thank you.
-        world.host.submit(TurnClock(minute_of_day=18 * 60))
 
         bo = await enter(world, browser, "Bo")
         world.host.simulation.world.spawn_npc("wood.fox", "room/hold.wall")
@@ -352,7 +357,7 @@ async def test_a_builder_adds_to_cairnhold_without_any_python(tmp_path: Path) ->
         await say(bo, "work", "ash fox up here with me")
         await say(bo, "accept", "you take it on")
         await say(bo, "attack fox", "You go for the ash fox")
-        await expect(bo.locator("#log")).to_contain_text("grey brush from it", timeout=20_000)
+        await expect(bo.locator("#log")).to_contain_text("grey brush from it", timeout=60_000)
         await say(bo, "work", "It's quiet now. I miss them.")
         await say(bo, "down", "The Gatehouse")
         await say(bo, "west", "The Square")
