@@ -7,7 +7,7 @@ from dataclasses import dataclass
 
 from engine.content.definitions import Room
 from engine.content.rules import GroupKind
-from engine.play.carrying import leaning_on, room_for
+from engine.play.carrying import leaning_on, room_for, so_many
 from engine.play.groups.bank import alike, kept, note, place_of
 from engine.play.groups.roll import LEADER, MEMBER, Group, group_id, groups
 from engine.play.mail.commands import check_can_pay
@@ -166,15 +166,12 @@ class Teller:
 
     def several(self, turn: Turn, like: Entity, among: list[Entity]) -> list[Entity]:
         """The one they mean, or as many like it as they said."""
-        same = [each for each in among if (each.proto, each.name) == (like.proto, like.name)]
         if turn.has("all"):
+            same = [each for each in among if (each.proto, each.name) == (like.proto, like.name)]
             return same or [like]
         if not turn.has("number"):
             return [like]
-        number = turn.number("number")
-        if not 1 <= number <= len(same):
-            raise Refused(f"There are {len(same)} to choose from.")
-        return same[:number]
+        return so_many(turn.world, like, among, turn.number("number"))
 
     def _put_in(
         self, world: World, who: Entity, id: str, items: list[Entity]

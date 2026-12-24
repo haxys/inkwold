@@ -50,6 +50,7 @@ from engine.play.carrying import (
     leaning_on,
     load_of,
     room_for,
+    so_many,
 )
 from engine.play.choices import await_choice, offer_choices
 from engine.play.describing import show_room
@@ -304,6 +305,7 @@ __all__ = [
     "shift_regard",
     "show_room",
     "show_sheet",
+    "so_many",
     "speak",
     "speech",
     "standing_of",

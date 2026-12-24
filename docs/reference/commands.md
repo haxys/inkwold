@@ -36,15 +36,16 @@ Choose one to walk there. In a browser the map itself is drawn beside the text.
 ### Things
 
 **take.** Pick something up.  
-“take all” picks up everything loose here, and “take all” with a name every one of those. You can only carry so much, and “inventory” shows how much you have.  
-`take all|everything`, `take all|every|both <all>`, `take <item>`, `take <item> from <source>`, `take <item> up`. *Also:* get, grab, pick up, pick, collect, gather.
+“take all” picks up everything loose here, and “take all” with a name every one of those. Give a number to pick up several. You can only carry so much, and “inventory” shows how much you have.  
+`take all|everything`, `take all|every|both <all>`, `take <number> <item>`, `take <number> <item> from <source>`, `take <item>`, `take <item> from <source>`, `take <item> up`. *Also:* get, grab, pick up, pick, collect, gather.
 
 **drop.** Put something down, or into something.  
-`drop all|everything`, `drop all|every|both <all>`, `drop <item>`, `drop <item> in|into|on <into>`, `drop <item> down`. *Also:* put down, put, leave, place, discard.
+“drop all” puts down everything you aren't wearing. Give a number to put down several of one thing.  
+`drop all|everything`, `drop all|every|both <all>`, `drop <number> <item>`, `drop <number> <item> in|into|on <into>`, `drop <item>`, `drop <item> in|into|on <into>`, `drop <item> down`. *Also:* put down, put, leave, place, discard.
 
 **give.** Give something to someone here.  
 People notice what they are given, and remember. If someone has been asking for it, this is the same as handing it over in conversation.  
-`give <item> to <who>`, `give <who> <item>`. *Also:* hand, offer, pass.
+`give <number> <item> to <who>`, `give <who> <number> <item>`, `give <item> to <who>`, `give <who> <item>`. *Also:* hand, offer, pass.
 
 **read.** Read something with writing on it.  
 `read <thing>`.
@@ -547,7 +548,7 @@ A shop has only so much silver, and gets more with each cart that comes in.
 
 **sell.** Sell something to whoever is buying here.  
 “Wares” shows what they would give you. The more of something a shop has bought, the less it gives for another, until some have gone. For something you made, you can get more by leaving it: see “help leaving things to be sold”.  
-`sell all <all>`, `sell <item>`.
+`sell all <all>`, `sell <number> <item>`, `sell <item>`.
 
 **leave.** Leave something at a shop, or on a stall of yours, to be sold at your price.  
 Townspeople and travellers buy it if the price is fair, and other players can too. The keeper takes a tenth. You are told when it sells, and can “buy” it to take it back.  

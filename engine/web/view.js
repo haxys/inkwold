@@ -23,7 +23,7 @@ function card(thing) {
     act(thing.name, look.cmd, "name", `Look at ${thing.name}`),
     line ? el("span", { class: "doing" }, line) : null,
     others.length ? el("span", { class: "acts" },
-      ...others.map((a) => act(a.label, a.cmd, "", `${a.label} ${thing.name}`))) : null);
+      ...others.map((a) => act(a.label, a.cmd, "", a.says))) : null);
 }
 
 const state = { talk: { options: [] }, question: { options: [] }, place: { actions: [] } };

@@ -6,11 +6,10 @@ from collections.abc import Iterator, Mapping, Sequence
 from typing import Any
 
 from engine.content.definitions import Item, Npc
-from engine.play.carrying import bulk_of, measured
+from engine.play.carrying import bulk_of, measured, stands_apart
 from engine.play.describing import plural_of
 from engine.play.routines import doing
 from engine.play.wearing import in_hand
-from engine.world.components import Unique
 from engine.world.entity import Entity
 from engine.world.world import World
 
@@ -18,18 +17,27 @@ type Verbs = Mapping[str, Sequence[str]]
 """Entity id to the authored verbs on offer for it."""
 
 
-def button(label: str, cmd: str) -> dict[str, str]:
-    """Something to press, and the line it types."""
-    return {"label": label, "cmd": cmd}
+ONE_OR_ALL = {"Take": "take", "Drop": "drop"}
+"""What can be done to a whole pile, or to one of it, and the verb for each."""
+
+
+def button(label: str, cmd: str, says: str = "") -> dict[str, str]:
+    """Something to press, and the line it types. ``says`` is all of it in words, if the label
+    leaves out what it is done to."""
+    return {"label": label, "cmd": cmd} | ({"says": says} if says else {})
 
 
 def card(world: World, player: Entity, entity: Entity, verbs: Verbs) -> dict[str, Any]:
     """An entity with the things that can be done with it."""
+    name = world.name(entity)
     shown: dict[str, Any] = {
         "id": entity.id,
         "kind": entity.kind,
-        "name": world.name(entity),
-        "actions": list(_actions(world, player, entity, verbs)),
+        "name": name,
+        "actions": [
+            each | {"says": f"{each['label']} {name}"}
+            for each in _actions(world, player, entity, verbs)
+        ],
     }
     person, item = world.person(entity), world.item(entity)
     if item and entity.place == player.id and world.game.settings.capacity_unit:
@@ -46,18 +54,35 @@ def piles(
     """One card for each kind of thing, so that eight of something are a line and not eight."""
     kinds: dict[tuple[str, ...], list[Entity]] = {}
     for thing in things:
-        alone = world.is_worn(thing) or bool(world.items(thing.id)) or thing.has(Unique)
-        key = (thing.id,) if alone else (thing.proto or thing.id, world.name(thing))
+        key = (
+            (thing.id,)
+            if stands_apart(world, thing)
+            else (thing.proto or thing.id, world.name(thing))
+        )
         kinds.setdefault(key, []).append(thing)
     return [_pile(world, player, alike, verbs) for alike in kinds.values()]
 
 
 def _pile(world: World, player: Entity, alike: Sequence[Entity], verbs: Verbs) -> dict[str, Any]:
-    shown = card(world, player, alike[0], verbs)
-    if len(alike) > 1:
-        shown["name"] = f"{len(alike)} {plural_of(world, alike[0])}"
-        if shown.get("role"):
-            shown["role"] = measured(world, sum(bulk_of(world, thing) for thing in alike))
+    first, count = alike[0], len(alike)
+    shown = card(world, player, first, verbs)
+    if count == 1:
+        return shown
+    one, pile = world.name(first), f"{count} {plural_of(world, first)}"
+    shown["name"] = pile
+    if shown.get("role"):
+        shown["role"] = measured(world, sum(bulk_of(world, thing) for thing in alike))
+    actions = []
+    for action in shown["actions"]:
+        label = action["label"]
+        if verb := ONE_OR_ALL.get(label):
+            actions += [
+                button(f"{label} one", action["cmd"], f"{label} one {one}"),
+                button(f"{label} all", f"{verb} {count} #{first.id}", f"{label} all {pile}"),
+            ]
+        else:
+            actions.append(action)  # It is done to one of them, and names only one.
+    shown["actions"] = actions
     return shown
 
 

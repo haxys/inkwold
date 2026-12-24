@@ -290,6 +290,7 @@ A game's fixed choices.
 | `shift_regard(world: World, who: Entity, whom: Entity, by: int) -> int` | Make someone like someone else more or less. Returns the new regard. |
 | `show_room(world: World, viewer: Entity, brief: bool=False) -> None` | Describe where someone is, as if they had just walked in. |
 | `show_sheet(world: World, player: Entity, title: str, sections: Iterable[Section], again: str='') -> None` | Show someone a sheet. Showing another, or the same again, takes its place. `again` is the command that shows it. While the sheet is open, a browser uses it to keep the sheet up to date as things happen, and shows the latest of them at the top. Once the command answers with anything but a sheet, the browser closes it. |
+| `so_many(world: World, like: Entity, among: Sequence[Entity], number: int) -> list[Entity]` | As many of one kind as somebody asked for. The plainest go first. If there aren't that many they are told so, and the command stops there. |
 | `speak(world: World, npc: Entity, player: Entity, said: str) -> None` | Have an NPC say something to a player, for anyone near to hear. |
 | `speech(words: str) -> Span` | What somebody says, between whatever marks the client likes. |
 | `standing_of(who: Entity, faction: str) -> int` | What a faction thinks of someone. It starts at 0. |

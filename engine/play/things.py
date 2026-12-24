@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from typing import TYPE_CHECKING
 
-from engine.play.carrying import has_on_them, leaning_on, room_for, too_much
+from engine.play.carrying import has_on_them, leaning_on, room_for, so_many, too_much
 from engine.play.dialogue import offer
 from engine.play.minds import shift_regard
 from engine.play.parsing.commands import Refused, Turn, command
@@ -64,6 +65,8 @@ def put_down(world: World, actor: Entity, item: Entity, into: Entity | None = No
     "take",
     "all|everything",
     "all|every|both {all:lying}",
+    "{number:number} {item:lying}",
+    "{number:number} {item:lying} from {source:container}",
     "{item:lying}",
     "{item:lying} from {source:container}",
     "{item:lying} up",
@@ -71,7 +74,7 @@ def put_down(world: World, actor: Entity, item: Entity, into: Entity | None = No
     verbs=["get", "grab", "pick up", "pick", "collect", "gather"],
     group="Things",
     details="“take all” picks up everything loose here, and “take all” with a name every one of "
-    "those. You can only carry so much, "
+    "those. Give a number to pick up several. You can only carry so much, "
     "and “inventory” shows how much you have.",
     examples=["take all"],
 )
@@ -81,7 +84,13 @@ def take(turn: Turn) -> None:
         item = turn.entity("item")
         if turn.has("source"):
             item = _same_from(world, item, turn.entity("source"))
-        turn.warn(pick_up(world, player, item))
+        items = [item]
+        if turn.has("number"):
+            lying = turn.reader.lying()
+            if turn.has("source"):
+                lying = [each for each in lying if each.place == item.place]
+            items = so_many(world, item, lying, turn.number("number"))
+        _pick_up_each(turn, items)
         return
     loose = [i for i in turn.reader.loose() if (d := world.item(i)) and not d.fixed]
     if turn.has("all"):
@@ -89,8 +98,14 @@ def take(turn: Turn) -> None:
         loose = [i for i in loose if i.proto == alike.proto] or [alike]
     if not loose:
         turn.tell("There's nothing loose here.")
-    for item in loose:
-        if reason := pick_up(world, player, item):
+    free = [i for i in loose if not world.game.refusal("take", world, player, i)]
+    _pick_up_each(turn, free or loose)
+
+
+def _pick_up_each(turn: Turn, items: Sequence[Entity]) -> None:
+    """Pick things up until one of them can't be."""
+    for item in items:
+        if reason := pick_up(turn.world, turn.player, item):
             turn.warn(reason)
             break
 
@@ -109,18 +124,29 @@ def _same_from(world: World, item: Entity, source: Entity) -> Entity:
     "drop",
     "all|everything",
     "all|every|both {all:held}",
+    "{number:number} {item:held}",
+    "{number:number} {item:held} in|into|on {into:container}",
     "{item:held}",
     "{item:held} in|into|on {into:container}",
     "{item:held} down",
     help="Put something down, or into something.",
     verbs=["put down", "put", "leave", "place", "discard"],
     group="Things",
+    details="“drop all” puts down everything you aren't wearing. Give a number to put down several "
+    "of one thing.",
 )
 def drop(turn: Turn) -> None:
     world, player = turn.world, turn.player
     if turn.has("item"):
         into = turn.entity("into") if turn.has("into") else None
-        turn.warn(put_down(world, player, turn.entity("item"), into))
+        items = [turn.entity("item")]
+        if turn.has("number"):
+            carried = [i for i in turn.reader.carried() if into is None or i.place != into.id]
+            items = so_many(world, items[0], carried, turn.number("number"))
+        for item in items:
+            if reason := put_down(world, player, item, into):
+                turn.warn(reason)
+                break
         return
     held = world.items(player.id)
     if not held:
@@ -135,6 +161,8 @@ def drop(turn: Turn) -> None:
 
 @command(
     "give",
+    "{number:number} {item:held} to {who:character}",
+    "{who:character} {number:number} {item:held}",
     "{item:held} to {who:character}",
     "{who:character} {item:held}",
     help="Give something to someone here.",
@@ -144,26 +172,37 @@ def drop(turn: Turn) -> None:
     "this is the same as handing it over in conversation.",
 )
 def give(turn: Turn) -> None:
-    world, player = turn.world, turn.player
     item, who = turn.entity("item"), turn.entity("who")
+    items = [item]
+    if turn.has("number"):
+        items = so_many(turn.world, item, turn.reader.carried(), turn.number("number"))
+    for each in items:
+        if not _hand_over(turn, each, who):
+            break
+
+
+def _hand_over(turn: Turn, item: Entity, who: Entity) -> bool:
+    """Give someone one thing. Returns whether they would take another."""
+    world, player = turn.world, turn.player
     if who.kind == "npc" and (
         any(taker(world, player, who, item) for taker in world.game.takers)
         or offer(world, player, who, item)
     ):
-        return
+        return False
     person = world.person(who)
     if person and person.many and not person.dialogue:
         turn.tell(f"The {world.name(who)} has no use for it.")
-        return
+        return False
     reason = world.game.refusal("give", world, player, item, who.id)
     reason = reason or leaning_on(world, player, item)
     if not reason and who.kind == "player" and not room_for(world, who, item):
         reason = f"{world.name(who)} can't carry any more."
     if reason:
         turn.warn(reason)
-        return
+        return False
     world.move(item, who.id)
     world.emit(ev.Given(actor=player.id, item=item.id, receiver=who.id, place=turn.here.id))
+    return True
 
 
 @command(

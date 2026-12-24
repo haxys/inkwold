@@ -52,7 +52,7 @@ you back, and so does clicking it on the map. `go back` undoes your last step, `
 last saw somebody, and `follow Bo` keeps you with a friend. A walk stops before a step you might regret, such as
 onto the flats with the tide coming in. You can still take that step yourself.
 
-You can do several things in a line: `take lamp, then go north and look`.
+You can do several things in a line: `take lamp, then go north and look`. A number does it to that many: `drop 4 pebbles`.
 
 ## The things that make Sill itself
 

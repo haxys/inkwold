@@ -15,6 +15,7 @@ from engine.api import (
     command,
     load_of,
     number,
+    so_many,
 )
 from games.cairnhold.purse import pay, silver_of
 from games.cairnhold.trade.browsing import all_alike
@@ -106,6 +107,7 @@ def _buy_one(turn: Turn, stall: Stall, id: str) -> None:
 @command(
     "sell",
     "all {all:held}",
+    "{number:number} {item:held}",
     "{item:held}",
     help="Sell something to whoever is buying here.",
     group="Trading",
@@ -118,7 +120,9 @@ def sell(turn: Turn) -> None:
     first = turn.entity("all" if turn.has("all") else "item")
     check_takes(stall, player, first)
     items = all_alike(world, player, first)
-    if not turn.has("all"):
+    if turn.has("number"):
+        items = so_many(world, first, items, turn.number("number"))
+    elif not turn.has("all"):
         items = [item for item in items if item is first]
     if not items:
         raise Refused("Take it off first.")

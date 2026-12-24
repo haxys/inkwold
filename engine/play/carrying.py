@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+from collections.abc import Sequence
+
 from engine.content.definitions import Item
 from engine.play.numbers import number
+from engine.play.parsing.commands import Refused
 from engine.world.components import Unique
 from engine.world.entity import Entity
 from engine.world.world import World
@@ -19,6 +22,23 @@ def carried(world: World, actor: Entity, item: str) -> list[Entity]:
     for each in held:
         found += carried(world, each, item)
     return found
+
+
+def stands_apart(world: World, item: Entity) -> bool:
+    """Whether something isn't just another of its kind: worn, filled, or altered."""
+    return world.is_worn(item) or bool(world.items(item.id)) or item.has(Unique)
+
+
+def so_many(world: World, like: Entity, among: Sequence[Entity], number: int) -> list[Entity]:
+    """As many of one kind as somebody asked for. The plainest go first.
+
+    If there aren't that many they are told so, and the command stops there.
+    """
+    same = [each for each in among if (each.proto, each.name) == (like.proto, like.name)]
+    if not 1 <= number <= len(same):
+        there = f"There are {len(same)} to choose from." if len(same) > 1 else "There is only one."
+        raise Refused(there)
+    return sorted(same, key=lambda each: stands_apart(world, each))[:number]
 
 
 def load_of(world: World, carrier: Entity) -> int:
